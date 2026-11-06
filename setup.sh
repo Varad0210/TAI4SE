@@ -20,7 +20,7 @@ cd ..
 
 # Conda envs for SWE-agent and vLLM
 conda create -n swea python=3.11 -y
-conda run -n swea pip install -e SWE-agent
+conda run -n swea pip install -e SWE-agent mcp
 conda create -n vllm python=3.11 -y
 conda run -n vllm pip install vllm==0.22.1
 echo "Setup done."
