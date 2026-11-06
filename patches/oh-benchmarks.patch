@@ -1,0 +1,31 @@
+diff --git a/benchmarks/swebench/run_infer.py b/benchmarks/swebench/run_infer.py
+index 8ccb3f33..42b153d1 100644
+--- a/benchmarks/swebench/run_infer.py
++++ b/benchmarks/swebench/run_infer.py
+@@ -50,6 +50,17 @@ from benchmarks.utils.version import get_phased_image_tag_prefix
+ from openhands.sdk import Agent, Conversation, Tool, get_logger
+ from openhands.sdk.agent import ACPAgent
+ from openhands.sdk.context.condenser import LLMSummarizingCondenser
++
++import os as _os
++def _pick_condenser(default):
++    mode = _os.getenv("OH_CONDENSER")
++    if not mode:
++        return default
++    from openhands.sdk.context.condenser import ObservationTrimCondenser
++    presets = {"cap": dict(keep_last=None),
++               "lastn": dict(keep_last=5, old_max_chars=0),
++               "trunc": dict(keep_last=3, old_max_chars=500)}
++    return ObservationTrimCondenser(**presets[mode])
+ from openhands.sdk.workspace import RemoteWorkspace
+ from openhands.tools.task import TaskToolSet
+ from openhands.workspace import APIRemoteWorkspace, ApptainerWorkspace, DockerWorkspace
+@@ -434,7 +445,7 @@ class SWEBenchEvaluation(Evaluation):
+                 llm=agent_llm,
+                 tools=tools,
+                 system_prompt_kwargs={"cli_mode": True},
+-                condenser=condenser,
++                condenser=_pick_condenser(condenser),
+                 agent_context=agent_context,
+                 # TODO: we can enable security analyzer later
+                 # security_analyzer=LLMSecurityAnalyzer(),

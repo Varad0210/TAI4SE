@@ -1,0 +1,17 @@
+agent:
+  model:
+    name: openai/qwen3-8b
+    api_base: http://localhost:8080/v1
+    api_key: mykey
+    temperature: 0.6
+    top_p: 0.95
+    per_instance_cost_limit: 0
+    total_cost_limit: 0
+    per_instance_call_limit: 30
+    max_input_tokens: 12000
+    completion_kwargs:
+      max_tokens: 4096
+      extra_body:
+        chat_template_kwargs: {enable_thinking: true}
+  templates:
+    max_observation_length: 3000
