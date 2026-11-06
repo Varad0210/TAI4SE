@@ -11,9 +11,9 @@ for c in ["oh_none", "oh_default", "oh_cap", "oh_lastn", "oh_trunc"]:
     if log:
         L = [l for l in open(log[0]) if re.match(r"\d{4}-\d\d-\d\d ", l)]
         if L: secs = int((ts(L[-1]) - ts(L[0])).total_seconds())
-    out = open(f"{p}/output.jsonl").readline() if os.path.getsize(f"{p}/output.jsonl") else ""
+    out = open(f"{p}/output.jsonl").readline() if os.path.exists(f"{p}/output.jsonl") and os.path.getsize(f"{p}/output.jsonl") else ""
     if not out:
-        err = open(f"{p}/output_errors.jsonl").readline()
+        err = open(f"{p}/output_errors.jsonl").readline() if os.path.exists(f"{p}/output_errors.jsonl") else ""
         msg = json.loads(err)["error"][-150:] if err else "no output"
         print(f"== {c}: FAILED | time {secs}s | {msg}"); continue
     d = json.loads(out)

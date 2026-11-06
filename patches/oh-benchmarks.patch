@@ -29,3 +29,14 @@ index 8ccb3f33..42b153d1 100644
                  agent_context=agent_context,
                  # TODO: we can enable security analyzer later
                  # security_analyzer=LLMSecurityAnalyzer(),
+diff --git a/benchmarks/utils/agent_context.py b/benchmarks/utils/agent_context.py
+index 3a15e8c8..814a34f3 100644
+--- a/benchmarks/utils/agent_context.py
++++ b/benchmarks/utils/agent_context.py
+@@ -9,5 +9,5 @@ def create_agent_context() -> AgentContext | None:
+ 
+     Respects EXTENSIONS_REF environment variable when loading skills.
+     """
+-    skills = load_public_skills()
++    skills = []  # no public skills: keeps prompt small, matches SWE-agent
+     return AgentContext(skills=skills) if skills else None

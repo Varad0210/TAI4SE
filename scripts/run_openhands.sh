@@ -20,7 +20,7 @@ run
 
 # First run on a new task fails on a known image-tag bug (OpenHands/benchmarks #733).
 # If there's no output, add the tag OpenHands expects and run again.
-if [ ! -s $D/qwen3-8b_sdk_*_maxiter_30/output.jsonl ]; then
+if grep -qs "Built image tags" $D/qwen3-8b_sdk_*_maxiter_30/output_errors.jsonl; then
   SDK=$(git -C vendor/software-agent-sdk rev-parse --short=7 HEAD)
   B=$(git rev-parse --short=7 HEAD)
   for t in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep "eval-agent-server:${SDK}-sweb"); do
