@@ -1,0 +1,11 @@
+{
+  "model": "openai/qwen-fl",
+  "base_url": "http://localhost:11434/v1",
+  "api_key": "dummy",
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "native_tool_calling": true,
+  "_comment_model": "openai/ prefix routes through LiteLLM's OpenAI-compatible path. 'qwen-fl' is the large-context variant you build with the Modelfile in preflight.py, NOT the stock ollama tag -- the stock tag serves at num_ctx=4096 and will silently truncate every trajectory.",
+  "_comment_base_url": "localhost works when the agent runs on the host. If the agent runs inside Docker, use http://host.docker.internal:11434/v1 instead.",
+  "_comment_native_tool_calling": "Set false if preflight.py reports the model does not emit clean tool calls. Record which setting you used -- it is a result, not a detail."
+}
