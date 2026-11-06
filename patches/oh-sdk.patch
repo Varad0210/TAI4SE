@@ -1,0 +1,52 @@
+diff --git a/openhands-sdk/openhands/sdk/context/condenser/__init__.py b/openhands-sdk/openhands/sdk/context/condenser/__init__.py
+index 09c7ad09b..8d4d00a58 100644
+--- a/openhands-sdk/openhands/sdk/context/condenser/__init__.py
++++ b/openhands-sdk/openhands/sdk/context/condenser/__init__.py
+@@ -18,3 +18,4 @@ __all__ = [
+     "LLMSummarizingCondenser",
+     "NoCondensationAvailableException",
+ ]
++from openhands.sdk.context.condenser.custom_condensers import ObservationTrimCondenser  # noqa
+diff --git a/openhands-sdk/openhands/sdk/context/condenser/custom_condensers.py b/openhands-sdk/openhands/sdk/context/condenser/custom_condensers.py
+new file mode 100644
+index 000000000..e7b23fbd7
+--- /dev/null
++++ b/openhands-sdk/openhands/sdk/context/condenser/custom_condensers.py
+@@ -0,0 +1,37 @@
++from openhands.sdk.context.condenser.base import CondenserBase
++from openhands.sdk.context.view import View
++from openhands.sdk.event import ObservationEvent
++from openhands.sdk.event.condenser import Condensation
++from openhands.sdk.llm import LLM, TextContent
++
++
++class ObservationTrimCondenser(CondenserBase):
++    keep_last: int | None = None
++    old_max_chars: int = 0
++    max_chars: int = 3000
++
++    def _cut(self, ev, limit, note):
++        obs = ev.observation
++        parts, changed = [], False
++        for c in obs.content:
++            if isinstance(c, TextContent) and len(c.text) > limit:
++                parts.append(c.model_copy(update={"text": c.text[:limit] + note}))
++                changed = True
++            else:
++                parts.append(c)
++        if not changed:
++            return ev
++        return ev.model_copy(update={"observation": obs.model_copy(update={"content": parts})})
++
++    def condense(self, view: View, agent_llm: LLM | None = None) -> View | Condensation:
++        idx = [i for i, e in enumerate(view.events) if isinstance(e, ObservationEvent)]
++        old = set(idx[: -self.keep_last]) if self.keep_last else set()
++        events = []
++        for i, e in enumerate(view.events):
++            if i in old:
++                note = "[old output omitted]" if self.old_max_chars == 0 else "\n[...truncated old output]"
++                e = self._cut(e, self.old_max_chars, note)
++            elif isinstance(e, ObservationEvent):
++                e = self._cut(e, self.max_chars, "\n[...output too long, truncated]")
++            events.append(e)
++        return View(events=events)
