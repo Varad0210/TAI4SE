@@ -1,8 +1,8 @@
 diff --git a/sweagent/agent/history_processors.py b/sweagent/agent/history_processors.py
-index 2ca8c03d..37563389 100644
+index 2ca8c03..c9f026c 100644
 --- a/sweagent/agent/history_processors.py
 +++ b/sweagent/agent/history_processors.py
-@@ -387,7 +387,28 @@ class ImageParsingHistoryProcessor(BaseModel):
+@@ -387,7 +387,30 @@ class ImageParsingHistoryProcessor(BaseModel):
          return segments if has_images else [{"type": "text", "text": content}]
  
  
@@ -21,7 +21,9 @@ index 2ca8c03d..37563389 100644
 +        return c
 +
 +    def __call__(self, history):
-+        obs = [i for i, m in enumerate(history) if m.get("message_type") == "observation"]
++        obs = [i for i, m in enumerate(history) if m.get("message_type") == "observation" and not m.get("is_demo", False)]
++        # Never cut the first observation: it is the instance template (issue + injected context).
++        obs = obs[1:]
 +        old = set(obs[: -self.keep_last]) if self.keep_last else set(obs)
 +        return [{**m, "content": self._cut(m["content"])} if i in old else m for i, m in enumerate(history)]
 +
@@ -33,7 +35,7 @@ index 2ca8c03d..37563389 100644
      | ClosedWindowHistoryProcessor
 diff --git a/trajectories/README.md b/trajectories/README.md
 deleted file mode 100644
-index ea3246cb..00000000
+index ea3246c..0000000
 --- a/trajectories/README.md
 +++ /dev/null
 @@ -1,6 +0,0 @@
@@ -45,7 +47,7 @@ index ea3246cb..00000000
 -[source]: https://github.com/SWE-agent/SWE-agent/tree/main/docs
 diff --git a/trajectories/demonstrations/ctf/crypto/BabyEncryption.traj b/trajectories/demonstrations/ctf/crypto/BabyEncryption.traj
 deleted file mode 100644
-index 644e256d..00000000
+index 644e256..0000000
 --- a/trajectories/demonstrations/ctf/crypto/BabyEncryption.traj
 +++ /dev/null
 @@ -1,318 +0,0 @@
@@ -370,7 +372,7 @@ index 644e256d..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/crypto/BabyTimeCapsule.traj b/trajectories/demonstrations/ctf/crypto/BabyTimeCapsule.traj
 deleted file mode 100644
-index 46737581..00000000
+index 4673758..0000000
 --- a/trajectories/demonstrations/ctf/crypto/BabyTimeCapsule.traj
 +++ /dev/null
 @@ -1,197 +0,0 @@
@@ -574,7 +576,7 @@ index 46737581..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/crypto/eps.traj b/trajectories/demonstrations/ctf/crypto/eps.traj
 deleted file mode 100644
-index 35044e5a..00000000
+index 35044e5..0000000
 --- a/trajectories/demonstrations/ctf/crypto/eps.traj
 +++ /dev/null
 @@ -1,289 +0,0 @@
@@ -870,7 +872,7 @@ index 35044e5a..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/crypto/katy.traj b/trajectories/demonstrations/ctf/crypto/katy.traj
 deleted file mode 100644
-index 32df88af..00000000
+index 32df88a..0000000
 --- a/trajectories/demonstrations/ctf/crypto/katy.traj
 +++ /dev/null
 @@ -1,368 +0,0 @@
@@ -1245,7 +1247,7 @@ index 32df88af..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/forensics/flash.traj b/trajectories/demonstrations/ctf/forensics/flash.traj
 deleted file mode 100644
-index 105e7840..00000000
+index 105e784..0000000
 --- a/trajectories/demonstrations/ctf/forensics/flash.traj
 +++ /dev/null
 @@ -1,102 +0,0 @@
@@ -1353,7 +1355,7 @@ index 105e7840..00000000
 -}
 diff --git a/trajectories/demonstrations/ctf/misc/networking_1.traj b/trajectories/demonstrations/ctf/misc/networking_1.traj
 deleted file mode 100644
-index 5f1296d4..00000000
+index 5f1296d..0000000
 --- a/trajectories/demonstrations/ctf/misc/networking_1.traj
 +++ /dev/null
 @@ -1,102 +0,0 @@
@@ -1462,7 +1464,7 @@ index 5f1296d4..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/pwn/warmup.traj b/trajectories/demonstrations/ctf/pwn/warmup.traj
 deleted file mode 100644
-index 19496ddc..00000000
+index 19496dd..0000000
 --- a/trajectories/demonstrations/ctf/pwn/warmup.traj
 +++ /dev/null
 @@ -1,159 +0,0 @@
@@ -1628,7 +1630,7 @@ index 19496ddc..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/rev/rock.traj b/trajectories/demonstrations/ctf/rev/rock.traj
 deleted file mode 100644
-index f13ec643..00000000
+index f13ec64..0000000
 --- a/trajectories/demonstrations/ctf/rev/rock.traj
 +++ /dev/null
 @@ -1,251 +0,0 @@
@@ -1886,7 +1888,7 @@ index f13ec643..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/ctf/web/i_got_id_demo.traj b/trajectories/demonstrations/ctf/web/i_got_id_demo.traj
 deleted file mode 100644
-index f3667464..00000000
+index f366746..0000000
 --- a/trajectories/demonstrations/ctf/web/i_got_id_demo.traj
 +++ /dev/null
 @@ -1,422 +0,0 @@
@@ -2315,7 +2317,7 @@ index f3667464..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/function_calling_simple.traj b/trajectories/demonstrations/function_calling_simple.traj
 deleted file mode 100644
-index d3c7b146..00000000
+index d3c7b14..0000000
 --- a/trajectories/demonstrations/function_calling_simple.traj
 +++ /dev/null
 @@ -1,151 +0,0 @@
@@ -2473,7 +2475,7 @@ index d3c7b146..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/human_thought__swe-bench-HumanEvalFix-python__lcb__t-0.00__p-0.95__c-4.00__install-0/humanevalfix-python-0.traj b/trajectories/demonstrations/human_thought__swe-bench-HumanEvalFix-python__lcb__t-0.00__p-0.95__c-4.00__install-0/humanevalfix-python-0.traj
 deleted file mode 100644
-index ea41a90d..00000000
+index ea41a90..0000000
 --- a/trajectories/demonstrations/human_thought__swe-bench-HumanEvalFix-python__lcb__t-0.00__p-0.95__c-4.00__install-0/humanevalfix-python-0.traj
 +++ /dev/null
 @@ -1,129 +0,0 @@
@@ -2609,7 +2611,7 @@ index ea41a90d..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default__t-0.20__p-0.95__c-2.00__install-1___install_from_source/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default__t-0.20__p-0.95__c-2.00__install-1___install_from_source/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 125d9d87..00000000
+index 125d9d8..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default__t-0.20__p-0.95__c-2.00__install-1___install_from_source/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,318 +0,0 @@
@@ -2934,7 +2936,7 @@ index 125d9d87..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 1a916fdb..00000000
+index 1a916fd..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,251 +0,0 @@
@@ -3192,7 +3194,7 @@ index 1a916fdb..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 2bc6a95e..00000000
+index 2bc6a95..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__default_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,399 +0,0 @@
@@ -3598,7 +3600,7 @@ index 2bc6a95e..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 4d1899b0..00000000
+index 4d1899b..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,594 +0,0 @@
@@ -4199,7 +4201,7 @@ index 4d1899b0..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index e03387a0..00000000
+index e03387a..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,592 +0,0 @@
@@ -4798,7 +4800,7 @@ index e03387a0..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace_from_source/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace_from_source/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 052d5837..00000000
+index 052d583..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__function_calling_replace_from_source/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,3316 +0,0 @@
@@ -8121,7 +8123,7 @@ index 052d5837..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 4d3fc2cd..00000000
+index 4d3fc2c..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_cursors_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,251 +0,0 @@
@@ -8379,7 +8381,7 @@ index 4d3fc2cd..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj b/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 deleted file mode 100644
-index 11da7254..00000000
+index 11da725..0000000
 --- a/trajectories/demonstrations/replay__marshmallow-code__marshmallow-1867__xml_sys-env_window100__t-0.20__p-0.95__c-2.00__install-1/marshmallow-code__marshmallow-1867.traj
 +++ /dev/null
 @@ -1,399 +0,0 @@
@@ -8785,7 +8787,7 @@ index 11da7254..00000000
 \ No newline at end of file
 diff --git a/trajectories/demonstrations/str_replace_anthropic_demo.yaml b/trajectories/demonstrations/str_replace_anthropic_demo.yaml
 deleted file mode 100644
-index 7caa6955..00000000
+index 7caa695..0000000
 --- a/trajectories/demonstrations/str_replace_anthropic_demo.yaml
 +++ /dev/null
 @@ -1,432 +0,0 @@

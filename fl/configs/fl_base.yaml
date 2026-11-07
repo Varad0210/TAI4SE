@@ -1,0 +1,45 @@
+# Agent config for file-level fault localization.
+# run_cell.py adds: the tool bundle paths, the model block, and one history config.
+agent:
+  templates:
+    system_template: |-
+      You are a careful software engineer. You explore a Python repository to find the file that must be changed to fix a reported issue. You can only read the code. You cannot edit files.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      The repository is in the directory {{working_dir}}. Read the following issue:
+
+      <issue>
+      {{problem_statement}}
+      </issue>
+      {% if repo_context %}
+      To help you, here is a compressed view of the repository. It was made automatically before you started, and it can be incomplete:
+
+      <repository_view>
+      {{repo_context}}
+      </repository_view>
+      {% endif %}
+      Your task: find the source file (not a test file) that must be changed to fix this issue.
+      1. Search and read the code that is related to the issue.
+      2. When you are confident, call submit_localization with a ranked list of at most 10 file paths, most likely first. Use paths relative to {{working_dir}}.
+      Do not try to fix the issue. Do not create or edit files. You must call submit_localization to finish.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your command ran successfully and did not produce any output.
+    max_observation_length: 3000
+  tools:
+    env_variables:
+      PAGER: cat
+      MANPAGER: cat
+      LESS: -R
+      PIP_PROGRESS_BAR: 'off'
+      TQDM_DISABLE: '1'
+      GIT_PAGER: cat
+      WINDOW: 100
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+  max_requeries: 3

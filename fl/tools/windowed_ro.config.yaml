@@ -1,0 +1,32 @@
+# Config for the read-only copy of SWE-agent's tools/windowed bundle.
+# setup_arc.sh copies tools/windowed, removes bin/create, and puts this file in its place.
+tools:
+  goto:
+    signature: "goto <line_number>"
+    docstring: "moves the window to show <line_number>"
+    arguments:
+      - name: line_number
+        type: integer
+        description: "the line number to move the window to"
+        required: true
+  open:
+    signature: 'open "<path>" [<line_number>]'
+    docstring: "opens the file at the given path in the viewer. If line_number is provided, the window will be moved to include that line"
+    arguments:
+      - name: path
+        type: string
+        description: "the path to the file to open"
+        required: true
+      - name: line_number
+        type: integer
+        description: "the line number to move the window to (if not provided, the window will start at the top of the file)"
+        required: false
+  scroll_up:
+    signature: "scroll_up"
+    docstring: "moves the window up {WINDOW} lines"
+    arguments: []
+  scroll_down:
+    signature: "scroll_down"
+    docstring: "moves the window down {WINDOW} lines"
+    arguments: []
+state_command: "_state"
