@@ -1,0 +1,49 @@
+diff --git a/sweagent/agent/history_processors.py b/sweagent/agent/history_processors.py
+index c9f026c..8408529 100644
+--- a/sweagent/agent/history_processors.py
++++ b/sweagent/agent/history_processors.py
+@@ -408,7 +408,44 @@ class TruncateOldObservations(BaseModel):
+         old = set(obs[: -self.keep_last]) if self.keep_last else set(obs)
+         return [{**m, "content": self._cut(m["content"])} if i in old else m for i, m in enumerate(history)]
+ 
++class LoopWarning(BaseModel):
++    """TEST ONLY (TAI4SE loop-break test). If the last n actions and their outputs are the
++    same, add a warning to the last observation. It changes only the model input."""
++
++    type: Literal["loop_warning"] = "loop_warning"
++    n: int = 3
++    message: str = (
++        "NOTE: You ran the same command {n} times in a row and got the same output. "
++        "Do not run it again. Try a different command, or call submit_localization with your best guess."
++    )
++    model_config = ConfigDict(extra="forbid")
++
++    def __call__(self, history: History) -> History:
++        acts = [i for i, m in enumerate(history) if m.get("message_type") == "action"]
++        if len(acts) < self.n:
++            return history
++        last = acts[-self.n:]
++        if len({history[i].get("action", "") for i in last}) != 1:
++            return history
++        outs, obs_idx = [], None
++        for i in last:
++            j = i + 1
++            while j < len(history) and history[j].get("message_type") != "observation":
++                j += 1
++            if j >= len(history):
++                return history
++            outs.append(_get_content_text(history[j]))
++            obs_idx = j
++        if len(set(outs)) != 1:
++            return history
++        new = copy.deepcopy(history[obs_idx])
++        _set_content_text(new, _get_content_text(new) + "\n\n" + self.message.format(n=self.n))
++        return history[:obs_idx] + [new] + history[obs_idx + 1:]
++
++
+ HistoryProcessor = Annotated[
++    LoopWarning
++    |
+     TruncateOldObservations
+     |
+     DefaultHistoryProcessor
