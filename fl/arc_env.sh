@@ -2,7 +2,11 @@
 # Set FL_WORK to your BeeGFS folder before you source it (home has a 40 GB quota).
 : "${FL_WORK:?set FL_WORK to a BeeGFS folder, for example export FL_WORK=/mnt/beegfs/$USER/tai4se-fl}"
 export FL_WORK
-export FL_LOCAL=${FL_LOCAL:-/mnt/local/$USER/fl}          # node-local disk for worktrees
+# Node-local disk for worktrees. /mnt/local is root-owned on some nodes, so fall back to /tmp.
+if [ -z "$FL_LOCAL" ]; then
+  if mkdir -p "/mnt/local/$USER/fl" 2>/dev/null; then FL_LOCAL=/mnt/local/$USER/fl; else FL_LOCAL=/tmp/$USER-fl; fi
+fi
+export FL_LOCAL
 export FL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)   # TAI4SE
 export FL_RESULTS=${FL_RESULTS:-$FL_ROOT/results/swe_qwen2.5_coder_3b_instruct}
 export FL_SIF=${FL_SIF:-$FL_WORK/python311.sif}
