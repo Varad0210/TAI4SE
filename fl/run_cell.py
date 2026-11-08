@@ -30,6 +30,8 @@ import sys
 import threading
 import time
 import urllib.request
+
+import yaml
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -131,8 +133,13 @@ def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str =
     (root_dir / ".bashrc").write_text("")
     out_dir.mkdir(parents=True)
     port, token = free_port(), secrets.token_hex(16)
-    condition = {"tool": cond, "tool_name": CONDITIONS[cond][0], "history": history, "temperature": 0.0,
-                 "top_p": 1.0, "step_limit": 30, "max_output_tokens": 4096, "max_input_tokens": 28672,
+    model_over = {}
+    if variant:
+        model_over = (yaml.safe_load((FL_DIR / "configs" / f"variant_{variant}.yaml").read_text())
+                      .get("agent", {}).get("model", {}))
+    condition = {"tool": cond, "tool_name": CONDITIONS[cond][0], "history": history,
+                 "temperature": model_over.get("temperature", 0.0), "top_p": model_over.get("top_p", 1.0),
+                 "seed": model_over.get("completion_kwargs", {}).get("seed"), "step_limit": 30, "max_output_tokens": 4096, "max_input_tokens": 28672,
                  "tool_budget": TOOL_BUDGET, "swe_agent": "3ea751c", "tai4se": tai4se_sha(),
                  "variant": variant or "tool_required_thought"}
     proc, exit_note = None, None
