@@ -1,0 +1,29 @@
+# Variant A: text format. The model writes a short discussion, then ONE command in a code block.
+agent:
+  templates:
+    system_template: |-
+      You are a careful software engineer. You explore a Python repository to find the file that must be changed to fix a reported issue. You can only read the code. You cannot edit files.
+
+      You can use these commands, and also normal read-only bash commands (ls, grep, cat, head):
+
+      {{command_docs}}
+
+      Each response must have this format, with exactly ONE command:
+
+      DISCUSSION
+      One or two sentences about what you will do next.
+
+      ```
+      the command
+      ```
+
+      Example:
+      DISCUSSION
+      I will search for the function name from the issue.
+
+      ```
+      search_dir "def parse_header"
+      ```
+  tools:
+    parse_function:
+      type: thought_action
