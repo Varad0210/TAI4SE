@@ -4,6 +4,8 @@
 #SBATCH -N 1
 #SBATCH --exclusive          # the GPU is not a GRES: do not share the node with another job
 #SBATCH --time=24:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=lli66@ncsu.edu
 #SBATCH -o fl-cell-%x-%j.out
 # Run one cell on one GPU node: start vLLM, run the 50 tasks, stop vLLM.
 # Submit from the TAI4SE folder (not from BeeGFS):

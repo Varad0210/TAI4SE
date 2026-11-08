@@ -41,5 +41,7 @@ agent:
       WINDOW: 100
     enable_bash_tool: true
     parse_function:
-      type: function_calling
+      # Forced tool calls with a required `thought` argument (chosen after the pilot, 2026-11-07).
+      # The parser is added by patches/swe-agent.patch.
+      type: function_calling_thought
   max_requeries: 3

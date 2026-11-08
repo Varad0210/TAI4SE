@@ -19,7 +19,7 @@ TIMING_KEYS = ("env_setup_s", "tool_s", "agent_s", "total_s")
 
 def main(argv) -> int:
     tasks = {t["instance_id"]: t for t in load_tasks()}
-    cells = [Path(a) for a in argv] or sorted(p for p in RESULTS_DIR.iterdir() if p.is_dir() and p.name != "logs")
+    cells = [Path(a) for a in argv] or sorted(p for p in RESULTS_DIR.iterdir() if p.is_dir() and p.name not in ("logs", "pilot"))
     n = 0
     for cell in cells:
         for f in sorted(cell.glob("*.json")):

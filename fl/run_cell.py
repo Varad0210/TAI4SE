@@ -134,7 +134,7 @@ def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str =
     condition = {"tool": cond, "tool_name": CONDITIONS[cond][0], "history": history, "temperature": 0.0,
                  "top_p": 1.0, "step_limit": 30, "max_output_tokens": 4096, "max_input_tokens": 28672,
                  "tool_budget": TOOL_BUDGET, "swe_agent": "3ea751c", "tai4se": tai4se_sha(),
-                 "variant": variant or "function_calling"}
+                 "variant": variant or "tool_required_thought"}
     proc, exit_note = None, None
     t0 = time.perf_counter()
     with open(cell_dir / f"{iid}.container.log", "w") as clog, open(cell_dir / f"{iid}.sweagent.log", "w") as slog:

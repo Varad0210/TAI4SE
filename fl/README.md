@@ -17,7 +17,8 @@ The full design is in `EXPERIMENT_DESIGN.md` (kept outside this repo).
 | `summarize.py` | Writes `all.jsonl`, `summary.csv`, and `summary.md` |
 | `configs/` | Agent prompt and tools (`fl_base.yaml`) and model settings (`qwen25coder3b.yaml`) |
 | `tools/submit_localization` | The end action: a ranked list of at most 10 files |
-| `slurm/` | Slurm jobs for ARC |
+| `reconvert.py` | Rebuilds the records from the `.traj` files after a converter change |
+| `slurm/` | Slurm jobs for ARC (`setup`, `build_contexts`, `run_row`, `run_cell`) |
 
 The history configs are `../configs/{none,mask,custom}.yaml`.
 
@@ -41,13 +42,11 @@ Do all steps on a compute node or in a Slurm job. Do not run work on the login n
    sbatch -J pilot-C0 --time=03:00:00 fl/slurm/run_cell.sbatch C0 mask --only $P
    sbatch -J pilot-C4 --time=03:00:00 fl/slurm/run_cell.sbatch C4 mask --only $P
    ```
-4. Run a full history row (7 jobs), `mask` first:
+4. Run the full experiment: 3 jobs, one per history row (`mask`, `none`, `custom`).
+   Each job runs C0–C6 on one exclusive node with 8 workers, and sends an email at END and FAIL:
    ```bash
-   bash fl/slurm/submit_row.sh mask
-   bash fl/slurm/submit_row.sh none
-   bash fl/slurm/submit_row.sh custom
+   bash fl/slurm/submit_all.sh            # or: sbatch -J row-mask fl/slurm/run_row.sbatch mask
    ```
-   Use `bash fl/slurm/submit_row.sh mask rtx5060ti16g` for the other partition.
 5. Summarize:
    ```bash
    source fl/arc_env.sh && conda activate fl-swea && cd fl && python summarize.py
