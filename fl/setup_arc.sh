@@ -19,14 +19,12 @@ fi
 
 # 2. Named conda envs
 conda env list | grep -q "^$FL_SWEA_ENV " || conda create -y -n "$FL_SWEA_ENV" python=3.11
-conda activate "$FL_SWEA_ENV"
+fl_activate "$FL_SWEA_ENV"
 pip install -e "$ROOT/ext/SWE-agent" datasets -r "$ROOT/compress_tool/requirements.txt"
-SWEREX_VER=$(pip show swe-rex | awk '/^Version:/{print $2}')
-conda deactivate
+SWEREX_VER=$(python -c "import importlib.metadata as m; print(m.version('swe-rex'))")
 conda env list | grep -q "^$FL_VLLM_ENV " || conda create -y -n "$FL_VLLM_ENV" python=3.11
-conda activate "$FL_VLLM_ENV"
+fl_activate "$FL_VLLM_ENV"
 pip install vllm==0.22.1
-conda deactivate
 
 # 3. Container image (python 3.11 + git) and swe-rex inside it at /opt/swerex
 [ -f "$FL_SIF" ] || singularity pull "$FL_SIF" docker://python:3.11
@@ -42,7 +40,7 @@ cp "$ROOT/fl/tools/windowed_ro.config.yaml" "$FL_WORK/tools/windowed_ro/config.y
 
 # 5. Tasks, repos, and model weights
 cd "$ROOT/fl"
-conda activate "$FL_SWEA_ENV"
+fl_activate "$FL_SWEA_ENV"
 python prepare_tasks.py
 python prepare_repos.py
 python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-Coder-3B-Instruct')"

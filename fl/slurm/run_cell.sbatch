@@ -14,7 +14,7 @@ source fl/arc_env.sh
 export VLLM_PORT=$((20000 + SLURM_JOB_ID % 10000))
 LOGDIR=$FL_RESULTS/logs; mkdir -p "$LOGDIR" "$FL_LOCAL"
 
-(conda activate "$FL_VLLM_ENV" && exec bash fl/serve_vllm_qwen25.sh) > "$LOGDIR/vllm-$SLURM_JOB_ID.log" 2>&1 &
+(fl_activate "$FL_VLLM_ENV" && exec bash fl/serve_vllm_qwen25.sh) > "$LOGDIR/vllm-$SLURM_JOB_ID.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null; rm -rf "$FL_LOCAL/runs"' EXIT
 for i in $(seq 1 180); do
@@ -24,6 +24,6 @@ for i in $(seq 1 180); do
 done
 echo "vLLM ready on port $VLLM_PORT"
 
-conda activate "$FL_SWEA_ENV"
+fl_activate "$FL_SWEA_ENV"
 cd fl
 FL_API_BASE="http://127.0.0.1:$VLLM_PORT/v1" python run_cell.py --cond "$COND" --history "$HISTORY" --workers "$WORKERS" "$@"

@@ -8,5 +8,5 @@
 # Submit from the TAI4SE folder (not from BeeGFS):  sbatch fl/slurm/build_contexts.sbatch
 set -eo pipefail
 source fl/arc_env.sh
-conda activate "$FL_SWEA_ENV"
+fl_activate "$FL_SWEA_ENV"
 cd fl && python build_contexts.py

@@ -13,4 +13,10 @@ export PIP_CACHE_DIR=$FL_WORK/pip-cache
 export FL_SWEA_ENV=${FL_SWEA_ENV:-fl-swea}      # SWE-agent + compress tools
 export FL_VLLM_ENV=${FL_VLLM_ENV:-fl-vllm}      # vLLM server
 eval "$(conda shell.bash hook)"
+# On ARC, conda base is /usr. Activating an env from base removes /usr/bin from PATH
+# (git, awk, cp, ...). fl_activate adds the system paths again.
+fl_activate() {
+  conda activate "$1" || return 1
+  case ":$PATH:" in *:/usr/bin:*) ;; *) export PATH="$PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" ;; esac
+}
 module load singularity 2>/dev/null || true
