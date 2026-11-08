@@ -101,7 +101,10 @@ def run_config(task: dict, ctx: dict, port: int, token: str, out_dir: Path) -> d
         "env": {
             "deployment": {"type": "remote", "host": "http://127.0.0.1", "port": port,
                            "auth_token": token, "timeout": 60},
-            "repo": {"type": "preexisting", "repo_name": "testbed", "base_commit": task["base_commit"]},
+            # The worktree is new and already at base_commit. reset=False skips SWE-agent's
+            # reset, which runs `git fetch` from GitHub and can fail at random.
+            "repo": {"type": "preexisting", "repo_name": "testbed", "base_commit": task["base_commit"],
+                     "reset": False},
         },
         "problem_statement": {"type": "text", "id": task["instance_id"], "text": task["problem_statement"],
                               "extra_fields": {"repo_context": ctx.get("text", "")}},
