@@ -61,9 +61,15 @@ def map_exit(raw) -> str:
     return "error" if raw else "no_submit"
 
 
+def real_steps(traj: dict) -> list:
+    """Trajectory steps that did something. This SWE-agent version can save an empty first step."""
+    return [s for s in traj.get("trajectory", [])
+            if (s.get("action") or "").strip() or (s.get("thought") or "").strip()]
+
+
 def build_trajectory(traj: dict) -> list:
     """Map the SWE-agent history to nebius messages. Add action data to each ai turn."""
-    steps = traj.get("trajectory", [])
+    steps = real_steps(traj)
     out, step_i = [], 0
     for m in traj.get("history", []):
         role, mtype = m.get("role"), m.get("message_type")
@@ -76,8 +82,8 @@ def build_trajectory(traj: dict) -> list:
             if mtype in ("action", None) and step_i < len(steps):
                 s = steps[step_i]
                 step_i += 1
-                act = s.get("action", "") or ""
-                thought = (s.get("thought") or m.get("thought") or "").strip()
+                act = m.get("action") or s.get("action", "") or ""
+                thought = (m.get("thought") or s.get("thought") or "").strip()
                 rec.update(thought=thought, action=act, tool=tool_name(act),
                            execution_time=round(s.get("execution_time", 0.0), 3))
                 if thought and thought not in rec["text"]:
@@ -109,7 +115,7 @@ def gold_opened(actions: list, gold: list) -> bool:
 
 def convert(traj: dict, task: dict, ctx: dict, condition: dict, timing: dict, repo_modified) -> dict:
     info = traj.get("info", {})
-    steps = traj.get("trajectory", [])
+    steps = real_steps(traj)
     actions = [s.get("action", "") or "" for s in steps]
     exit_status = map_exit(info.get("exit_status"))
     submitted = parse_submission(info.get("submission") or "") if exit_status == "submitted" else []
