@@ -3,7 +3,7 @@
 See EXPERIMENT_DESIGN.md (outside this repo) for the design.
 All paths come from environment variables, so the same code runs on a laptop and on ARC.
 
-    FL_WORK   work folder (default: <repo>/work). On ARC, put it on BeeGFS.
+    FL_WORK   work folder (default: <repo>/fl/work). On ARC, put it on BeeGFS.
     FL_LOCAL  fast node-local folder for worktrees (default: $FL_WORK/local). On ARC: /mnt/local/$USER.
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # TAI4SE
 FL_DIR = ROOT / "fl"
-WORK = Path(os.environ.get("FL_WORK", ROOT / "work"))
+WORK = Path(os.environ.get("FL_WORK", FL_DIR / "work"))
 LOCAL = Path(os.environ.get("FL_LOCAL", WORK / "local"))
 TASKS_FILE = WORK / "tasks.json"
 REPOS_DIR = WORK / "repos"

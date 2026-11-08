@@ -13,7 +13,8 @@ if [ ! -d "$ROOT/ext/SWE-agent" ]; then
   mkdir -p "$ROOT/ext" && cd "$ROOT/ext"
   git clone https://github.com/SWE-agent/SWE-agent.git
   cd SWE-agent && git checkout 3ea751c087f32b16e039a2233dd6eefecef325d5
-  git apply "$ROOT/patches/swe-agent.patch"
+  git apply "$ROOT/patches/swe-agent.patch"            # team patch (history processors)
+  git apply "$ROOT/patches/swe-agent-lunxiao.patch"    # FL fixes + thought parser, on top
   mkdir -p trajectories                    # SWE-agent crashes if this folder is missing
 fi
 
