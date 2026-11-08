@@ -20,7 +20,7 @@ fi
 # 2. Named conda envs
 conda env list | grep -q "^$FL_SWEA_ENV " || conda create -y -n "$FL_SWEA_ENV" python=3.11
 fl_activate "$FL_SWEA_ENV"
-pip install -e "$ROOT/ext/SWE-agent" datasets -r "$ROOT/compress_tool/requirements.txt"
+pip install -e "$ROOT/ext/SWE-agent" mcp datasets -r "$ROOT/compress_tool/requirements.txt"
 SWEREX_VER=$(python -c "import importlib.metadata as m; print(m.version('swe-rex'))")
 conda env list | grep -q "^$FL_VLLM_ENV " || conda create -y -n "$FL_VLLM_ENV" python=3.11
 fl_activate "$FL_VLLM_ENV"
