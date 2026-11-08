@@ -25,11 +25,10 @@ The history configs are `../configs/{none,mask,custom}.yaml`.
 
 Do all steps on a compute node or in a Slurm job. Do not run work on the login node.
 
-1. Set up once (about 1 h):
+1. Set up once (about 1 h). This makes the named conda envs `fl-swea` and `fl-vllm`:
    ```bash
-   srun -p rtx4060ti16g --time=04:00:00 --pty bash
    export FL_WORK=/mnt/beegfs/$USER/tai4se-fl      # your BeeGFS folder
-   cd ~/TAI4SE && bash fl/setup_arc.sh
+   cd ~/TAI4SE && sbatch fl/slurm/setup.sbatch
    ```
 2. Build the contexts (CPU only). Submit from the TAI4SE folder, not from BeeGFS:
    ```bash
@@ -51,7 +50,7 @@ Do all steps on a compute node or in a Slurm job. Do not run work on the login n
    Use `bash fl/slurm/submit_row.sh mask rtx5060ti16g` for the other partition.
 5. Summarize:
    ```bash
-   source fl/arc_env.sh && cd fl && $FL_PY summarize.py
+   source fl/arc_env.sh && conda activate fl-swea && cd fl && python summarize.py
    ```
 
 A job skips the tasks that are done. To run failed tasks again, add `--retry-errors` to the `run_cell.py` line in `slurm/run_cell.sbatch`.

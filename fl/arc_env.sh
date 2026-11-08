@@ -9,7 +9,8 @@ export FL_SIF=${FL_SIF:-$FL_WORK/python311.sif}
 export FL_SWEREX_VENV=${FL_SWEREX_VENV:-$FL_WORK/swerex-venv}
 export HF_HOME=${HF_HOME:-$FL_WORK/hf}
 export PIP_CACHE_DIR=$FL_WORK/pip-cache
-export SWEAGENT=$FL_WORK/envs/swea/bin/sweagent
-export FL_PY=$FL_WORK/envs/swea/bin/python
-export FL_VLLM=$FL_WORK/envs/vllm/bin/vllm
+# Named conda envs (stored in envs_dirs from ~/.condarc, on BeeGFS)
+export FL_SWEA_ENV=${FL_SWEA_ENV:-fl-swea}      # SWE-agent + compress tools
+export FL_VLLM_ENV=${FL_VLLM_ENV:-fl-vllm}      # vLLM server
+eval "$(conda shell.bash hook)"
 module load singularity 2>/dev/null || true
