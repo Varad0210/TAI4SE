@@ -77,7 +77,11 @@ def build_trajectory(traj: dict) -> list:
                 s = steps[step_i]
                 step_i += 1
                 act = s.get("action", "") or ""
-                rec.update(action=act, tool=tool_name(act), execution_time=round(s.get("execution_time", 0.0), 3))
+                thought = (s.get("thought") or m.get("thought") or "").strip()
+                rec.update(thought=thought, action=act, tool=tool_name(act),
+                           execution_time=round(s.get("execution_time", 0.0), 3))
+                if thought and thought not in rec["text"]:
+                    rec["text"] = (thought + "\n\n" + rec["text"]).strip()
                 if act and act not in rec["text"]:
                     rec["text"] = (rec["text"] + "\n\n" + act).strip()
             out.append(rec)

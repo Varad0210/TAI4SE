@@ -72,6 +72,88 @@ index 496b226..83d7145 100644
                  custom_tokenizer=self.custom_tokenizer,
              )
              output_dict = {"message": output}
+diff --git a/sweagent/tools/parsing.py b/sweagent/tools/parsing.py
+index d2af956..06e93f5 100644
+--- a/sweagent/tools/parsing.py
++++ b/sweagent/tools/parsing.py
+@@ -33,6 +33,7 @@ Or from the command line: `--agent.tools.parse_function.type=thought_action`.
+     Also see [#1130](https://github.com/SWE-agent/SWE-agent/issues/1130).
+ """
+ 
++import copy
+ import json
+ import re
+ import textwrap
+@@ -454,6 +455,36 @@ class FunctionCallingParser(AbstractParseFunction, BaseModel):
+         return message, action
+ 
+ 
++class FunctionCallingThoughtParser(FunctionCallingParser):
++    """Function calling where every tool has a required `thought` argument (TAI4SE).
++
++    With guided decoding (tool_choice=required) a small model writes no free text.
++    The `thought` argument keeps its reasoning: the parser removes it from the
++    arguments, runs the command as usual, and returns it as the thought.
++    """
++
++    type: Literal["function_calling_thought"] = "function_calling_thought"  # type: ignore[assignment]
++
++    def __call__(self, model_response: dict, commands: list[Command], strict=False):
++        message = model_response["message"]
++        tool_calls = model_response.get("tool_calls", None)
++        if tool_calls is None or len(tool_calls) != 1:
++            return super().__call__(model_response, commands, strict)
++        tool_call = copy.deepcopy(tool_calls[0])
++        args = tool_call["function"]["arguments"]
++        if not isinstance(args, dict):
++            try:
++                args = json.loads(args)
++            except json.JSONDecodeError:
++                msg = "Tool call arguments are not valid JSON."
++                raise FunctionCallingFormatError(msg, "invalid_json")
++        thought = args.pop("thought", "") if isinstance(args, dict) else ""
++        tool_call["function"]["arguments"] = args
++        action = self._parse_tool_call(tool_call, commands)
++        thought = str(thought or "").strip()
++        return (thought + ("\n" + message if message else "")).strip(), action
++
++
+ class JsonParser(AbstractParseFunction, BaseModel):
+     """Expects the model response to be a JSON object."""
+ 
+@@ -612,6 +643,7 @@ ParseFunction = (
+     | ActionOnlyParser
+     | XMLThoughtActionParser
+     | XMLFunctionCallingParser
++    | FunctionCallingThoughtParser
+     | FunctionCallingParser
+     | EditFormat
+     | Identity
+diff --git a/sweagent/tools/tools.py b/sweagent/tools/tools.py
+index 13047c5..db43c11 100644
+--- a/sweagent/tools/tools.py
++++ b/sweagent/tools/tools.py
+@@ -192,7 +192,19 @@ class ToolConfig(BaseModel):
+ 
+     @cached_property
+     def tools(self) -> list[dict]:
+-        return [command.get_function_calling_tool() for command in self.commands]
++        tools = [command.get_function_calling_tool() for command in self.commands]
++        if getattr(self.parse_function, "type", "") == "function_calling_thought":
++            # TAI4SE: a required `thought` string comes first, so the model reasons before it acts
++            for tool in tools:
++                params = tool["function"].setdefault("parameters", {"type": "object"})
++                props = params.get("properties", {})
++                params["properties"] = {
++                    "thought": {"type": "string",
++                                "description": "Your short reasoning: what you learned and why you run this command."},
++                    **props,
++                }
++                params["required"] = ["thought", *params.get("required", [])]
++        return tools
+ 
+     # todo: can some of these be moved to ToolHandler?
+     def model_post_init(self, __context):
 diff --git a/trajectories/README.md b/trajectories/README.md
 deleted file mode 100644
 index ea3246c..0000000
