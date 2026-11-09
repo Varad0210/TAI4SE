@@ -36,7 +36,7 @@ def flat(cell: str, r: dict) -> dict:
 def main() -> int:
     rows, n_jsonl = [], 0
     with open(RESULTS_DIR / "all.jsonl", "w") as out:
-        for cell_dir in sorted(p for p in RESULTS_DIR.iterdir() if p.is_dir() and p.name not in ("logs", "pilot")):
+        for cell_dir in sorted(p for p in RESULTS_DIR.glob("C*__*") if p.is_dir()):
             for f in sorted(cell_dir.glob("*.json")):
                 r = json.loads(f.read_text())
                 out.write(json.dumps(r) + "\n")

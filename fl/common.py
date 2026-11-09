@@ -1,6 +1,6 @@
 """Shared constants and helpers for the fault-localization experiment.
 
-See EXPERIMENT_DESIGN.md (outside this repo) for the design.
+See results/swe_qwen2.5_coder_3b_instruct/EXPERIMENT_DESIGN.md for the design and results.
 All paths come from environment variables, so the same code runs on a laptop and on ARC.
 
     FL_WORK   work folder (default: <repo>/fl/work). On ARC, put it on BeeGFS.
@@ -28,8 +28,7 @@ INTERFACES = ("original", "path_compatible")
 INTERFACE = os.environ.get("FL_INTERFACE", "original")
 if INTERFACE not in INTERFACES:
     raise SystemExit(f"FL_INTERFACE must be one of {INTERFACES}, not {INTERFACE!r}")
-RESULTS_DIR = Path(os.environ.get(
-    "FL_RESULTS", ROOT / "results" / (RUN_NAME if INTERFACE == "original" else f"{RUN_NAME}_{INTERFACE}")))
+RESULTS_DIR = Path(os.environ.get("FL_RESULTS", ROOT / "results" / RUN_NAME / INTERFACE))
 
 TOOL_BUDGET = 10_000            # tiktoken o200k_base tokens for every condition
 MAX_SUBMIT = 10                 # submit_localization takes at most this many files

@@ -7,7 +7,7 @@ For each task:
   4. Stop the container, convert the .traj file, and remove the worktree.
 
 A finished task (its JSON exists) is skipped, so a stopped job can continue.
-The vLLM server must already run (see slurm/run_cell.sbatch).
+The vLLM server must already run (see slurm/run_row.sbatch).
 
 Usage:
     python fl/run_cell.py --cond C4 --history mask [--workers 4] [--only ID ...] [--retry-errors]
@@ -122,7 +122,7 @@ def tai4se_sha() -> str:
         return "unknown"
 
 
-def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str = "") -> str:
+def run_task(task: dict, cond: str, history: str, cell_dir: Path) -> str:
     iid = task["instance_id"]
     ctx = json.loads((CONTEXTS_DIR / iid / f"{cond}.json").read_text())
     run_dir = LOCAL / "runs" / cell_dir.name / iid
@@ -136,7 +136,7 @@ def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str =
     condition = {"tool": cond, "tool_name": CONDITIONS[cond][0], "history": history, "temperature": 0.0,
                  "top_p": 1.0, "step_limit": 30, "max_output_tokens": 4096, "max_input_tokens": 28672,
                  "tool_budget": TOOL_BUDGET, "swe_agent": "3ea751c", "tai4se": tai4se_sha(),
-                 "variant": variant or "tool_required_thought", "interface": INTERFACE}
+                 "variant": "tool_required_thought", "interface": INTERFACE}
     proc, exit_note = None, None
     t0 = time.perf_counter()
     with open(cell_dir / f"{iid}.container.log", "w") as clog, open(cell_dir / f"{iid}.sweagent.log", "w") as slog:
@@ -151,8 +151,6 @@ def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str =
                    "--config", str(FL_DIR / "configs" / "fl_base.yaml"),
                    "--config", str(FL_DIR / "configs" / "qwen25coder3b.yaml"),
                    "--config", str(HISTORY_CONFIG[history])]
-            if variant:
-                cmd += ["--config", str(FL_DIR / "configs" / f"variant_{variant}.yaml")]
             cmd += ["--config", str(cfg)]
             try:
                 subprocess.run(cmd, cwd=SWE_AGENT_DIR, stdout=slog, stderr=subprocess.STDOUT,
@@ -203,12 +201,9 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--retry-errors", action="store_true")
-    ap.add_argument("--variant", default="", help="adds configs/variant_<name>.yaml; results go to <cell>__<name>")
     args = ap.parse_args()
 
-    if args.variant and not (FL_DIR / "configs" / f"variant_{args.variant}.yaml").exists():
-        ap.error(f"no configs/variant_{args.variant}.yaml")
-    cell_dir = RESULTS_DIR / (cell_name(args.cond, args.history) + (f"__{args.variant}" if args.variant else ""))
+    cell_dir = RESULTS_DIR / cell_name(args.cond, args.history)
     cell_dir.mkdir(parents=True, exist_ok=True)
     tasks = load_tasks()
     if args.only:
@@ -225,7 +220,7 @@ def main() -> int:
     log(f"cell {cell_dir.name}: {len(todo)} to run, {len(tasks) - len(todo)} done")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(run_task, t, args.cond, args.history, cell_dir, args.variant): t for t in todo}
+        futs = {pool.submit(run_task, t, args.cond, args.history, cell_dir): t for t in todo}
         for f in as_completed(futs):
             try:
                 log(f.result())
