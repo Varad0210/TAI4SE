@@ -1,6 +1,6 @@
 # Experiment design and results: compress_tool × history processor × interface for agentic fault localization
 
-Design: 2026-11-07. Runs: 2026-11-08 (`original`) and 2026-11-09 (`path_compatible`). Branch: `lunxiao-1107` in TAI4SE. Code: `TAI4SE/fl/` (run guide: `fl/README.md`).
+Design: 2026-11-07. Runs: 2026-11-08 (`original`) and 2026-11-09 (`path_compatible`). Branch: `lunxiao-1107` in TAI4SE. Code: `TAI4SE/fl-swe_qwen2.5_coder_3b_instruct/` (run guide: `fl-swe_qwen2.5_coder_3b_instruct/README.md`).
 
 ## 1. Research question
 
@@ -68,7 +68,7 @@ The interface is the agent-computer interface: the tool set that the agent can c
 | Name | What changes |
 |---|---|
 | `original` | SWE-agent's tools as they are. |
-| `path_compatible` | Only `find_file` changes (`fl/tools/find_file_path_compatible`). If the argument contains `/`, the tool matches it as a path from the repo root (wildcards are allowed), not as a file name. If no file matches, the error message tells how to use the tool. The docstring says that a path is allowed. All other settings are the same as in `original`. |
+| `path_compatible` | Only `find_file` changes (`fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible`). If the argument contains `/`, the tool matches it as a path from the repo root (wildcards are allowed), not as a file name. If no file matches, the error message tells how to use the tool. The docstring says that a path is allowed. All other settings are the same as in `original`. |
 
 The runner selects the interface with `FL_INTERFACE` (default `original`). The results of each interface go to a separate folder (`original/` and `path_compatible/`, next to this file). Each record has `condition.interface`.
 

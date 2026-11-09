@@ -1,6 +1,6 @@
 # swe-agent-lunxiao.patch
 
-Apply it after `swe-agent.patch`, on SWE-agent commit `3ea751c` (see `fl/setup_arc.sh`):
+Apply it after `swe-agent.patch`, on SWE-agent commit `3ea751c` (see `fl-swe_qwen2.5_coder_3b_instruct/setup_arc.sh`):
 
     git apply patches/swe-agent.patch
     git apply patches/swe-agent-lunxiao.patch

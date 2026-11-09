@@ -3,7 +3,7 @@
 See results/swe_qwen2.5_coder_3b_instruct/EXPERIMENT_DESIGN.md for the design and results.
 All paths come from environment variables, so the same code runs on a laptop and on ARC.
 
-    FL_WORK   work folder (default: <repo>/fl/work). On ARC, put it on BeeGFS.
+    FL_WORK   work folder (default: <repo>/fl-swe_qwen2.5_coder_3b_instruct/work). On ARC, put it on BeeGFS.
     FL_LOCAL  fast node-local folder for worktrees (default: $FL_WORK/local). On ARC: /mnt/local/$USER.
 """
 
@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # TAI4SE
-FL_DIR = ROOT / "fl"
+FL_DIR = Path(__file__).resolve().parent               # this folder
 WORK = Path(os.environ.get("FL_WORK", FL_DIR / "work"))
 LOCAL = Path(os.environ.get("FL_LOCAL", WORK / "local"))
 TASKS_FILE = WORK / "tasks.json"
@@ -23,7 +23,7 @@ REPOS_DIR = WORK / "repos"
 CONTEXTS_DIR = WORK / "contexts"
 RUN_NAME = "swe_qwen2.5_coder_3b_instruct"   # harness + model
 # Agent-computer interface (tool set). "original": SWE-agent's tools as they are.
-# "path_compatible": find_file also accepts a path (fl/tools/find_file_path_compatible).
+# "path_compatible": find_file also accepts a path (fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible).
 INTERFACES = ("original", "path_compatible")
 INTERFACE = os.environ.get("FL_INTERFACE", "original")
 if INTERFACE not in INTERFACES:

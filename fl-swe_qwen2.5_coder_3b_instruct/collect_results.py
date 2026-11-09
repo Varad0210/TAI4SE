@@ -6,9 +6,9 @@ For each cell folder in SRC:
 Also copies summary.csv and summary.md. Logs, all.jsonl, and other folders are not copied.
 
 Usage:
-    python fl/collect_results.py SRC DST INTERFACE [--jobs 8]
+    python fl-swe_qwen2.5_coder_3b_instruct/collect_results.py SRC DST INTERFACE [--jobs 8]
 Example:
-    python fl/collect_results.py $FL_RESULTS ~/collect/original original
+    python fl-swe_qwen2.5_coder_3b_instruct/collect_results.py $FL_RESULTS ~/collect/original original
 To read a trajectory archive:  tar -xJf trajectories/<cell>.tar.xz
 """
 

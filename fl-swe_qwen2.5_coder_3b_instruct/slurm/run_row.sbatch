@@ -9,15 +9,15 @@
 #SBATCH -o fl-row-%x-%j.out
 # Run one history row (C0..C6) on one node: start vLLM once, then the 7 cells one after another.
 # Submit from the TAI4SE folder (not from BeeGFS):
-#   sbatch -J row-mask fl/slurm/run_row.sbatch mask [extra run_cell.py args, e.g. --only ID ...]
+#   sbatch -J row-mask fl-swe_qwen2.5_coder_3b_instruct/slurm/run_row.sbatch mask [extra run_cell.py args, e.g. --only ID ...]
 # Interface: FL_INTERFACE=path_compatible sbatch ... (default original; results go to a separate folder)
 set -eo pipefail
 HISTORY=$1; shift; WORKERS=${WORKERS:-8}; CONDS=${CONDS:-"C0 C1 C2 C3 C4 C5 C6"}
-source fl/arc_env.sh
+source fl-swe_qwen2.5_coder_3b_instruct/arc_env.sh
 export VLLM_PORT=$((20000 + SLURM_JOB_ID % 10000))
 LOGDIR=$FL_RESULTS/logs; mkdir -p "$LOGDIR" "$FL_LOCAL"
 
-(fl_activate "$FL_VLLM_ENV" && exec bash fl/serve_vllm_qwen25.sh) > "$LOGDIR/vllm-$SLURM_JOB_ID.log" 2>&1 &
+(fl_activate "$FL_VLLM_ENV" && exec bash fl-swe_qwen2.5_coder_3b_instruct/serve_vllm_qwen25.sh) > "$LOGDIR/vllm-$SLURM_JOB_ID.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null; rm -rf "$FL_LOCAL/runs"' EXIT
 for i in $(seq 1 180); do
@@ -28,7 +28,7 @@ done
 echo "vLLM ready on port $VLLM_PORT; node $(hostname); results in $FL_RESULTS"
 
 fl_activate "$FL_SWEA_ENV"
-cd fl
+cd fl-swe_qwen2.5_coder_3b_instruct
 for C in $CONDS; do
   FL_API_BASE="http://127.0.0.1:$VLLM_PORT/v1" python run_cell.py --cond "$C" --history "$HISTORY" --workers "$WORKERS" "$@"
 done

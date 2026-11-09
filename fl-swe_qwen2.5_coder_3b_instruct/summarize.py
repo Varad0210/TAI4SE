@@ -1,7 +1,7 @@
 """Collect all run records into all.jsonl, summary.csv, and a per-cell table.
 
 Usage:
-    python fl/summarize.py
+    python fl-swe_qwen2.5_coder_3b_instruct/summarize.py
 """
 
 import csv

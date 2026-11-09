@@ -1,7 +1,7 @@
 """Clone each repo of the 50 tasks once into $FL_WORK/repos and check the base commits.
 
 Usage:
-    python fl/prepare_repos.py
+    python fl-swe_qwen2.5_coder_3b_instruct/prepare_repos.py
 """
 
 import subprocess

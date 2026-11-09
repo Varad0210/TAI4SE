@@ -10,7 +10,7 @@ A finished task (its JSON exists) is skipped, so a stopped job can continue.
 The vLLM server must already run (see slurm/run_row.sbatch).
 
 Usage:
-    python fl/run_cell.py --cond C4 --history mask [--workers 4] [--only ID ...] [--retry-errors]
+    python fl-swe_qwen2.5_coder_3b_instruct/run_cell.py --cond C4 --history mask [--workers 4] [--only ID ...] [--retry-errors]
 
 Environment:
     FL_SIF          Singularity image with python 3.11 + git (docker://python:3.11)

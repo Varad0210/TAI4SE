@@ -2,10 +2,10 @@
 # One-time setup on ARC. Run it on a compute node, not on the login node:
 #   srun -p rtx4060ti16g --time=04:00:00 --pty bash
 #   export FL_WORK=/mnt/beegfs/$USER/tai4se-fl     # your BeeGFS folder
-#   cd <TAI4SE clone> && bash fl/setup_arc.sh
+#   cd <TAI4SE clone> && bash fl-swe_qwen2.5_coder_3b_instruct/setup_arc.sh
 set -eo pipefail   # no -u: conda activate scripts use unset variables
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-source "$ROOT/fl/arc_env.sh"
+source "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/arc_env.sh"
 mkdir -p "$FL_WORK"/tools "$HF_HOME" "$FL_RESULTS"
 
 # 1. SWE-agent at the pinned commit + our patch
@@ -37,12 +37,12 @@ singularity exec --bind "$FL_SWEREX_VENV:/opt/swerex" "$FL_SIF" bash -c \
 rm -rf "$FL_WORK/tools/windowed_ro"
 cp -r "$ROOT/ext/SWE-agent/tools/windowed" "$FL_WORK/tools/windowed_ro"
 rm -f "$FL_WORK/tools/windowed_ro/bin/create"
-cp "$ROOT/fl/tools/windowed_ro.config.yaml" "$FL_WORK/tools/windowed_ro/config.yaml"
+cp "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/tools/windowed_ro.config.yaml" "$FL_WORK/tools/windowed_ro/config.yaml"
 # 4b. Interface "path_compatible": tools/search with a find_file that also accepts a path
 rm -rf "$FL_WORK/tools/search_path_compatible"
 cp -r "$ROOT/ext/SWE-agent/tools/search" "$FL_WORK/tools/search_path_compatible"
-cp "$ROOT/fl/tools/find_file_path_compatible/bin/find_file" "$FL_WORK/tools/search_path_compatible/bin/find_file"
-cp "$ROOT/fl/tools/find_file_path_compatible/config.yaml" "$FL_WORK/tools/search_path_compatible/config.yaml"
+cp "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible/bin/find_file" "$FL_WORK/tools/search_path_compatible/bin/find_file"
+cp "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible/config.yaml" "$FL_WORK/tools/search_path_compatible/config.yaml"
 
 # 5. Tasks, repos, and model weights
 cd "$ROOT/fl"

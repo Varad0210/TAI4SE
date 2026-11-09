@@ -4,7 +4,7 @@ Each task has: instance_id, repo, base_commit, problem_statement, gold_files.
 gold_files are the files that the gold patch changes ("diff --git a/X b/X").
 
 Usage (needs the `datasets` package and Hugging Face access):
-    python fl/prepare_tasks.py
+    python fl-swe_qwen2.5_coder_3b_instruct/prepare_tasks.py
 """
 
 import json

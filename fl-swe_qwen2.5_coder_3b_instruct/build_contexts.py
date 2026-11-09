@@ -11,7 +11,7 @@ C1 and C2 have no ranking and the tools never cut text. The runner cuts them
 at the budget in sorted path order, with complete file blocks only.
 
 Usage:
-    python fl/build_contexts.py [--only ID ...] [--force]
+    python fl-swe_qwen2.5_coder_3b_instruct/build_contexts.py [--only ID ...] [--force]
 """
 
 import argparse

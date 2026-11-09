@@ -1,4 +1,4 @@
-# Source this file in every ARC shell and job:  source fl/arc_env.sh
+# Source this file in every ARC shell and job:  source fl-swe_qwen2.5_coder_3b_instruct/arc_env.sh
 # Set FL_WORK to your BeeGFS folder before you source it (home has a 40 GB quota).
 : "${FL_WORK:?set FL_WORK to a BeeGFS folder, for example export FL_WORK=/mnt/beegfs/$USER/tai4se-fl}"
 export FL_WORK

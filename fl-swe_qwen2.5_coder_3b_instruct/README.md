@@ -35,28 +35,28 @@ Set `FL_WORK` in each shell before you submit a job.
 1. Set up once (about 1 h). This makes the named conda envs `fl-swea` and `fl-vllm`:
    ```bash
    export FL_WORK=/mnt/beegfs/$USER/tai4se-fl      # your BeeGFS folder
-   cd ~/TAI4SE && sbatch fl/slurm/setup.sbatch
+   cd ~/TAI4SE && sbatch fl-swe_qwen2.5_coder_3b_instruct/slurm/setup.sbatch
    ```
 2. Build the contexts (CPU only). Submit from the TAI4SE folder, not from BeeGFS:
    ```bash
-   sbatch fl/slurm/build_contexts.sbatch
+   sbatch fl-swe_qwen2.5_coder_3b_instruct/slurm/build_contexts.sbatch
    ```
 3. Run one interface: 3 jobs, one per history row (`mask`, `none`, `custom`).
    Each job runs C0–C6 on one exclusive node with 8 workers, and sends an email at END and FAIL:
    ```bash
-   FL_INTERFACE=original bash fl/slurm/submit_all.sh
-   FL_INTERFACE=path_compatible bash fl/slurm/submit_all.sh
+   FL_INTERFACE=original bash fl-swe_qwen2.5_coder_3b_instruct/slurm/submit_all.sh
+   FL_INTERFACE=path_compatible bash fl-swe_qwen2.5_coder_3b_instruct/slurm/submit_all.sh
    ```
    A job skips the tasks that are done. To run failed tasks again (for example, a `git worktree`
    collision when 3 jobs run at the same time), run one row again with `--retry-errors`:
    ```bash
-   FL_INTERFACE=path_compatible sbatch fl/slurm/run_row.sbatch none --retry-errors
+   FL_INTERFACE=path_compatible sbatch fl-swe_qwen2.5_coder_3b_instruct/slurm/run_row.sbatch none --retry-errors
    ```
 4. Summarize and collect (in a job or on a compute node):
    ```bash
-   source fl/arc_env.sh && fl_activate fl-swea
-   python fl/summarize.py
-   python fl/collect_results.py $FL_RESULTS <out_dir>/$FL_INTERFACE $FL_INTERFACE
+   source fl-swe_qwen2.5_coder_3b_instruct/arc_env.sh && fl_activate fl-swea
+   python fl-swe_qwen2.5_coder_3b_instruct/summarize.py
+   python fl-swe_qwen2.5_coder_3b_instruct/collect_results.py $FL_RESULTS <out_dir>/$FL_INTERFACE $FL_INTERFACE
    ```
 
 ## Output
