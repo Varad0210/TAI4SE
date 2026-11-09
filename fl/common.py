@@ -22,7 +22,14 @@ TASKS_FILE = WORK / "tasks.json"
 REPOS_DIR = WORK / "repos"
 CONTEXTS_DIR = WORK / "contexts"
 RUN_NAME = "swe_qwen2.5_coder_3b_instruct"   # harness + model
-RESULTS_DIR = Path(os.environ.get("FL_RESULTS", ROOT / "results" / RUN_NAME))
+# Agent-computer interface (tool set). "original": SWE-agent's tools as they are.
+# "path_compatible": find_file also accepts a path (fl/tools/find_file_path_compatible).
+INTERFACES = ("original", "path_compatible")
+INTERFACE = os.environ.get("FL_INTERFACE", "original")
+if INTERFACE not in INTERFACES:
+    raise SystemExit(f"FL_INTERFACE must be one of {INTERFACES}, not {INTERFACE!r}")
+RESULTS_DIR = Path(os.environ.get(
+    "FL_RESULTS", ROOT / "results" / (RUN_NAME if INTERFACE == "original" else f"{RUN_NAME}_{INTERFACE}")))
 
 TOOL_BUDGET = 10_000            # tiktoken o200k_base tokens for every condition
 MAX_SUBMIT = 10                 # submit_localization takes at most this many files

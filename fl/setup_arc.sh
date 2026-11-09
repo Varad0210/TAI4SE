@@ -38,6 +38,11 @@ rm -rf "$FL_WORK/tools/windowed_ro"
 cp -r "$ROOT/ext/SWE-agent/tools/windowed" "$FL_WORK/tools/windowed_ro"
 rm -f "$FL_WORK/tools/windowed_ro/bin/create"
 cp "$ROOT/fl/tools/windowed_ro.config.yaml" "$FL_WORK/tools/windowed_ro/config.yaml"
+# 4b. Interface "path_compatible": tools/search with a find_file that also accepts a path
+rm -rf "$FL_WORK/tools/search_path_compatible"
+cp -r "$ROOT/ext/SWE-agent/tools/search" "$FL_WORK/tools/search_path_compatible"
+cp "$ROOT/fl/tools/find_file_path_compatible/bin/find_file" "$FL_WORK/tools/search_path_compatible/bin/find_file"
+cp "$ROOT/fl/tools/find_file_path_compatible/config.yaml" "$FL_WORK/tools/search_path_compatible/config.yaml"
 
 # 5. Tasks, repos, and model weights
 cd "$ROOT/fl"

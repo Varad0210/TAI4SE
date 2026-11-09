@@ -15,7 +15,7 @@ Usage:
 Environment:
     FL_SIF          Singularity image with python 3.11 + git (docker://python:3.11)
     FL_SWEREX_VENV  venv with swe-rex, made inside the image at /opt/swerex (see setup_arc.sh)
-    FL_WORK, FL_LOCAL, FL_RESULTS  see common.py
+    FL_WORK, FL_LOCAL, FL_RESULTS, FL_INTERFACE  see common.py
     SWEAGENT        sweagent executable (default: sweagent on PATH)
 """
 
@@ -33,7 +33,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from common import (CONDITIONS, CONTEXTS_DIR, FL_DIR, LOCAL, REPOS_DIR, RESULTS_DIR, ROOT, TOOL_BUDGET,
+from common import (CONDITIONS, CONTEXTS_DIR, FL_DIR, INTERFACE, LOCAL, REPOS_DIR, RESULTS_DIR, ROOT, TOOL_BUDGET,
                     WORK, add_worktree, cell_name, git, load_tasks, remove_worktree)
 from convert import convert
 
@@ -88,7 +88,9 @@ def start_container(wt: Path, root_dir: Path, port: int, token: str, log_file) -
 
 def bundles() -> list:
     return [{"path": str(SWE_AGENT_DIR / "tools" / "registry")},
-            {"path": str(SWE_AGENT_DIR / "tools" / "search")},
+            # setup_arc.sh builds search_path_compatible from tools/search (only find_file changes)
+            {"path": str(SWE_AGENT_DIR / "tools" / "search") if INTERFACE == "original"
+             else str(WORK / "tools" / f"search_{INTERFACE}")},
             {"path": str(WORK / "tools" / "windowed_ro")},
             {"path": str(FL_DIR / "tools" / "submit_localization")}]
 
@@ -134,7 +136,7 @@ def run_task(task: dict, cond: str, history: str, cell_dir: Path, variant: str =
     condition = {"tool": cond, "tool_name": CONDITIONS[cond][0], "history": history, "temperature": 0.0,
                  "top_p": 1.0, "step_limit": 30, "max_output_tokens": 4096, "max_input_tokens": 28672,
                  "tool_budget": TOOL_BUDGET, "swe_agent": "3ea751c", "tai4se": tai4se_sha(),
-                 "variant": variant or "tool_required_thought"}
+                 "variant": variant or "tool_required_thought", "interface": INTERFACE}
     proc, exit_note = None, None
     t0 = time.perf_counter()
     with open(cell_dir / f"{iid}.container.log", "w") as clog, open(cell_dir / f"{iid}.sweagent.log", "w") as slog:
@@ -219,6 +221,7 @@ def main() -> int:
             if not args.retry_errors or json.loads(f.read_text())["exit_status"] != "error":
                 continue
         todo.append(t)
+    log(f"interface {INTERFACE}; results in {RESULTS_DIR}")
     log(f"cell {cell_dir.name}: {len(todo)} to run, {len(tasks) - len(todo)} done")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:

@@ -10,6 +10,7 @@
 # Run one history row (C0..C6) on one node: start vLLM once, then the 7 cells one after another.
 # Submit from the TAI4SE folder (not from BeeGFS):
 #   sbatch -J row-mask fl/slurm/run_row.sbatch mask [extra run_cell.py args, e.g. --only ID ...]
+# Interface: FL_INTERFACE=path_compatible sbatch ... (default original; results go to a separate folder)
 set -eo pipefail
 HISTORY=$1; shift; WORKERS=${WORKERS:-8}; CONDS=${CONDS:-"C0 C1 C2 C3 C4 C5 C6"}
 source fl/arc_env.sh

@@ -8,7 +8,10 @@ if [ -z "$FL_LOCAL" ]; then
 fi
 export FL_LOCAL
 export FL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)   # TAI4SE
-export FL_RESULTS=${FL_RESULTS:-$FL_ROOT/results/swe_qwen2.5_coder_3b_instruct}
+export FL_INTERFACE=${FL_INTERFACE:-original}     # original | path_compatible (see common.py)
+if [ "$FL_INTERFACE" = original ]; then _fl_run=swe_qwen2.5_coder_3b_instruct
+else _fl_run=swe_qwen2.5_coder_3b_instruct_$FL_INTERFACE; fi
+export FL_RESULTS=${FL_RESULTS:-$FL_ROOT/results/$_fl_run}
 export FL_SIF=${FL_SIF:-$FL_WORK/python311.sif}
 export FL_SWEREX_VENV=${FL_SWEREX_VENV:-$FL_WORK/swerex-venv}
 export HF_HOME=${HF_HOME:-$FL_WORK/hf}
