@@ -1,0 +1,56 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-14894",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises from the `_sparse_fit` method in the `SVR` class when the `support_vectors_` attribute is empty. This leads to a division by zero error. The fix involves checking if `support_vectors_` is empty before performing the division.\n\nFILES:\nsklearn/svm/base.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "sklearn/svm/base.py"
+ ],
+ "gold_files": [
+  "sklearn/svm/base.py"
+ ],
+ "condition": {
+  "tool": "C2",
+  "tool_name": "file_signatures",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9764,
+  "over_budget": true,
+  "cut_by_runner": true,
+  "files_kept": 239,
+  "gold_in_context": false,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 10499,
+  "completion_tokens": 67,
+  "total_tokens": 10566,
+  "tool_s": 0.58,
+  "latency_s": 24.89,
+  "total_s": 25.47
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-14855",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the `get_admin_url` method in `django.contrib.admin.helpers`, which generates URLs for admin actions. The problem arises when a ForeignKey field is listed in `readonly_fields`, causing the URL to be incorrect. The solution involves modifying the `reverse` call to include the `current_app` parameter, which specifies the current name of the Admin Site.\n\nFILES:\ndjango/contrib/admin/helpers.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/contrib/admin/helpers.py"
+ ],
+ "gold_files": [
+  "django/contrib/admin/helpers.py"
+ ],
+ "condition": {
+  "tool": "C2",
+  "tool_name": "file_signatures",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19864,
+  "over_budget": true,
+  "cut_by_runner": true,
+  "files_kept": 318,
+  "gold_in_context": true,
+  "gold_rank_in_context": 173
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 20158,
+  "completion_tokens": 88,
+  "total_tokens": 20246,
+  "tool_s": 0.918,
+  "latency_s": 45.78,
+  "total_s": 46.7
+ }
+}

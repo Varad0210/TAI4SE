@@ -1,0 +1,65 @@
+{
+ "instance_id": "django__django-10914",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the permissions of files uploaded to the Django FileSystemStorage. The problem arises because the tempfile.NamedTemporaryFile + os.rename sequence causes the resulting file permissions to be 0o0600 on some systems, which is inconsistent with the default behavior of the FileSystemStorage. To fix this, we need to ensure that the permissions are set correctly when the file is moved from the temporary location to the final destination.\n\nFILES:\ndjango/core/files/uploadedfile.py\ndjango/core/files/uploadhandler.py\ndjango/core/files/storage.py\ndjango/contrib/sessions/backends/file.py\ndjango/core/files/move.py\ndjango/forms/fields.py\ndjango/db/models/fields/files.py\ndjango/http/multipartparser.py\ndjango/utils/archive.py\ndjango/forms/widgets.py\ndjango/core/files/images.py\ndjango/test/client.py\ndjango/contrib/staticfiles/management/commands/collectstatic.py\ndjango/utils/encoding.py\ndjango/core/management/commands/makemessages.py\ndjango/core/mail/backends/filebased.py\ndjango/http/request.py\ndjango/core/management/commands/compilemessages.py\ndjango/utils/autoreload.py\ndjango/utils/_os.py\ndjango/contrib/staticfiles/storage.py\ndjango/urls/resolvers.py\ndjango/contrib/admin/bin/compress.py\ndjango/core/files/base.py\ndjango/core/mail/message.py\ndjango/contrib/gis/utils/ogrinspect.py\ndjango/db/migrations/questioner.py\ndjango/contrib/staticfiles/finders.py\ndjango/forms/models.py\ndjango/core/cache/backends/filebased.py\ndjango/core/files/temp.py\ndjango/conf/__init__.py\ndjango/contrib/gis/geoip2/base.py\ndjango/db/models/sql/query.py\ndjango/template/defaultfilters.py\ndjango/contrib/gis/geos/prototypes/io.py\ndjango/core/management/base.py\ndjango/http/response.py\ndjango/utils/feedgenerator.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/files/uploadedfile.py",
+  "django/core/files/uploadhandler.py",
+  "django/core/files/storage.py",
+  "django/contrib/sessions/backends/file.py",
+  "django/core/files/move.py",
+  "django/forms/fields.py",
+  "django/db/models/fields/files.py",
+  "django/http/multipartparser.py",
+  "django/utils/archive.py",
+  "django/forms/widgets.py"
+ ],
+ "gold_files": [
+  "django/conf/global_settings.py"
+ ],
+ "condition": {
+  "tool": "C6",
+  "tool_name": "bm25_graph",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 3025,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 39,
+  "gold_in_context": false,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 10,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3564,
+  "completion_tokens": 391,
+  "total_tokens": 3955,
+  "tool_s": 2.138,
+  "latency_s": 19.98,
+  "total_s": 22.12
+ }
+}

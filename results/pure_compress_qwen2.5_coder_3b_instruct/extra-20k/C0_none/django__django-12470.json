@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-12470",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the `Parent` model's `Meta.ordering` is set to `[\"-pk\"]`, which should order by descending primary key. However, the `Child` model inherits from `Parent` and does not override the `Meta.ordering` attribute. As a result, the `Child` model uses the `Parent`'s `Meta.ordering`, which is `[\"-pk\"]`. This causes the query to be ordered by ascending primary key instead of descending.\n\nFILES:\ndjango/db/models/options.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/db/models/options.py"
+ ],
+ "gold_files": [
+  "django/db/models/sql/compiler.py"
+ ],
+ "condition": {
+  "tool": "C0",
+  "tool_name": "none",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 0,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 0,
+  "gold_in_context": null,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": null,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 289,
+  "completion_tokens": 112,
+  "total_tokens": 401,
+  "tool_s": 0.0,
+  "latency_s": 3.98,
+  "total_s": 3.98
+ }
+}
