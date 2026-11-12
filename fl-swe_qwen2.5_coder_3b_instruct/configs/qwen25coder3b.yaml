@@ -1,0 +1,20 @@
+# Model settings. The vLLM server runs scripts/serve_vllm_qwen25.sh.
+agent:
+  model:
+    name: openai/qwen2.5-coder-3b
+    api_base: http://127.0.0.1:8080/v1
+    api_key: mykey
+    temperature: 0.0
+    top_p: 1.0
+    per_instance_cost_limit: 0
+    total_cost_limit: 0
+    per_instance_call_limit: 30
+    max_input_tokens: 28672
+    max_output_tokens: 4096
+    # Count tokens with the real Qwen tokenizer (stats and the max_input_tokens check).
+    custom_tokenizer: {identifier: Qwen/Qwen2.5-Coder-3B-Instruct}
+    # Few retries: a code error must stop the task fast, not after ~14 min.
+    retry: {retries: 3, min_wait: 5, max_wait: 30}
+    completion_kwargs:
+      max_tokens: 4096
+      tool_choice: required     # guided decoding: the 3B model must return a valid tool call
