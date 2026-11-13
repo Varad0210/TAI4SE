@@ -10,7 +10,7 @@ Model: **`Qwen/Qwen2.5-Coder-3B` (base, not instruct)**.
     conda activate vllm && GPU_UTIL=0.80 fl-oh_qwen2.5_coder_3b/serve_vllm_qwen25_base.sh   # terminal 1
     TASKS="django__django-10914 sympy__sympy-20154" fl-oh_qwen2.5_coder_3b/run_row.sh none  # terminal 2: pilot
     for h in none mask custom; do fl-oh_qwen2.5_coder_3b/run_row.sh $h; done                # full grid
-    FL_RESULTS=results/oh_qwen2.5_coder_3b python3 fl-swe_qwen2.5_coder_3b_instruct/summarize.py
+    FL_RESULTS=fl-oh_qwen2.5_coder_3b/results python3 fl-swe_qwen2.5_coder_3b_instruct/summarize.py
 
 `run_row.sh` resumes (finished tasks are skipped). `RETRY_ERRORS=1` runs tasks again that hit an infra error.
 Fedora: open port 8080 for the docker zone (see `../COMPRESSION.md`).
@@ -18,7 +18,7 @@ Fedora: open port 8080 for the docker zone (see `../COMPRESSION.md`).
 ## Results (2026-11-13, local RTX 5070 under WSL2, 4 workers, ~30 min per row)
 
 Records, `summary.csv`, `summary.md`, and raw OpenHands output (`trajectories/*.jsonl.xz`) are in
-`results/oh_qwen2.5_coder_3b/`. In the records, each observation is cut to 3,000 chars like the team records;
+`results/` (in this folder). In the records, each observation is cut to 3,000 chars like the team records;
 the raw output has the full text. hit@1 out of 50 tasks, C0:
 
 | | none | mask | custom | submitted | median tokens |
@@ -56,7 +56,7 @@ the localization prompt (`prompts/fl.j2`), 30 steps, temperature 0, top_p 1, 4,0
 - **Stuck detector**: off by default (`FL_NO_STUCK_DETECTION=1`), so runs stop only at the 30-step limit, as in
   SWE-agent. In the pilot, the base model repeated one action and the detector ended both runs after ~40 s.
   With `FL_NO_STUCK_DETECTION=` (empty) the detector stays on, and such runs get exit status `stuck`.
-  `patches/oh-benchmarks-fl.patch` (only with `FL_KEEP_AGENT_ERRORS=1`) keeps step-limit, stuck, and overflow runs
+  `patches/oh-benchmarks-fl.patch` in this folder (only with `FL_KEEP_AGENT_ERRORS=1`) keeps step-limit, stuck, and overflow runs
   as results, instead of retrying them as crashes and losing their history.
 - `format_errors` = OpenHands `AgentErrorEvent`s (invalid tool calls). `agent_s` = first to last event. `env_setup_s` is not recorded.
 - Environment: the same as the team. One image (OpenHands agent server on `python:3.11`, no repo dependencies), not
@@ -73,4 +73,6 @@ the localization prompt (`prompts/fl.j2`), 30 steps, temperature 0, top_p 1, 4,0
 | `configs/qwen25coder3b_base.json` | OpenHands LLM config |
 | `prompts/fl.j2` | Localization prompt |
 | `run_row.sh` | One history row: `swebench-infer` (critic `pass`, 1 critic run) → `convert_oh.py` |
-| `convert_oh.py` | OpenHands output → `results/oh_qwen2.5_coder_3b/C0_none__<history>/<id>.json` + raw `.jsonl.xz` |
+| `patches/oh-benchmarks-fl.patch` | FL mode for OpenHands `run_infer.py`, on top of `../patches/oh-benchmarks.patch` |
+| `results/` | 150 records (`C0_none__<history>/`), `summary.csv`, `summary.md`, raw output (`trajectories/`) |
+| `convert_oh.py` | OpenHands output → `results/C0_none__<history>/<id>.json` + raw `.jsonl.xz` |

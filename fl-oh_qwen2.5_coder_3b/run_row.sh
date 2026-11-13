@@ -73,5 +73,5 @@ run() {
 if [ -n "$RETRY_ERRORS" ]; then drop_errors ""; fi
 run
 
-# Records in the team's schema -> results/oh_qwen2.5_coder_3b/C0_none__<history>/<instance_id>.json
+# Records in the team's schema -> fl-oh_qwen2.5_coder_3b/results/C0_none__<history>/<instance_id>.json
 "$B/.venv/bin/python" "$FL/convert_oh.py" "$(run_dir)" "$HISTORY" "$LLM_CONFIG"   # this venv has `datasets`

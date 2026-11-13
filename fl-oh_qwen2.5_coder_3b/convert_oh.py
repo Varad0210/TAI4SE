@@ -3,11 +3,11 @@
 The schema, metrics and file names are the same as in
 ../fl-swe_qwen2.5_coder_3b_instruct/convert.py, so the team's summarize.py works on these records:
 
-    FL_RESULTS=results/oh_qwen2.5_coder_3b python fl-swe_qwen2.5_coder_3b_instruct/summarize.py
+    FL_RESULTS=fl-oh_qwen2.5_coder_3b/results python fl-swe_qwen2.5_coder_3b_instruct/summarize.py
 
 Input: the OpenHands run folder (it holds output.critic_attempt_1.jsonl).
-Output: results/oh_qwen2.5_coder_3b/C0_none__<history>/<instance_id>.json, and the raw
-OpenHands records as results/oh_qwen2.5_coder_3b/trajectories/C0_none__<history>.jsonl.xz.
+Output: fl-oh_qwen2.5_coder_3b/results/C0_none__<history>/<instance_id>.json, and the raw
+OpenHands records as fl-oh_qwen2.5_coder_3b/results/trajectories/C0_none__<history>.jsonl.xz.
 
 Usage (the benchmarks venv has `datasets`):
     ext/benchmarks/.venv/bin/python fl-oh_qwen2.5_coder_3b/convert_oh.py <oh_run_dir> <history> <llm_config.json>
@@ -31,7 +31,7 @@ from convert import READ_CMDS, score  # noqa: E402  same hit@k / rr as the team
 from prepare_tasks import gold_files  # noqa: E402  same gold label as the team
 
 MODEL_NAME = "Qwen2.5-Coder-3B"
-RESULTS_DIR = Path(os.environ.get("FL_OH_RESULTS", ROOT / "results" / "oh_qwen2.5_coder_3b"))
+RESULTS_DIR = Path(os.environ.get("FL_OH_RESULTS", FL_DIR / "results"))
 OH_CONDENSER = {"none": "cap", "mask": "lastn", "custom": "trunc"}
 PY_PATH = re.compile(r"[\w./-]+\.py\b")
 

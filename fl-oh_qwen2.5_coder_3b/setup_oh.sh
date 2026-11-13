@@ -21,10 +21,10 @@ fi
   echo "oh-sdk.patch is not applied in $B/vendor/software-agent-sdk (no ObservationTrimCondenser)"; exit 1; }
 
 # FL patch on top of the team patch: keep step-limit / stuck / overflow runs as results.
-if git -C "$B" apply --reverse --check "$ROOT/patches/oh-benchmarks-fl.patch" 2>/dev/null; then
+if git -C "$B" apply --reverse --check "$ROOT/fl-oh_qwen2.5_coder_3b/patches/oh-benchmarks-fl.patch" 2>/dev/null; then
   echo "oh-benchmarks-fl.patch already applied"
 else
-  git -C "$B" apply "$ROOT/patches/oh-benchmarks-fl.patch"
+  git -C "$B" apply "$ROOT/fl-oh_qwen2.5_coder_3b/patches/oh-benchmarks-fl.patch"
 fi
 (cd "$B" && make build)              # installs OpenHands into ext/benchmarks/.venv via uv
 
