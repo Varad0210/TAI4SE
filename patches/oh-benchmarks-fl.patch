@@ -1,0 +1,93 @@
+diff --git a/benchmarks/swebench/run_infer.py b/benchmarks/swebench/run_infer.py
+index 42b153d1..b875f817 100644
+--- a/benchmarks/swebench/run_infer.py
++++ b/benchmarks/swebench/run_infer.py
+@@ -48,6 +48,8 @@ from benchmarks.utils.models import (
+ from benchmarks.utils.tool_presets import get_tools_for_preset
+ from benchmarks.utils.version import get_phased_image_tag_prefix
+ from openhands.sdk import Agent, Conversation, Tool, get_logger
++from openhands.sdk.conversation.exceptions import ConversationRunError
++from openhands.sdk.conversation.state import ConversationExecutionStatus
+ from openhands.sdk.agent import ACPAgent
+ from openhands.sdk.context.condenser import LLMSummarizingCondenser
+ 
+@@ -281,7 +283,17 @@ class SWEBenchEvaluation(Evaluation):
+         wrap_needed = self.should_wrap_instance(instance)
+         agent_server_image = base_agent_image
+ 
+-        if self.metadata.workspace_type == "docker":
++        fl_image = _os.getenv("FL_IMAGE")
++        if fl_image and self.metadata.workspace_type == "docker":
++            # FL runs: one shared agent-server image (python:3.11 base, no repo deps), like the
++            # SWE-agent FL runs. The repo clones are mounted read-only at /repos.
++            workspace = DockerWorkspace(
++                server_image=fl_image,
++                working_dir="/workspace",
++                forward_env=forward_env or [],
++                volumes=[f"{_os.environ['FL_REPOS']}:/repos:ro"],
++            )
++        elif self.metadata.workspace_type == "docker":
+             built = ensure_local_image(
+                 agent_server_image=base_agent_image,
+                 base_image=official_docker_image,
+@@ -470,13 +482,25 @@ class SWEBenchEvaluation(Evaluation):
+             callbacks=[persist_callback],
+             max_iteration_per_run=self.metadata.max_iterations,
+             delete_on_close=True,
++            # FL_NO_STUCK_DETECTION=1: stop only at the step limit, like SWE-agent (no stuck detector).
++            stuck_detection=not _os.getenv("FL_NO_STUCK_DETECTION"),
+         )
+ 
+         logger.info("repo_path: %s", repo_path)
+         source_repo_path = self.get_source_repo_path(instance)
+-        cp_testbed_repo = workspace.execute_command(
+-            f"mkdir -p {repo_path} ; cp -r {source_repo_path}/. {repo_path}"
+-        )
++        if _os.getenv("FL_IMAGE"):
++            # Check out base_commit from the mounted clone. --shared reads its objects in place.
++            src = "/repos/" + instance.data["repo"].replace("/", "__")
++            cp_testbed_repo = workspace.execute_command(
++                f"git config --global --add safe.directory '*' && "
++                f"git clone -q --shared --no-checkout {src} {repo_path} && cd {repo_path} && "
++                f"git -c advice.detachedHead=false checkout -q {instance.data['base_commit']}",
++                timeout=600,
++            )
++        else:
++            cp_testbed_repo = workspace.execute_command(
++                f"mkdir -p {repo_path} ; cp -r {source_repo_path}/. {repo_path}"
++            )
+         assert cp_testbed_repo.exit_code == 0, (
+             f"cp_testbed_repo failed: {cp_testbed_repo.stderr}"
+         )
+@@ -493,7 +517,21 @@ class SWEBenchEvaluation(Evaluation):
+         with workspace_keepalive(self.metadata.agent_type, workspace):
+             conversation.send_message(instruction)
+             # Run conversation with fake user responses to handle agent messages
+-            run_conversation_with_fake_user_response(conversation)
++            fl_end = None
++            try:
++                run_conversation_with_fake_user_response(conversation)
++            except ConversationRunError as e:
++                # FL_KEEP_AGENT_ERRORS=1 (fault-localization runs): the step limit, a stuck
++                # agent, and a context overflow are results, not crashes. Keep the history
++                # instead of retrying. Infra errors (server gone, HTTP errors) still raise.
++                if not _os.getenv("FL_KEEP_AGENT_ERRORS"):
++                    raise
++                status = conversation.state.execution_status
++                if status not in (ConversationExecutionStatus.ERROR,
++                                  ConversationExecutionStatus.STUCK):
++                    raise
++                fl_end = {"status": status.value, "detail": str(e)[-1000:]}
++                logger.warning("FL: %s ended with %s: %s", instance.id, status.value, str(e)[-300:])
+ 
+         # git add
+         workspace.execute_command(f"cd {repo_path} ; git add -A")
+@@ -522,6 +560,8 @@ class SWEBenchEvaluation(Evaluation):
+         test_result: dict[str, Any] = {
+             "git_patch": git_patch,
+         }
++        if _os.getenv("FL_KEEP_AGENT_ERRORS"):
++            test_result["fl_end"] = fl_end
+         if isinstance(agent, ACPAgent):
+             add_acp_agent_metadata(test_result, conversation)
+ 
