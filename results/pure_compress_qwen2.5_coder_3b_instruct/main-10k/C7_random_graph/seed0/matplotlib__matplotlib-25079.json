@@ -1,0 +1,62 @@
+{
+ "instance_id": "matplotlib__matplotlib-25079",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises from a change in how `LogNorm` handles vmin and vmax in matplotlib 3.6.3. Specifically, the `LogNorm` class now requires that vmin and vmax be positive and not zero. This change affects the way the colorbar is updated when the norm is changed after the colorbar has been created.\n\nFILES:\nmatplotlib/colors.py\nmatplotlib/colorbar.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "matplotlib/colors.py",
+  "matplotlib/colorbar.py"
+ ],
+ "gold_files": [
+  "lib/matplotlib/colors.py"
+ ],
+ "condition": {
+  "tool": "C7",
+  "tool_name": "random_graph",
+  "ranking": "random_gold",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 2567,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 58,
+  "gold_in_context": true,
+  "gold_rank_in_context": 31,
+  "view_tokens": 2567,
+  "ratio_view": 1.0,
+  "gold_in_candidates": true,
+  "gold_lost_at": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 2,
+  "valid_path_rate": 0.0,
+  "top1_valid": false,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3970,
+  "completion_tokens": 83,
+  "total_tokens": 4053,
+  "tool_s": 1.62,
+  "latency_s": 13.71,
+  "total_s": 15.33
+ }
+}

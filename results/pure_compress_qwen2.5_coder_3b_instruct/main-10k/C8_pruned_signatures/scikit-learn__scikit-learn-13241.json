@@ -1,0 +1,64 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-13241",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue describes differences in the results of KernelPCA with the rbf kernel, which could be due to the initialization of the PCA model or the way the data is being processed. The `KernelPCA` class in scikit-learn uses a random state for initialization, which might lead to different results across runs. To ensure reproducibility, we need to set the random state explicitly.\n\nFILES:\nsklearn/decomposition/kernel_pca.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "sklearn/decomposition/kernel_pca.py"
+ ],
+ "gold_files": [
+  "sklearn/decomposition/kernel_pca.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9999,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 433,
+  "gold_in_context": true,
+  "gold_rank_in_context": 335,
+  "view_tokens": 39650,
+  "ratio_view": 3.965,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 39650,
+  "prune_rate": 0.126,
+  "prune_ratio": 3.965
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 10417,
+  "completion_tokens": 93,
+  "total_tokens": 10510,
+  "tool_s": 28.84,
+  "latency_s": 9.09,
+  "total_s": 37.93
+ }
+}

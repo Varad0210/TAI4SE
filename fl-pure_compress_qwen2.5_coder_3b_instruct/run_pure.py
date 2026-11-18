@@ -3,7 +3,10 @@
 No agent harness: the model gets the issue and the tool output in one prompt and answers once.
 A finished run (its JSON exists) is skipped, so a stopped job can continue.
 
-Output: $PURE_RESULTS/<level>/<cond>_<name>/<instance_id>.json
+Input: the compression records of build_compression.py ($FL_WORK/pure_contexts/<level>/...).
+C7 has one run per seed, and only for the tasks that have a C7 record (C6 shows the gold file).
+
+Output: $PURE_RESULTS/<level>/<cond>_<name>/<instance_id>.json (C7: .../seed<n>/<instance_id>.json)
 
 Usage:
     python run_pure.py --level main-10k [--conds C0 C4] [--only ID ...] [--workers 16] [--retry-errors]
@@ -19,8 +22,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from pure_config import (API_BASE, API_KEY, BUDGETS, CONDITIONS, MAX_MODEL_LEN, MAX_OUTPUT_TOKENS,
-                         MAX_SUBMIT, MODEL_NAME, RESULTS_ROOT, ROOT, SEED, SERVED_MODEL, TEMPERATURE,
-                         TOP_P, git, load_tasks, repo_dir)
+                         MAX_SUBMIT, MODEL_NAME, RANKING, RESULTS_ROOT, ROOT, SEED, SERVED_MODEL,
+                         TEMPERATURE, TOP_P, cell_dir, context_file, git, load_tasks, repo_dir, variants)
 
 from common import files_in_output  # noqa: E402  (SWE-agent folder)
 from convert import normalize_path, score  # noqa: E402  (SWE-agent folder: same scoring)
@@ -113,9 +116,21 @@ def tai4se_sha() -> str:
         return "unknown"
 
 
-def run_one(task: dict, cond: str, level: str, out_dir, sha: str) -> str:
-    budget, ctx_root = BUDGETS[level]
-    ctx = json.loads((ctx_root / task["instance_id"] / f"{cond}.json").read_text())
+def context_summary(ctx: dict) -> dict:
+    """The output fields of the compression record, and its compression and pruning numbers."""
+    out = {k: ctx.get(k) for k in ("token_count", "over_budget", "cut_by_runner", "files_kept",
+                                   "gold_in_context", "gold_rank_in_context")}
+    c = ctx.get("compression") or {}
+    out.update({k: c.get(k) for k in ("view_tokens", "ratio_view", "gold_in_candidates", "gold_lost_at")})
+    p = ctx.get("pruning")
+    if p:
+        out.update(prune_input_tokens=p.get("input_tokens"), prune_rate=p.get("rate"), prune_ratio=p.get("ratio"))
+    return out
+
+
+def run_one(task: dict, cond: str, seed, level: str, out_dir, sha: str) -> str:
+    budget = BUDGETS[level]
+    ctx = json.loads(context_file(level, task["instance_id"], cond, seed).read_text())
     messages = build_prompt(task, ctx)
     t0 = time.perf_counter()
     response, usage, finish, error = call_model(messages)
@@ -151,11 +166,10 @@ def run_one(task: dict, cond: str, level: str, out_dir, sha: str) -> str:
         "error": error,
         "submitted_files": files,
         "gold_files": gold,
-        "condition": {"tool": cond, "tool_name": CONDITIONS[cond][0], "level": level, "tool_budget": budget,
-                      "harness": "none", "temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED,
+        "condition": {"tool": cond, "tool_name": CONDITIONS[cond][0], "ranking": RANKING[cond], "seed": seed,
+                      "level": level, "tool_budget": budget, "harness": "none", "temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED,
                       "max_output_tokens": MAX_OUTPUT_TOKENS, "max_model_len": MAX_MODEL_LEN, "tai4se": sha},
-        "context": {k: ctx.get(k) for k in ("token_count", "over_budget", "cut_by_runner", "files_kept",
-                                             "gold_in_context", "gold_rank_in_context")},
+        "context": context_summary(ctx),
         "metrics": metrics,
         "cost": {"prompt_tokens": usage.get("prompt_tokens", 0),
                  "completion_tokens": usage.get("completion_tokens", 0),
@@ -164,7 +178,8 @@ def run_one(task: dict, cond: str, level: str, out_dir, sha: str) -> str:
                  "total_s": round(latency + ctx.get("tool_s", 0.0), 2)},
     }
     (out_dir / f"{task['instance_id']}.json").write_text(json.dumps(rec, indent=1))
-    return (f"{level} {cond} {task['instance_id']} exit={exit_status} hit@1={metrics['hit@1']} "
+    name = cond if seed is None else f"{cond}/seed{seed}"
+    return (f"{level} {name} {task['instance_id']} exit={exit_status} hit@1={metrics['hit@1']} "
             f"n={len(files)} valid={metrics['valid_path_rate']} in={rec['cost']['prompt_tokens']} "
             f"out={rec['cost']['completion_tokens']} t={latency}s")
 
@@ -183,19 +198,29 @@ def main() -> int:
         tasks = [t for t in tasks if t["instance_id"] in set(a.only)]
     sha = tai4se_sha()
     todo = []
+    missing = []
     for cond in a.conds:
-        out_dir = RESULTS_ROOT / a.level / f"{cond}_{CONDITIONS[cond][0]}"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        for t in tasks:
-            f = out_dir / f"{t['instance_id']}.json"
-            if f.exists() and not (a.retry_errors and json.loads(f.read_text())["exit_status"] == "error"):
-                continue
-            todo.append((t, cond, out_dir))
-    for t, _, _ in todo:          # fill the repo file cache before the threads start
+        for seed in variants(cond):
+            out_dir = cell_dir(a.level, cond, seed)
+            for t in tasks:
+                if not context_file(a.level, t["instance_id"], cond, seed).exists():
+                    if cond != "C7":          # C7 has records only where C6 shows the gold file
+                        missing.append((cond, t["instance_id"]))
+                    continue
+                f = out_dir / f"{t['instance_id']}.json"
+                if f.exists() and not (a.retry_errors and json.loads(f.read_text())["exit_status"] == "error"):
+                    continue
+                out_dir.mkdir(parents=True, exist_ok=True)
+                todo.append((t, cond, seed, out_dir))
+    if missing:
+        print(f"no compression record for {len(missing)} runs, for example {missing[:3]}; "
+              "run build_compression.py first", flush=True)
+        return 1
+    for t, *_ in todo:            # fill the repo file cache before the threads start
         repo_files(t)
     print(f"{a.level}: {len(todo)} runs to do -> {RESULTS_ROOT / a.level}", flush=True)
     with ThreadPoolExecutor(a.workers) as pool:
-        futs = {pool.submit(run_one, t, c, a.level, d, sha): (t["instance_id"], c) for t, c, d in todo}
+        futs = {pool.submit(run_one, t, c, s, a.level, d, sha): (t["instance_id"], c, s) for t, c, s, d in todo}
         for f in as_completed(futs):
             try:
                 print(time.strftime("%H:%M:%S"), f.result(), flush=True)
