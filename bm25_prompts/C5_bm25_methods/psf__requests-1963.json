@@ -1,0 +1,209 @@
+{
+ "instance_id": "psf__requests-1963",
+ "condition": "C5_bm25_methods",
+ "gold_files": [
+  "requests/sessions.py"
+ ],
+ "context": {
+  "token_count": 1677,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 22,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "repository_view": "requests/sessions.py\n  L84 SessionRedirectMixin.resolve_redirects(self, resp, req, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L205 Session.__init__(self)\n  L427 Session.post(self, url, data=None, **kwargs)\n  L466 Session.send(self, request, **kwargs)\n  L397 Session.get(self, url, **kwargs)\n  L301 Session.request(self, method, url, params=None, data=None, headers=None, cookies=None, files=None, auth=None, timeout=None, allow_redirects=True, proxies=None, hooks=None, stream=None, verify=None, cert=None)\n  L407 Session.options(self, url, **kwargs)\n  L417 Session.head(self, url, **kwargs)\n  L437 Session.put(self, url, data=None, **kwargs)\n  L447 Session.patch(self, url, data=None, **kwargs)\n  L457 Session.delete(self, url, **kwargs)\n  L67 merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict)\n  L262 Session.prepare_request(self, request)\n  L34 merge_setting(request_setting, session_setting, dict_class=OrderedDict)\n  L544 Session.close(self)\nrequests/api.py\n  L17 request(method, url, **kwargs)\n  L80 post(url, data=None, **kwargs)\n  L47 get(url, **kwargs)\n  L58 options(url, **kwargs)\n  L69 head(url, **kwargs)\n  L91 put(url, data=None, **kwargs)\n  L102 patch(url, data=None, **kwargs)\n  L113 delete(url, **kwargs)\nrequests/packages/urllib3/connectionpool.py\n  L382 HTTPConnectionPool.urlopen(self, method, url, body=None, headers=None, retries=3, redirect=True, assert_same_host=True, timeout=_Default, pool_timeout=None, release_conn=None, **response_kw)\n  L663 connection_from_url(url, **kw)\n  L260 HTTPConnectionPool._make_request(self, conn, method, url, timeout=_Default, **httplib_request_kw)\n  L219 HTTPConnectionPool._put_conn(self, conn)\n  L136 HTTPConnectionPool.__init__(self, host, port=None, strict=False, timeout=Timeout.DEFAULT_TIMEOUT, maxsize=1, block=False, headers=None, _proxy=None, _proxy_headers=None)\n  L165 HTTPConnectionPool._new_conn(self)\n  L629 HTTPSConnectionPool._new_conn(self)\n  L363 HTTPConnectionPool.is_same_host(self, url)\n  L186 HTTPConnectionPool._get_conn(self, timeout=None)\nrequests/models.py\n  L604 Response.is_redirect(self)\n  L521 Response.__init__(self)\n  L274 PreparedRequest.__init__(self)\n  L703 Response.text(self)\n  L324 PreparedRequest.prepare_url(self, url, params)\n  L615 Response.iter_content(self, chunk_size=1, decode_unicode=False)\n  L740 Response.json(self, **kwargs)\n  L653 Response.iter_lines(self, chunk_size=ITER_CHUNK_SIZE, decode_unicode=None)\nrequests/packages/urllib3/util.py\n  L335 parse_url(url)\n  L180 Timeout.clone(self)\n  L520 resolve_cert_reqs(candidate)\n  L611 ssl_wrap_socket(sock, keyfile=None, certfile=None, cert_reqs=None, ca_certs=None, server_hostname=None, ssl_version=None)\n  L165 Timeout.from_float(cls, timeout)\n  L428 make_headers(keep_alive=None, accept_encoding=None, user_agent=None, basic_auth=None, proxy_basic_auth=None)\nrequests/packages/urllib3/poolmanager.py\n  L135 PoolManager.urlopen(self, method, url, redirect=True, **kw)\n  L97 PoolManager.connection_from_host(self, host, port=None, scheme='http')\n  L243 ProxyManager.urlopen(self, method, url, redirect=True, **kw)\n  L71 PoolManager._new_pool(self, scheme, host, port)\nrequests/utils.py\n  L235 unquote_header_value(value, is_filename=False)\n  L68 get_netrc_auth(url)\n  L432 dotted_netmask(mask)\n  L469 get_environ_proxies(url)\n  L419 address_in_network(ip, net)\n  L201 parse_dict_header(value)\n  L170 parse_list_header(value)\n  L596 guess_json_utf(data)\n  L114 guess_filename(obj)\n  L121 from_key_val_list(value)\nrequests/cookies.py\n  L114 extract_cookies_to_jar(jar, request, response)\n  L176 RequestsCookieJar.get(self, name, default=None, domain=None, path=None)\n  L131 get_cookie_header(jar, request)\n  L77 MockRequest.get_new_headers(self)\n  L47 MockRequest.get_full_url(self)\nrequests/auth.py\n  L149 HTTPDigestAuth.handle_401(self, r, **kwargs)\n  L66 HTTPDigestAuth.build_digest_header(self, method, url)\nrequests/packages/urllib3/contrib/ntlmpool.py\n  L47 NTLMConnectionPool._new_conn(self)\n  L33 NTLMConnectionPool.__init__(self, user, pw, authurl, *args, **kwargs)\nrequests/packages/urllib3/response.py\n  L104 HTTPResponse.get_redirect_location(self)\n  L141 HTTPResponse.read(self, amt=None, decode_content=None, cache_content=False)\n  L219 HTTPResponse.stream(self, amt=2 ** 16, decode_content=None)\n  L243 HTTPResponse.from_httplib(ResponseCls, r, **response_kw)\n  L298 HTTPResponse.fileno(self)\nrequests/packages/chardet/chardistribution.py\n  L103 CharDistributionAnalysis.get_order(self, aBuf)\n  L222 EUCJPDistributionAnalysis.get_order(self, aBuf)\n  L118 EUCTWDistributionAnalysis.get_order(self, aBuf)\n  L137 EUCKRDistributionAnalysis.get_order(self, aBuf)\n  L156 GB2312DistributionAnalysis.get_order(self, aBuf)\nrequests/adapters.py\n  L158 HTTPAdapter.build_response(self, req, resp)\n  L234 HTTPAdapter.request_url(self, request, proxies)\n  L258 HTTPAdapter.add_headers(self, request, **kwargs)\n  L121 HTTPAdapter.cert_verify(self, conn, url, verify, cert)\n  L272 HTTPAdapter.proxy_headers(self, proxy)\n  L294 HTTPAdapter.send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L194 HTTPAdapter.get_connection(self, url, proxies=None)\n  L104 HTTPAdapter.init_poolmanager(self, connections, maxsize, block=DEFAULT_POOLBLOCK)\nrequests/packages/urllib3/request.py\n  L89 RequestMethods.request_encode_body(self, method, url, fields=None, headers=None, encode_multipart=True, multipart_boundary=None, **urlopen_kw)\nrequests/packages/chardet/hebrewprober.py\n  L193 HebrewProber.feed(self, aBuf)\n  L180 HebrewProber.is_non_final(self, c)\nrequests/packages/chardet/latin1prober.py\n  L124 Latin1Prober.get_confidence(self)\nrequests/packages/urllib3/packages/ssl_match_hostname/_implementation.py\n  L14 _dnsname_match(dn, hostname, max_wildcards=1)\nrequests/packages/urllib3/packages/ordered_dict.py\n  L143 OrderedDict.update(*args, **kwds)\n  L45 OrderedDict.__setitem__(self, key, value, dict_setitem=dict.__setitem__)\nrequests/packages/urllib3/fields.py\n  L161 RequestField.make_multipart(self, content_disposition=None, content_type=None, content_location=None)\nrequests/packages/chardet/jpcntx.py\n  L139 JapaneseContextAnalysis.feed(self, aBuf, aLen)\n  L176 JapaneseContextAnalysis.get_order(self, aBuf)\nrequests/packages/urllib3/connection.py\n  L131 VerifiedHTTPSConnection.connect(self)\n  L61 HTTPConnection._new_conn(self)\nrequests/packages/urllib3/exceptions.py\n  L117 LocationParseError.__init__(self, location)",
+ "swe_agent": {
+  "interface": "path_compatible",
+  "first_user_prompt": "<uploaded_files>\n/testbed\n</uploaded_files>\nThe repository is in the directory /testbed. Read the following issue:\n\n<issue>\n`Session.resolve_redirects` copies the original request for all subsequent requests, can cause incorrect method selection\nConsider the following redirection chain:\n\n```\nPOST /do_something HTTP/1.1\nHost: server.example.com\n...\n\nHTTP/1.1 303 See Other\nLocation: /new_thing_1513\n\nGET /new_thing_1513\nHost: server.example.com\n...\n\nHTTP/1.1 307 Temporary Redirect\nLocation: //failover.example.com/new_thing_1513\n```\n\nThe intermediate 303 See Other has caused the POST to be converted to\na GET.  The subsequent 307 should preserve the GET.  However, because\n`Session.resolve_redirects` starts each iteration by copying the _original_\nrequest object, Requests will issue a POST!\n\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically before you started, and it can be incomplete:\n\n<repository_view>\nrequests/sessions.py\n  L84 SessionRedirectMixin.resolve_redirects(self, resp, req, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L205 Session.__init__(self)\n  L427 Session.post(self, url, data=None, **kwargs)\n  L466 Session.send(self, request, **kwargs)\n  L397 Session.get(self, url, **kwargs)\n  L301 Session.request(self, method, url, params=None, data=None, headers=None, cookies=None, files=None, auth=None, timeout=None, allow_redirects=True, proxies=None, hooks=None, stream=None, verify=None, cert=None)\n  L407 Session.options(self, url, **kwargs)\n  L417 Session.head(self, url, **kwargs)\n  L437 Session.put(self, url, data=None, **kwargs)\n  L447 Session.patch(self, url, data=None, **kwargs)\n  L457 Session.delete(self, url, **kwargs)\n  L67 merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict)\n  L262 Session.prepare_request(self, request)\n  L34 merge_setting(request_setting, session_setting, dict_class=OrderedDict)\n  L544 Session.close(self)\nrequests/api.py\n  L17 request(method, url, **kwargs)\n  L80 post(url, data=None, **kwargs)\n  L47 get(url, **kwargs)\n  L58 options(url, **kwargs)\n  L69 head(url, **kwargs)\n  L91 put(url, data=None, **kwargs)\n  L102 patch(url, data=None, **kwargs)\n  L113 delete(url, **kwargs)\nrequests/packages/urllib3/connectionpool.py\n  L382 HTTPConnectionPool.urlopen(self, method, url, body=None, headers=None, retries=3, redirect=True, assert_same_host=True, timeout=_Default, pool_timeout=None, release_conn=None, **response_kw)\n  L663 connection_from_url(url, **kw)\n  L260 HTTPConnectionPool._make_request(self, conn, method, url, timeout=_Default, **httplib_request_kw)\n  L219 HTTPConnectionPool._put_conn(self, conn)\n  L136 HTTPConnectionPool.__init__(self, host, port=None, strict=False, timeout=Timeout.DEFAULT_TIMEOUT, maxsize=1, block=False, headers=None, _proxy=None, _proxy_headers=None)\n  L165 HTTPConnectionPool._new_conn(self)\n  L629 HTTPSConnectionPool._new_conn(self)\n  L363 HTTPConnectionPool.is_same_host(self, url)\n  L186 HTTPConnectionPool._get_conn(self, timeout=None)\nrequests/models.py\n  L604 Response.is_redirect(self)\n  L521 Response.__init__(self)\n  L274 PreparedRequest.__init__(self)\n  L703 Response.text(self)\n  L324 PreparedRequest.prepare_url(self, url, params)\n  L615 Response.iter_content(self, chunk_size=1, decode_unicode=False)\n  L740 Response.json(self, **kwargs)\n  L653 Response.iter_lines(self, chunk_size=ITER_CHUNK_SIZE, decode_unicode=None)\nrequests/packages/urllib3/util.py\n  L335 parse_url(url)\n  L180 Timeout.clone(self)\n  L520 resolve_cert_reqs(candidate)\n  L611 ssl_wrap_socket(sock, keyfile=None, certfile=None, cert_reqs=None, ca_certs=None, server_hostname=None, ssl_version=None)\n  L165 Timeout.from_float(cls, timeout)\n  L428 make_headers(keep_alive=None, accept_encoding=None, user_agent=None, basic_auth=None, proxy_basic_auth=None)\nrequests/packages/urllib3/poolmanager.py\n  L135 PoolManager.urlopen(self, method, url, redirect=True, **kw)\n  L97 PoolManager.connection_from_host(self, host, port=None, scheme='http')\n  L243 ProxyManager.urlopen(self, method, url, redirect=True, **kw)\n  L71 PoolManager._new_pool(self, scheme, host, port)\nrequests/utils.py\n  L235 unquote_header_value(value, is_filename=False)\n  L68 get_netrc_auth(url)\n  L432 dotted_netmask(mask)\n  L469 get_environ_proxies(url)\n  L419 address_in_network(ip, net)\n  L201 parse_dict_header(value)\n  L170 parse_list_header(value)\n  L596 guess_json_utf(data)\n  L114 guess_filename(obj)\n  L121 from_key_val_list(value)\nrequests/cookies.py\n  L114 extract_cookies_to_jar(jar, request, response)\n  L176 RequestsCookieJar.get(self, name, default=None, domain=None, path=None)\n  L131 get_cookie_header(jar, request)\n  L77 MockRequest.get_new_headers(self)\n  L47 MockRequest.get_full_url(self)\nrequests/auth.py\n  L149 HTTPDigestAuth.handle_401(self, r, **kwargs)\n  L66 HTTPDigestAuth.build_digest_header(self, method, url)\nrequests/packages/urllib3/contrib/ntlmpool.py\n  L47 NTLMConnectionPool._new_conn(self)\n  L33 NTLMConnectionPool.__init__(self, user, pw, authurl, *args, **kwargs)\nrequests/packages/urllib3/response.py\n  L104 HTTPResponse.get_redirect_location(self)\n  L141 HTTPResponse.read(self, amt=None, decode_content=None, cache_content=False)\n  L219 HTTPResponse.stream(self, amt=2 ** 16, decode_content=None)\n  L243 HTTPResponse.from_httplib(ResponseCls, r, **response_kw)\n  L298 HTTPResponse.fileno(self)\nrequests/packages/chardet/chardistribution.py\n  L103 CharDistributionAnalysis.get_order(self, aBuf)\n  L222 EUCJPDistributionAnalysis.get_order(self, aBuf)\n  L118 EUCTWDistributionAnalysis.get_order(self, aBuf)\n  L137 EUCKRDistributionAnalysis.get_order(self, aBuf)\n  L156 GB2312DistributionAnalysis.get_order(self, aBuf)\nrequests/adapters.py\n  L158 HTTPAdapter.build_response(self, req, resp)\n  L234 HTTPAdapter.request_url(self, request, proxies)\n  L258 HTTPAdapter.add_headers(self, request, **kwargs)\n  L121 HTTPAdapter.cert_verify(self, conn, url, verify, cert)\n  L272 HTTPAdapter.proxy_headers(self, proxy)\n  L294 HTTPAdapter.send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L194 HTTPAdapter.get_connection(self, url, proxies=None)\n  L104 HTTPAdapter.init_poolmanager(self, connections, maxsize, block=DEFAULT_POOLBLOCK)\nrequests/packages/urllib3/request.py\n  L89 RequestMethods.request_encode_body(self, method, url, fields=None, headers=None, encode_multipart=True, multipart_boundary=None, **urlopen_kw)\nrequests/packages/chardet/hebrewprober.py\n  L193 HebrewProber.feed(self, aBuf)\n  L180 HebrewProber.is_non_final(self, c)\nrequests/packages/chardet/latin1prober.py\n  L124 Latin1Prober.get_confidence(self)\nrequests/packages/urllib3/packages/ssl_match_hostname/_implementation.py\n  L14 _dnsname_match(dn, hostname, max_wildcards=1)\nrequests/packages/urllib3/packages/ordered_dict.py\n  L143 OrderedDict.update(*args, **kwds)\n  L45 OrderedDict.__setitem__(self, key, value, dict_setitem=dict.__setitem__)\nrequests/packages/urllib3/fields.py\n  L161 RequestField.make_multipart(self, content_disposition=None, content_type=None, content_location=None)\nrequests/packages/chardet/jpcntx.py\n  L139 JapaneseContextAnalysis.feed(self, aBuf, aLen)\n  L176 JapaneseContextAnalysis.get_order(self, aBuf)\nrequests/packages/urllib3/connection.py\n  L131 VerifiedHTTPSConnection.connect(self)\n  L61 HTTPConnection._new_conn(self)\nrequests/packages/urllib3/exceptions.py\n  L117 LocationParseError.__init__(self, location)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\n1. Search and read the code that is related to the issue.\n2. When you are confident, call submit_localization with a ranked list of at most 10 file paths, most likely first. Use paths relative to /testbed.\nDo not try to fix the issue. Do not create or edit files. You must call submit_localization to finish.",
+  "hit1_count": 3,
+  "runs": {
+   "none": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "requests/sessions.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "none",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "hit@10": 1,
+     "rr": 1.0,
+     "gold_opened": true,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 5,
+     "model_calls": 6,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 1,
+      "scroll_down": 1,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 19668,
+     "env_setup_s": 1.59,
+     "tool_s": 0.18,
+     "agent_s": 31.06,
+     "total_s": 32.83
+    }
+   },
+   "mask": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "requests/sessions.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "mask",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "hit@10": 1,
+     "rr": 1.0,
+     "gold_opened": true,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 5,
+     "model_calls": 6,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 1,
+      "scroll_down": 1,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 19674,
+     "env_setup_s": 2.13,
+     "tool_s": 0.18,
+     "agent_s": 38.67,
+     "total_s": 40.98
+    }
+   },
+   "custom": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "requests/sessions.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "custom",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "hit@10": 1,
+     "rr": 1.0,
+     "gold_opened": true,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 5,
+     "model_calls": 6,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 1,
+      "scroll_down": 1,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 19659,
+     "env_setup_s": 1.67,
+     "tool_s": 0.18,
+     "agent_s": 39.32,
+     "total_s": 41.17
+    }
+   }
+  }
+ },
+ "pure_10k": {
+  "system_prompt": "You are a careful software engineer. You read a reported issue for a Python repository and name the file that must be changed to fix it. You cannot run commands or open files.",
+  "user_prompt_reconstructed": "The repository is psf/requests. Read the following issue:\n\n<issue>\n`Session.resolve_redirects` copies the original request for all subsequent requests, can cause incorrect method selection\nConsider the following redirection chain:\n\n```\nPOST /do_something HTTP/1.1\nHost: server.example.com\n...\n\nHTTP/1.1 303 See Other\nLocation: /new_thing_1513\n\nGET /new_thing_1513\nHost: server.example.com\n...\n\nHTTP/1.1 307 Temporary Redirect\nLocation: //failover.example.com/new_thing_1513\n```\n\nThe intermediate 303 See Other has caused the POST to be converted to\na GET.  The subsequent 307 should preserve the GET.  However, because\n`Session.resolve_redirects` starts each iteration by copying the _original_\nrequest object, Requests will issue a POST!\n\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically, and it can be incomplete:\n\n<repository_view>\nrequests/sessions.py\n  L84 SessionRedirectMixin.resolve_redirects(self, resp, req, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L205 Session.__init__(self)\n  L427 Session.post(self, url, data=None, **kwargs)\n  L466 Session.send(self, request, **kwargs)\n  L397 Session.get(self, url, **kwargs)\n  L301 Session.request(self, method, url, params=None, data=None, headers=None, cookies=None, files=None, auth=None, timeout=None, allow_redirects=True, proxies=None, hooks=None, stream=None, verify=None, cert=None)\n  L407 Session.options(self, url, **kwargs)\n  L417 Session.head(self, url, **kwargs)\n  L437 Session.put(self, url, data=None, **kwargs)\n  L447 Session.patch(self, url, data=None, **kwargs)\n  L457 Session.delete(self, url, **kwargs)\n  L67 merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict)\n  L262 Session.prepare_request(self, request)\n  L34 merge_setting(request_setting, session_setting, dict_class=OrderedDict)\n  L544 Session.close(self)\nrequests/api.py\n  L17 request(method, url, **kwargs)\n  L80 post(url, data=None, **kwargs)\n  L47 get(url, **kwargs)\n  L58 options(url, **kwargs)\n  L69 head(url, **kwargs)\n  L91 put(url, data=None, **kwargs)\n  L102 patch(url, data=None, **kwargs)\n  L113 delete(url, **kwargs)\nrequests/packages/urllib3/connectionpool.py\n  L382 HTTPConnectionPool.urlopen(self, method, url, body=None, headers=None, retries=3, redirect=True, assert_same_host=True, timeout=_Default, pool_timeout=None, release_conn=None, **response_kw)\n  L663 connection_from_url(url, **kw)\n  L260 HTTPConnectionPool._make_request(self, conn, method, url, timeout=_Default, **httplib_request_kw)\n  L219 HTTPConnectionPool._put_conn(self, conn)\n  L136 HTTPConnectionPool.__init__(self, host, port=None, strict=False, timeout=Timeout.DEFAULT_TIMEOUT, maxsize=1, block=False, headers=None, _proxy=None, _proxy_headers=None)\n  L165 HTTPConnectionPool._new_conn(self)\n  L629 HTTPSConnectionPool._new_conn(self)\n  L363 HTTPConnectionPool.is_same_host(self, url)\n  L186 HTTPConnectionPool._get_conn(self, timeout=None)\nrequests/models.py\n  L604 Response.is_redirect(self)\n  L521 Response.__init__(self)\n  L274 PreparedRequest.__init__(self)\n  L703 Response.text(self)\n  L324 PreparedRequest.prepare_url(self, url, params)\n  L615 Response.iter_content(self, chunk_size=1, decode_unicode=False)\n  L740 Response.json(self, **kwargs)\n  L653 Response.iter_lines(self, chunk_size=ITER_CHUNK_SIZE, decode_unicode=None)\nrequests/packages/urllib3/util.py\n  L335 parse_url(url)\n  L180 Timeout.clone(self)\n  L520 resolve_cert_reqs(candidate)\n  L611 ssl_wrap_socket(sock, keyfile=None, certfile=None, cert_reqs=None, ca_certs=None, server_hostname=None, ssl_version=None)\n  L165 Timeout.from_float(cls, timeout)\n  L428 make_headers(keep_alive=None, accept_encoding=None, user_agent=None, basic_auth=None, proxy_basic_auth=None)\nrequests/packages/urllib3/poolmanager.py\n  L135 PoolManager.urlopen(self, method, url, redirect=True, **kw)\n  L97 PoolManager.connection_from_host(self, host, port=None, scheme='http')\n  L243 ProxyManager.urlopen(self, method, url, redirect=True, **kw)\n  L71 PoolManager._new_pool(self, scheme, host, port)\nrequests/utils.py\n  L235 unquote_header_value(value, is_filename=False)\n  L68 get_netrc_auth(url)\n  L432 dotted_netmask(mask)\n  L469 get_environ_proxies(url)\n  L419 address_in_network(ip, net)\n  L201 parse_dict_header(value)\n  L170 parse_list_header(value)\n  L596 guess_json_utf(data)\n  L114 guess_filename(obj)\n  L121 from_key_val_list(value)\nrequests/cookies.py\n  L114 extract_cookies_to_jar(jar, request, response)\n  L176 RequestsCookieJar.get(self, name, default=None, domain=None, path=None)\n  L131 get_cookie_header(jar, request)\n  L77 MockRequest.get_new_headers(self)\n  L47 MockRequest.get_full_url(self)\nrequests/auth.py\n  L149 HTTPDigestAuth.handle_401(self, r, **kwargs)\n  L66 HTTPDigestAuth.build_digest_header(self, method, url)\nrequests/packages/urllib3/contrib/ntlmpool.py\n  L47 NTLMConnectionPool._new_conn(self)\n  L33 NTLMConnectionPool.__init__(self, user, pw, authurl, *args, **kwargs)\nrequests/packages/urllib3/response.py\n  L104 HTTPResponse.get_redirect_location(self)\n  L141 HTTPResponse.read(self, amt=None, decode_content=None, cache_content=False)\n  L219 HTTPResponse.stream(self, amt=2 ** 16, decode_content=None)\n  L243 HTTPResponse.from_httplib(ResponseCls, r, **response_kw)\n  L298 HTTPResponse.fileno(self)\nrequests/packages/chardet/chardistribution.py\n  L103 CharDistributionAnalysis.get_order(self, aBuf)\n  L222 EUCJPDistributionAnalysis.get_order(self, aBuf)\n  L118 EUCTWDistributionAnalysis.get_order(self, aBuf)\n  L137 EUCKRDistributionAnalysis.get_order(self, aBuf)\n  L156 GB2312DistributionAnalysis.get_order(self, aBuf)\nrequests/adapters.py\n  L158 HTTPAdapter.build_response(self, req, resp)\n  L234 HTTPAdapter.request_url(self, request, proxies)\n  L258 HTTPAdapter.add_headers(self, request, **kwargs)\n  L121 HTTPAdapter.cert_verify(self, conn, url, verify, cert)\n  L272 HTTPAdapter.proxy_headers(self, proxy)\n  L294 HTTPAdapter.send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None)\n  L194 HTTPAdapter.get_connection(self, url, proxies=None)\n  L104 HTTPAdapter.init_poolmanager(self, connections, maxsize, block=DEFAULT_POOLBLOCK)\nrequests/packages/urllib3/request.py\n  L89 RequestMethods.request_encode_body(self, method, url, fields=None, headers=None, encode_multipart=True, multipart_boundary=None, **urlopen_kw)\nrequests/packages/chardet/hebrewprober.py\n  L193 HebrewProber.feed(self, aBuf)\n  L180 HebrewProber.is_non_final(self, c)\nrequests/packages/chardet/latin1prober.py\n  L124 Latin1Prober.get_confidence(self)\nrequests/packages/urllib3/packages/ssl_match_hostname/_implementation.py\n  L14 _dnsname_match(dn, hostname, max_wildcards=1)\nrequests/packages/urllib3/packages/ordered_dict.py\n  L143 OrderedDict.update(*args, **kwds)\n  L45 OrderedDict.__setitem__(self, key, value, dict_setitem=dict.__setitem__)\nrequests/packages/urllib3/fields.py\n  L161 RequestField.make_multipart(self, content_disposition=None, content_type=None, content_location=None)\nrequests/packages/chardet/jpcntx.py\n  L139 JapaneseContextAnalysis.feed(self, aBuf, aLen)\n  L176 JapaneseContextAnalysis.get_order(self, aBuf)\nrequests/packages/urllib3/connection.py\n  L131 VerifiedHTTPSConnection.connect(self)\n  L61 HTTPConnection._new_conn(self)\nrequests/packages/urllib3/exceptions.py\n  L117 LocationParseError.__init__(self, location)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\nUse only the issue and the repository view. You cannot see other files.\n\nAnswer in exactly this format:\nREASONING: <a short explanation>\nFILES:\n<one file path per line, relative to the repository root, most likely first, at most 10 lines>\n",
+  "response": "REASONING: The issue arises because `Session.resolve_redirects` copies the original request object for each redirect, which can lead to incorrect method selection if the original request was a POST but the redirect changes it to GET. To fix this, we need to ensure that the request object is not copied during redirects.\n\nFILES:\nrequests/sessions.py",
+  "exit_status": "submitted",
+  "submitted_files": [
+   "requests/sessions.py"
+  ],
+  "condition": {
+   "tool": "C5",
+   "tool_name": "bm25_methods",
+   "level": "main-10k",
+   "tool_budget": 10000,
+   "harness": "none",
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 0,
+   "max_output_tokens": 4096,
+   "max_model_len": 32768,
+   "tai4se": "85311a1"
+  },
+  "metrics": {
+   "hit@1": 1,
+   "hit@3": 1,
+   "hit@5": 1,
+   "hit@10": 1,
+   "rr": 1.0,
+   "n_submitted": 1,
+   "valid_path_rate": 1.0,
+   "top1_valid": true,
+   "top1_in_context": true,
+   "format_ok": true
+  },
+  "cost": {
+   "prompt_tokens": 2222,
+   "completion_tokens": 70,
+   "total_tokens": 2292,
+   "tool_s": 0.18,
+   "latency_s": 4.4,
+   "total_s": 4.58
+  }
+ }
+}

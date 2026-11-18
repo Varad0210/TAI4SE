@@ -1,0 +1,206 @@
+{
+ "instance_id": "sympy__sympy-15609",
+ "condition": "C5_bm25_methods",
+ "gold_files": [
+  "sympy/printing/latex.py"
+ ],
+ "context": {
+  "token_count": 2145,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 52,
+  "gold_in_context": true,
+  "gold_rank_in_context": 41
+ },
+ "repository_view": "sympy/codegen/array_utils.py\n  L765 parse_indexed_expression(expr, first_indices=[])\n  L951 recognize_matrix_expression(expr)\n  L220 CodegenArrayContraction.sort_args_by_name(self)\n  L257 CodegenArrayContraction._get_contraction_links(self)\n  L154 CodegenArrayContraction._get_contraction_tuples(self)\n  L426 CodegenArrayPermuteDims.nest_permutation(self)\nsympy/solvers/solvers.py\n  L2221 solve_linear_system(system, *symbols, **flags)\n  L2562 inv_quick(M)\nsympy/polys/subresultants_qq_zz.py\n  L224 sylvester(f, g, x, method=1)\n  L534 modified_subresultants_bezout(p, q, x)\n  L338 bezout(p, q, x, method='bz')\n  L463 subresultants_bezout(p, q, x)\nsympy/integrals/prde.py\n  L168 prde_linear_constraints(a, b, G, DE)\n  L346 prde_no_cancel_b_small(b, Q, n, DE)\n  L198 poly_linear_constraints(p, d)\n  L311 prde_no_cancel_b_large(b, Q, n, DE)\n  L491 param_poly_rischDE(a, b, q, n, DE)\n  L625 param_rischDE(fa, fd, G, DE)\n  L217 constant_system(A, u, DE)\n  L1157 is_log_deriv_k_t_radical_in_field(fa, fd, DE, case='auto', z=None)\n  L1043 is_log_deriv_k_t_radical(fa, fd, DE, Df=True)\n  L929 is_deriv_k(fa, fd, DE)\n  L752 limited_integrate_reduce(fa, fd, G, DE)\nsympy/crypto/crypto.py\n  L606 encipher_hill(msg, key, symbols=None, pad='Q')\n  L691 decipher_hill(msg, key, symbols=None)\n  L899 bifid_square(key)\nsympy/matrices/expressions/matexpr.py\n  L400 MatrixExpr.from_index_summation(expr, first_index=None, last_index=None, dimensions=None)\n  L199 MatrixExpr._eval_derivative(self, v)\nsympy/ntheory/multinomial.py\n  L57 multinomial_coefficients(m, n)\nsympy/matrices/matrices.py\n  L2936 MatrixBase.inv_mod(self, m)\n  L2720 MatrixBase.dual(self)\n  L3589 MatrixBase.LUdecompositionFF(self)\n  L2045 MatrixBase._repr_latex_(self)\n  L4213 MatrixBase.table(self, printer, rowstart='[', rowend=']', rowsep='\\n', colsep=', ', align='right')\nsympy/solvers/recurr.py\n  L71 rsolve_poly(coeffs, f, n, **hints)\n  L460 rsolve_hyper(coeffs, f, n, **hints)\nsympy/holonomic/holonomic.py\n  L1237 HolonomicFunction.to_sequence(self, lb=True)\n  L1428 HolonomicFunction._frobenius(self, lb=True)\n  L1645 HolonomicFunction.series(self, n=6, coefficient=False, order=True, _recur=None)\nsympy/solvers/ode.py\n  L8026 _linear_neq_order1_type1(match_)\nsympy/tensor/indexed.py\n  L473 IndexedBase.offset(self)\n  L226 Indexed.rank(self)\nsympy/series/acceleration.py\n  L69 shanks(A, k, n, m=1)\nsympy/matrices/normalforms.py\n  L34 invariant_factors(m, domain=None)\nsympy/matrices/sparse.py\n  L914 MutableSparseMatrix.col_del(self, k)\n  L1128 MutableSparseMatrix.row_del(self, k)\n  L1280 MutableSparseMatrix.zip_row_op(self, i, k, f)\n  L504 SparseMatrix.applyfunc(self, f)\nsympy/matrices/dense.py\n  L551 MutableDenseMatrix.col_swap(self, i, j)\n  L728 MutableDenseMatrix.row_swap(self, i, j)\n  L1227 hessian(f, varlist, constraints=[])\n  L1046 casoratian(seqs, n, zero=True)\n  L132 DenseMatrix._cholesky(self, hermitian=True)\n  L294 DenseMatrix._LDLdecomposition(self, hermitian=True)\n  L769 MutableDenseMatrix.zip_row_op(self, i, k, f)\nsympy/series/formal.py\n  L29 rational_algorithm(f, x, k, order=4, full=False)\n  L461 rsolve_hypergeometric(f, x, P, Q, k, m)\nsympy/integrals/trigonometry.py\n  L33 trigintegrate(f, x, conds='piecewise')\nsympy/polys/rootisolation.py\n  L638 _real_isolate_and_disjoin(factors, K, eps=None, inf=None, sup=None, strict=False, basis=False, fast=False)\nsympy/series/sequences.py\n  L299 SeqBase.find_linear_recurrence(self, n, d=None, gfvar=None)\nsympy/polys/densetools.py\n  L44 dup_integrate(f, m, K)\n  L76 dmp_integrate(f, m, u, K)\nsympy/utilities/iterables.py\n  L964 multiset_combinations(m, n, g=None)\n  L1185 multiset_partitions(multiset, m=None)\n  L1020 multiset_permutations(m, size=None, g=None)\nsympy/physics/mechanics/kane.py\n  L303 KanesMethod._form_frstar(self, bl)\nsympy/interactive/printing.py\n  L36 _init_ipython_printing(ip, stringify_func, use_latex, euler, forecolor, backcolor, fontsize, latex_mode, print_builtin, latex_printer, **settings)\n  L269 init_printing(pretty_print=True, order=None, use_unicode=None, use_latex=None, wrap_line=None, num_columns=None, no_global=False, ip=None, euler=False, forecolor='Black', backcolor='Transparent', fontsize='10pt', latex_mode='equation*', print_builtin=True, str_printer=None, pretty_printer=None, latex_printer=None, **settings)\nsympy/utilities/enumerative.py\n  L149 multiset_partitions_taocp(multiplicities)\nsympy/concrete/delta.py\n  L230 deltasummation(f, limit, no_piecewise=False)\nsympy/simplify/hyperexpand.py\n  L1845 build_hypergeometric_formula(func)\nsympy/polys/factortools.py\n  L841 dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K)\n  L773 dmp_zz_diophantine(F, c, A, d, p, u, K)\nsympy/tensor/array/ndim_array.py\n  L300 NDimArray._repr_latex_(self)\nsympy/concrete/products.py\n  L473 product(*args, **kwargs)\nsympy/printing/julia.py\n  L490 julia_code(expr, assign_to=None, **settings)\nsympy/matrices/common.py\n  L1905 MatrixArithmetic._eval_matrix_mul(self, other)\nsympy/printing/octave.py\n  L565 octave_code(expr, assign_to=None, **settings)\nsympy/ntheory/residue_ntheory.py\n  L875 jacobi_symbol(m, n)\n  L479 _sqrt_mod1(a, p, n)\nsympy/discrete/recurrences.py\n  L9 linrec(coeffs, init, n)\nsympy/functions/combinatorial/numbers.py\n  L1858 nT(n, k=None)\n  L619 bell._bell_incomplete_poly(n, k, symbols)\n  L1608 nC(n, k=None, replacement=False)\nsympy/parsing/latex/_parse_latex_antlr.py\n  L37 MathErrorListener.syntaxError(self, recog, symbol, line, col, msg, e)\nsympy/polys/fglmtools.py\n  L8 matrix_fglm(F, ring, O_to)\nsympy/simplify/combsimp.py\n  L60 _gamma_as_comb(expr)\nsympy/polys/galoistools.py\n  L1693 gf_Qbasis(Q, p, K)\nsympy/printing/latex.py\n  L718 LatexPrinter._print_Function(self, expr, exp=None)\nsympy/printing/jscode.py\n  L207 jscode(expr, assign_to=None, **settings)\nsympy/concrete/summations.py\n  L621 Sum.euler_maclaurin(self, m=0, n=0, eps=0, eval_integral=True)\nsympy/physics/quantum/spin.py\n  L853 WignerD._eval_wignerd(self)\nsympy/polys/distributedmodules.py\n  L595 sdm_groebner(G, NF, O, K, extended=False)\nsympy/polys/polyfuncs.py\n  L268 rational_interpolate(data, degnum, X=symbols('x'))\nsympy/liealgebras/type_b.py\n  L76 TypeB.positive_roots(self)\nsympy/polys/ring_series.py\n  L642 rs_series_from_list(p, c, x, prec, concur=1)\nsympy/diffgeom/diffgeom.py\n  L1469 metric_to_Christoffel_1st(expr)\nsympy/series/approximants.py\n  L10 approximants(l, X=Symbol('x'), simplify=False)\nsympy/liealgebras/type_c.py\n  L73 TypeC.positive_roots(self)\nsympy/solvers/diophantine.py\n  L2782 _diop_general_sum_of_squares(var, k, limit=1)",
+ "swe_agent": {
+  "interface": "path_compatible",
+  "first_user_prompt": "<uploaded_files>\n/testbed\n</uploaded_files>\nThe repository is in the directory /testbed. Read the following issue:\n\n<issue>\nIndexed matrix-expression LaTeX printer is not compilable\n```python\r\ni, j, k = symbols(\"i j k\")\r\nM = MatrixSymbol(\"M\", k, k)\r\nN = MatrixSymbol(\"N\", k, k)\r\nlatex((M*N)[i, j])\r\n```\r\n\r\nThe LaTeX string produced by the last command is:\r\n```\r\n\\sum_{i_{1}=0}^{k - 1} M_{i, _i_1} N_{_i_1, j}\r\n```\r\nLaTeX complains about a double subscript `_`. This expression won't render in MathJax either.\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically before you started, and it can be incomplete:\n\n<repository_view>\nsympy/codegen/array_utils.py\n  L765 parse_indexed_expression(expr, first_indices=[])\n  L951 recognize_matrix_expression(expr)\n  L220 CodegenArrayContraction.sort_args_by_name(self)\n  L257 CodegenArrayContraction._get_contraction_links(self)\n  L154 CodegenArrayContraction._get_contraction_tuples(self)\n  L426 CodegenArrayPermuteDims.nest_permutation(self)\nsympy/solvers/solvers.py\n  L2221 solve_linear_system(system, *symbols, **flags)\n  L2562 inv_quick(M)\nsympy/polys/subresultants_qq_zz.py\n  L224 sylvester(f, g, x, method=1)\n  L534 modified_subresultants_bezout(p, q, x)\n  L338 bezout(p, q, x, method='bz')\n  L463 subresultants_bezout(p, q, x)\nsympy/integrals/prde.py\n  L168 prde_linear_constraints(a, b, G, DE)\n  L346 prde_no_cancel_b_small(b, Q, n, DE)\n  L198 poly_linear_constraints(p, d)\n  L311 prde_no_cancel_b_large(b, Q, n, DE)\n  L491 param_poly_rischDE(a, b, q, n, DE)\n  L625 param_rischDE(fa, fd, G, DE)\n  L217 constant_system(A, u, DE)\n  L1157 is_log_deriv_k_t_radical_in_field(fa, fd, DE, case='auto', z=None)\n  L1043 is_log_deriv_k_t_radical(fa, fd, DE, Df=True)\n  L929 is_deriv_k(fa, fd, DE)\n  L752 limited_integrate_reduce(fa, fd, G, DE)\nsympy/crypto/crypto.py\n  L606 encipher_hill(msg, key, symbols=None, pad='Q')\n  L691 decipher_hill(msg, key, symbols=None)\n  L899 bifid_square(key)\nsympy/matrices/expressions/matexpr.py\n  L400 MatrixExpr.from_index_summation(expr, first_index=None, last_index=None, dimensions=None)\n  L199 MatrixExpr._eval_derivative(self, v)\nsympy/ntheory/multinomial.py\n  L57 multinomial_coefficients(m, n)\nsympy/matrices/matrices.py\n  L2936 MatrixBase.inv_mod(self, m)\n  L2720 MatrixBase.dual(self)\n  L3589 MatrixBase.LUdecompositionFF(self)\n  L2045 MatrixBase._repr_latex_(self)\n  L4213 MatrixBase.table(self, printer, rowstart='[', rowend=']', rowsep='\\n', colsep=', ', align='right')\nsympy/solvers/recurr.py\n  L71 rsolve_poly(coeffs, f, n, **hints)\n  L460 rsolve_hyper(coeffs, f, n, **hints)\nsympy/holonomic/holonomic.py\n  L1237 HolonomicFunction.to_sequence(self, lb=True)\n  L1428 HolonomicFunction._frobenius(self, lb=True)\n  L1645 HolonomicFunction.series(self, n=6, coefficient=False, order=True, _recur=None)\nsympy/solvers/ode.py\n  L8026 _linear_neq_order1_type1(match_)\nsympy/tensor/indexed.py\n  L473 IndexedBase.offset(self)\n  L226 Indexed.rank(self)\nsympy/series/acceleration.py\n  L69 shanks(A, k, n, m=1)\nsympy/matrices/normalforms.py\n  L34 invariant_factors(m, domain=None)\nsympy/matrices/sparse.py\n  L914 MutableSparseMatrix.col_del(self, k)\n  L1128 MutableSparseMatrix.row_del(self, k)\n  L1280 MutableSparseMatrix.zip_row_op(self, i, k, f)\n  L504 SparseMatrix.applyfunc(self, f)\nsympy/matrices/dense.py\n  L551 MutableDenseMatrix.col_swap(self, i, j)\n  L728 MutableDenseMatrix.row_swap(self, i, j)\n  L1227 hessian(f, varlist, constraints=[])\n  L1046 casoratian(seqs, n, zero=True)\n  L132 DenseMatrix._cholesky(self, hermitian=True)\n  L294 DenseMatrix._LDLdecomposition(self, hermitian=True)\n  L769 MutableDenseMatrix.zip_row_op(self, i, k, f)\nsympy/series/formal.py\n  L29 rational_algorithm(f, x, k, order=4, full=False)\n  L461 rsolve_hypergeometric(f, x, P, Q, k, m)\nsympy/integrals/trigonometry.py\n  L33 trigintegrate(f, x, conds='piecewise')\nsympy/polys/rootisolation.py\n  L638 _real_isolate_and_disjoin(factors, K, eps=None, inf=None, sup=None, strict=False, basis=False, fast=False)\nsympy/series/sequences.py\n  L299 SeqBase.find_linear_recurrence(self, n, d=None, gfvar=None)\nsympy/polys/densetools.py\n  L44 dup_integrate(f, m, K)\n  L76 dmp_integrate(f, m, u, K)\nsympy/utilities/iterables.py\n  L964 multiset_combinations(m, n, g=None)\n  L1185 multiset_partitions(multiset, m=None)\n  L1020 multiset_permutations(m, size=None, g=None)\nsympy/physics/mechanics/kane.py\n  L303 KanesMethod._form_frstar(self, bl)\nsympy/interactive/printing.py\n  L36 _init_ipython_printing(ip, stringify_func, use_latex, euler, forecolor, backcolor, fontsize, latex_mode, print_builtin, latex_printer, **settings)\n  L269 init_printing(pretty_print=True, order=None, use_unicode=None, use_latex=None, wrap_line=None, num_columns=None, no_global=False, ip=None, euler=False, forecolor='Black', backcolor='Transparent', fontsize='10pt', latex_mode='equation*', print_builtin=True, str_printer=None, pretty_printer=None, latex_printer=None, **settings)\nsympy/utilities/enumerative.py\n  L149 multiset_partitions_taocp(multiplicities)\nsympy/concrete/delta.py\n  L230 deltasummation(f, limit, no_piecewise=False)\nsympy/simplify/hyperexpand.py\n  L1845 build_hypergeometric_formula(func)\nsympy/polys/factortools.py\n  L841 dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K)\n  L773 dmp_zz_diophantine(F, c, A, d, p, u, K)\nsympy/tensor/array/ndim_array.py\n  L300 NDimArray._repr_latex_(self)\nsympy/concrete/products.py\n  L473 product(*args, **kwargs)\nsympy/printing/julia.py\n  L490 julia_code(expr, assign_to=None, **settings)\nsympy/matrices/common.py\n  L1905 MatrixArithmetic._eval_matrix_mul(self, other)\nsympy/printing/octave.py\n  L565 octave_code(expr, assign_to=None, **settings)\nsympy/ntheory/residue_ntheory.py\n  L875 jacobi_symbol(m, n)\n  L479 _sqrt_mod1(a, p, n)\nsympy/discrete/recurrences.py\n  L9 linrec(coeffs, init, n)\nsympy/functions/combinatorial/numbers.py\n  L1858 nT(n, k=None)\n  L619 bell._bell_incomplete_poly(n, k, symbols)\n  L1608 nC(n, k=None, replacement=False)\nsympy/parsing/latex/_parse_latex_antlr.py\n  L37 MathErrorListener.syntaxError(self, recog, symbol, line, col, msg, e)\nsympy/polys/fglmtools.py\n  L8 matrix_fglm(F, ring, O_to)\nsympy/simplify/combsimp.py\n  L60 _gamma_as_comb(expr)\nsympy/polys/galoistools.py\n  L1693 gf_Qbasis(Q, p, K)\nsympy/printing/latex.py\n  L718 LatexPrinter._print_Function(self, expr, exp=None)\nsympy/printing/jscode.py\n  L207 jscode(expr, assign_to=None, **settings)\nsympy/concrete/summations.py\n  L621 Sum.euler_maclaurin(self, m=0, n=0, eps=0, eval_integral=True)\nsympy/physics/quantum/spin.py\n  L853 WignerD._eval_wignerd(self)\nsympy/polys/distributedmodules.py\n  L595 sdm_groebner(G, NF, O, K, extended=False)\nsympy/polys/polyfuncs.py\n  L268 rational_interpolate(data, degnum, X=symbols('x'))\nsympy/liealgebras/type_b.py\n  L76 TypeB.positive_roots(self)\nsympy/polys/ring_series.py\n  L642 rs_series_from_list(p, c, x, prec, concur=1)\nsympy/diffgeom/diffgeom.py\n  L1469 metric_to_Christoffel_1st(expr)\nsympy/series/approximants.py\n  L10 approximants(l, X=Symbol('x'), simplify=False)\nsympy/liealgebras/type_c.py\n  L73 TypeC.positive_roots(self)\nsympy/solvers/diophantine.py\n  L2782 _diop_general_sum_of_squares(var, k, limit=1)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\n1. Search and read the code that is related to the issue.\n2. When you are confident, call submit_localization with a ranked list of at most 10 file paths, most likely first. Use paths relative to /testbed.\nDo not try to fix the issue. Do not create or edit files. You must call submit_localization to finish.",
+  "hit1_count": 0,
+  "runs": {
+   "none": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "sympy/codegen/array_utils.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "none",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "hit@10": 0,
+     "rr": 0.0,
+     "gold_opened": false,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 9,
+     "model_calls": 10,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_down": 6,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 57468,
+     "env_setup_s": 1.81,
+     "tool_s": 8.852,
+     "agent_s": 55.68,
+     "total_s": 66.34
+    }
+   },
+   "mask": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "sympy/codegen/array_utils.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "mask",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "hit@10": 0,
+     "rr": 0.0,
+     "gold_opened": false,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 10,
+     "model_calls": 11,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_down": 7,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 62750,
+     "env_setup_s": 3.26,
+     "tool_s": 8.852,
+     "agent_s": 83.05,
+     "total_s": 95.16
+    }
+   },
+   "custom": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "sympy/codegen/array_utils.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "custom",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "hit@10": 0,
+     "rr": 0.0,
+     "gold_opened": false,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 12,
+     "model_calls": 13,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_down": 9,
+      "submit_localization": 1
+     },
+     "format_errors": 1,
+     "total_tokens": 71186,
+     "env_setup_s": 1.95,
+     "tool_s": 8.852,
+     "agent_s": 74.44,
+     "total_s": 85.24
+    }
+   }
+  }
+ },
+ "pure_10k": {
+  "system_prompt": "You are a careful software engineer. You read a reported issue for a Python repository and name the file that must be changed to fix it. You cannot run commands or open files.",
+  "user_prompt_reconstructed": "The repository is sympy/sympy. Read the following issue:\n\n<issue>\nIndexed matrix-expression LaTeX printer is not compilable\n```python\r\ni, j, k = symbols(\"i j k\")\r\nM = MatrixSymbol(\"M\", k, k)\r\nN = MatrixSymbol(\"N\", k, k)\r\nlatex((M*N)[i, j])\r\n```\r\n\r\nThe LaTeX string produced by the last command is:\r\n```\r\n\\sum_{i_{1}=0}^{k - 1} M_{i, _i_1} N_{_i_1, j}\r\n```\r\nLaTeX complains about a double subscript `_`. This expression won't render in MathJax either.\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically, and it can be incomplete:\n\n<repository_view>\nsympy/codegen/array_utils.py\n  L765 parse_indexed_expression(expr, first_indices=[])\n  L951 recognize_matrix_expression(expr)\n  L220 CodegenArrayContraction.sort_args_by_name(self)\n  L257 CodegenArrayContraction._get_contraction_links(self)\n  L154 CodegenArrayContraction._get_contraction_tuples(self)\n  L426 CodegenArrayPermuteDims.nest_permutation(self)\nsympy/solvers/solvers.py\n  L2221 solve_linear_system(system, *symbols, **flags)\n  L2562 inv_quick(M)\nsympy/polys/subresultants_qq_zz.py\n  L224 sylvester(f, g, x, method=1)\n  L534 modified_subresultants_bezout(p, q, x)\n  L338 bezout(p, q, x, method='bz')\n  L463 subresultants_bezout(p, q, x)\nsympy/integrals/prde.py\n  L168 prde_linear_constraints(a, b, G, DE)\n  L346 prde_no_cancel_b_small(b, Q, n, DE)\n  L198 poly_linear_constraints(p, d)\n  L311 prde_no_cancel_b_large(b, Q, n, DE)\n  L491 param_poly_rischDE(a, b, q, n, DE)\n  L625 param_rischDE(fa, fd, G, DE)\n  L217 constant_system(A, u, DE)\n  L1157 is_log_deriv_k_t_radical_in_field(fa, fd, DE, case='auto', z=None)\n  L1043 is_log_deriv_k_t_radical(fa, fd, DE, Df=True)\n  L929 is_deriv_k(fa, fd, DE)\n  L752 limited_integrate_reduce(fa, fd, G, DE)\nsympy/crypto/crypto.py\n  L606 encipher_hill(msg, key, symbols=None, pad='Q')\n  L691 decipher_hill(msg, key, symbols=None)\n  L899 bifid_square(key)\nsympy/matrices/expressions/matexpr.py\n  L400 MatrixExpr.from_index_summation(expr, first_index=None, last_index=None, dimensions=None)\n  L199 MatrixExpr._eval_derivative(self, v)\nsympy/ntheory/multinomial.py\n  L57 multinomial_coefficients(m, n)\nsympy/matrices/matrices.py\n  L2936 MatrixBase.inv_mod(self, m)\n  L2720 MatrixBase.dual(self)\n  L3589 MatrixBase.LUdecompositionFF(self)\n  L2045 MatrixBase._repr_latex_(self)\n  L4213 MatrixBase.table(self, printer, rowstart='[', rowend=']', rowsep='\\n', colsep=', ', align='right')\nsympy/solvers/recurr.py\n  L71 rsolve_poly(coeffs, f, n, **hints)\n  L460 rsolve_hyper(coeffs, f, n, **hints)\nsympy/holonomic/holonomic.py\n  L1237 HolonomicFunction.to_sequence(self, lb=True)\n  L1428 HolonomicFunction._frobenius(self, lb=True)\n  L1645 HolonomicFunction.series(self, n=6, coefficient=False, order=True, _recur=None)\nsympy/solvers/ode.py\n  L8026 _linear_neq_order1_type1(match_)\nsympy/tensor/indexed.py\n  L473 IndexedBase.offset(self)\n  L226 Indexed.rank(self)\nsympy/series/acceleration.py\n  L69 shanks(A, k, n, m=1)\nsympy/matrices/normalforms.py\n  L34 invariant_factors(m, domain=None)\nsympy/matrices/sparse.py\n  L914 MutableSparseMatrix.col_del(self, k)\n  L1128 MutableSparseMatrix.row_del(self, k)\n  L1280 MutableSparseMatrix.zip_row_op(self, i, k, f)\n  L504 SparseMatrix.applyfunc(self, f)\nsympy/matrices/dense.py\n  L551 MutableDenseMatrix.col_swap(self, i, j)\n  L728 MutableDenseMatrix.row_swap(self, i, j)\n  L1227 hessian(f, varlist, constraints=[])\n  L1046 casoratian(seqs, n, zero=True)\n  L132 DenseMatrix._cholesky(self, hermitian=True)\n  L294 DenseMatrix._LDLdecomposition(self, hermitian=True)\n  L769 MutableDenseMatrix.zip_row_op(self, i, k, f)\nsympy/series/formal.py\n  L29 rational_algorithm(f, x, k, order=4, full=False)\n  L461 rsolve_hypergeometric(f, x, P, Q, k, m)\nsympy/integrals/trigonometry.py\n  L33 trigintegrate(f, x, conds='piecewise')\nsympy/polys/rootisolation.py\n  L638 _real_isolate_and_disjoin(factors, K, eps=None, inf=None, sup=None, strict=False, basis=False, fast=False)\nsympy/series/sequences.py\n  L299 SeqBase.find_linear_recurrence(self, n, d=None, gfvar=None)\nsympy/polys/densetools.py\n  L44 dup_integrate(f, m, K)\n  L76 dmp_integrate(f, m, u, K)\nsympy/utilities/iterables.py\n  L964 multiset_combinations(m, n, g=None)\n  L1185 multiset_partitions(multiset, m=None)\n  L1020 multiset_permutations(m, size=None, g=None)\nsympy/physics/mechanics/kane.py\n  L303 KanesMethod._form_frstar(self, bl)\nsympy/interactive/printing.py\n  L36 _init_ipython_printing(ip, stringify_func, use_latex, euler, forecolor, backcolor, fontsize, latex_mode, print_builtin, latex_printer, **settings)\n  L269 init_printing(pretty_print=True, order=None, use_unicode=None, use_latex=None, wrap_line=None, num_columns=None, no_global=False, ip=None, euler=False, forecolor='Black', backcolor='Transparent', fontsize='10pt', latex_mode='equation*', print_builtin=True, str_printer=None, pretty_printer=None, latex_printer=None, **settings)\nsympy/utilities/enumerative.py\n  L149 multiset_partitions_taocp(multiplicities)\nsympy/concrete/delta.py\n  L230 deltasummation(f, limit, no_piecewise=False)\nsympy/simplify/hyperexpand.py\n  L1845 build_hypergeometric_formula(func)\nsympy/polys/factortools.py\n  L841 dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K)\n  L773 dmp_zz_diophantine(F, c, A, d, p, u, K)\nsympy/tensor/array/ndim_array.py\n  L300 NDimArray._repr_latex_(self)\nsympy/concrete/products.py\n  L473 product(*args, **kwargs)\nsympy/printing/julia.py\n  L490 julia_code(expr, assign_to=None, **settings)\nsympy/matrices/common.py\n  L1905 MatrixArithmetic._eval_matrix_mul(self, other)\nsympy/printing/octave.py\n  L565 octave_code(expr, assign_to=None, **settings)\nsympy/ntheory/residue_ntheory.py\n  L875 jacobi_symbol(m, n)\n  L479 _sqrt_mod1(a, p, n)\nsympy/discrete/recurrences.py\n  L9 linrec(coeffs, init, n)\nsympy/functions/combinatorial/numbers.py\n  L1858 nT(n, k=None)\n  L619 bell._bell_incomplete_poly(n, k, symbols)\n  L1608 nC(n, k=None, replacement=False)\nsympy/parsing/latex/_parse_latex_antlr.py\n  L37 MathErrorListener.syntaxError(self, recog, symbol, line, col, msg, e)\nsympy/polys/fglmtools.py\n  L8 matrix_fglm(F, ring, O_to)\nsympy/simplify/combsimp.py\n  L60 _gamma_as_comb(expr)\nsympy/polys/galoistools.py\n  L1693 gf_Qbasis(Q, p, K)\nsympy/printing/latex.py\n  L718 LatexPrinter._print_Function(self, expr, exp=None)\nsympy/printing/jscode.py\n  L207 jscode(expr, assign_to=None, **settings)\nsympy/concrete/summations.py\n  L621 Sum.euler_maclaurin(self, m=0, n=0, eps=0, eval_integral=True)\nsympy/physics/quantum/spin.py\n  L853 WignerD._eval_wignerd(self)\nsympy/polys/distributedmodules.py\n  L595 sdm_groebner(G, NF, O, K, extended=False)\nsympy/polys/polyfuncs.py\n  L268 rational_interpolate(data, degnum, X=symbols('x'))\nsympy/liealgebras/type_b.py\n  L76 TypeB.positive_roots(self)\nsympy/polys/ring_series.py\n  L642 rs_series_from_list(p, c, x, prec, concur=1)\nsympy/diffgeom/diffgeom.py\n  L1469 metric_to_Christoffel_1st(expr)\nsympy/series/approximants.py\n  L10 approximants(l, X=Symbol('x'), simplify=False)\nsympy/liealgebras/type_c.py\n  L73 TypeC.positive_roots(self)\nsympy/solvers/diophantine.py\n  L2782 _diop_general_sum_of_squares(var, k, limit=1)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\nUse only the issue and the repository view. You cannot see other files.\n\nAnswer in exactly this format:\nREASONING: <a short explanation>\nFILES:\n<one file path per line, relative to the repository root, most likely first, at most 10 lines>\n",
+  "response": "REASONING: The issue involves the LaTeX printer for indexed matrix expressions in SymPy, specifically with the handling of subscripts. The error occurs because the printer generates a double subscript, which LaTeX does not support. The `CodegenArrayContraction` class in `sympy/codegen/array_utils.py` is responsible for handling contractions of matrices, which might be related to the issue. The `parse_indexed_expression` function in the same file is where the expression is parsed, and it might need adjustments to handle subscripts correctly.\n\nFILES:\nsympy/codegen/array_utils.py",
+  "exit_status": "submitted",
+  "submitted_files": [
+   "sympy/codegen/array_utils.py"
+  ],
+  "condition": {
+   "tool": "C5",
+   "tool_name": "bm25_methods",
+   "level": "main-10k",
+   "tool_budget": 10000,
+   "harness": "none",
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 0,
+   "max_output_tokens": 4096,
+   "max_model_len": 32768,
+   "tai4se": "85311a1"
+  },
+  "metrics": {
+   "hit@1": 0,
+   "hit@3": 0,
+   "hit@5": 0,
+   "hit@10": 0,
+   "rr": 0.0,
+   "n_submitted": 1,
+   "valid_path_rate": 1.0,
+   "top1_valid": true,
+   "top1_in_context": true,
+   "format_ok": true
+  },
+  "cost": {
+   "prompt_tokens": 2641,
+   "completion_tokens": 121,
+   "total_tokens": 2762,
+   "tool_s": 8.852,
+   "latency_s": 6.52,
+   "total_s": 15.37
+  }
+ }
+}
