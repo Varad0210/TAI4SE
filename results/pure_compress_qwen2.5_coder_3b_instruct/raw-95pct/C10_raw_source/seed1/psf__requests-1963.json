@@ -1,0 +1,79 @@
+{
+ "instance_id": "psf__requests-1963",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue involves the `Session.resolve_redirects` method in the `requests.sessions` module. This method is responsible for handling redirects and ensuring that the correct method is used for each request. The problem arises because the method copies the original request for each subsequent request, which can lead to incorrect method selection if the original request was a POST and the subsequent request is a GET due to a 303 See Other response.\n\nFILES:\nrequests/sessions.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "requests/sessions.py"
+ ],
+ "gold_files": [
+  "requests/sessions.py"
+ ],
+ "condition": {
+  "tool": "C10",
+  "tool_name": "raw_source",
+  "ranking": "random",
+  "seed": 1,
+  "level": "raw-95pct",
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "decoding_seed": 0,
+  "max_output_tokens": 1600,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "order": "random",
+  "seed": 1,
+  "prompt_limit": 31129,
+  "prompt_tokens_counted": 31129,
+  "reached_limit": true,
+  "files_total": 75,
+  "files_complete": 16,
+  "partial_file": "requests/packages/chardet/langthaimodel.py",
+  "repo_chars": 729206,
+  "share_of_repo_read": 0.1063,
+  "gold_position_in_order": 8,
+  "gold_in_prompt": "complete",
+  "files_read": [
+   "requests/packages/chardet/charsetprober.py",
+   "requests/packages/chardet/codingstatemachine.py",
+   "requests/packages/urllib3/exceptions.py",
+   "requests/packages/urllib3/packages/ssl_match_hostname/_implementation.py",
+   "requests/packages/chardet/__init__.py",
+   "requests/packages/chardet/euctwprober.py",
+   "requests/packages/urllib3/response.py",
+   "requests/sessions.py",
+   "requests/packages/urllib3/_collections.py",
+   "requests/packages/chardet/langhebrewmodel.py",
+   "requests/packages/urllib3/packages/__init__.py",
+   "requests/packages/chardet/compat.py",
+   "requests/packages/urllib3/contrib/__init__.py",
+   "requests/packages/chardet/charsetgroupprober.py",
+   "requests/exceptions.py",
+   "requests/packages/chardet/euckrprober.py",
+   "requests/packages/chardet/langthaimodel.py"
+  ]
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "format_ok": true,
+  "top1_valid": true,
+  "valid_path_rate": 1.0,
+  "top1_read": true
+ },
+ "cost": {
+  "prompt_tokens": 31129,
+  "completion_tokens": 96,
+  "total_s": 13.29
+ }
+}

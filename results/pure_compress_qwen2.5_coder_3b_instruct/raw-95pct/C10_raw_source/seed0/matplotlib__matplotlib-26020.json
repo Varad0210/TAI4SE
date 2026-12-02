@@ -1,0 +1,92 @@
+{
+ "instance_id": "matplotlib__matplotlib-26020",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the `mpl_toolkits.axes_grid1.axes_grid._tick_only` function, which is called when creating an `AxesGrid` with a custom `axis_class`. The error occurs because the `axis` attribute of the `GeoAxes` instance is not subscriptable, causing a `TypeError`. To fix this, we need to modify the `_tick_only` function to handle the case where the `axis` attribute is not subscriptable.\n\nFILES:\nlib/matplotlib/backends/backend_gtk4.py\nlib/matplotlib/backends/backend_qt5.py\nlib/matplotlib/backends/backend_qt.py\nlib/matplotlib/backends/backend_qt5agg.py\nlib/matplotlib/backends/backend_qt4agg.py\nlib/matplotlib/backends/backend_wxagg.py\nlib/matplotlib/backends/backend_wx.py\nlib/matplotlib/backends/backend_macosx.py\nlib/matplotlib/backends/backend_webagg.py\nlib/matplotlib/backends/backend_webagg_core.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "lib/matplotlib/backends/backend_gtk4.py",
+  "lib/matplotlib/backends/backend_qt5.py",
+  "lib/matplotlib/backends/backend_qt.py",
+  "lib/matplotlib/backends/backend_qt5agg.py",
+  "lib/matplotlib/backends/backend_qt4agg.py",
+  "lib/matplotlib/backends/backend_wxagg.py",
+  "lib/matplotlib/backends/backend_wx.py",
+  "lib/matplotlib/backends/backend_macosx.py",
+  "lib/matplotlib/backends/backend_webagg.py",
+  "lib/matplotlib/backends/backend_webagg_core.py"
+ ],
+ "gold_files": [
+  "lib/mpl_toolkits/axes_grid1/axes_grid.py"
+ ],
+ "condition": {
+  "tool": "C10",
+  "tool_name": "raw_source",
+  "ranking": "random",
+  "seed": 0,
+  "level": "raw-95pct",
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "decoding_seed": 0,
+  "max_output_tokens": 1600,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "order": "random",
+  "seed": 0,
+  "prompt_limit": 31129,
+  "prompt_tokens_counted": 31129,
+  "reached_limit": true,
+  "files_total": 782,
+  "files_complete": 20,
+  "partial_file": "lib/matplotlib/gridspec.py",
+  "repo_chars": 6772547,
+  "share_of_repo_read": 0.01441,
+  "gold_position_in_order": 756,
+  "gold_in_prompt": "no",
+  "files_read": [
+   "galleries/examples/axes_grid1/simple_axesgrid.py",
+   "lib/matplotlib/backends/backend_gtk4.py",
+   "galleries/examples/text_labels_and_annotations/rainbow_text.py",
+   "galleries/examples/shapes_and_collections/arrow_guide.py",
+   "lib/matplotlib/backends/backend_qt5.py",
+   "galleries/examples/axes_grid1/demo_imagegrid_aspect.py",
+   "galleries/examples/lines_bars_and_markers/lines_with_ticks_demo.py",
+   "galleries/users_explain/artists/color_cycle.py",
+   "galleries/examples/misc/logos2.py",
+   "galleries/examples/lines_bars_and_markers/multicolored_line.py",
+   "galleries/examples/subplots_axes_and_figures/axes_zoom_effect.py",
+   "galleries/examples/scales/logit_demo.py",
+   "galleries/examples/mplot3d/mixed_subplots.py",
+   "galleries/examples/lines_bars_and_markers/scatter_with_legend.py",
+   "galleries/examples/event_handling/lasso_demo.py",
+   "galleries/users_explain/animations/blitting.py",
+   "lib/matplotlib/testing/jpl_units/StrConverter.py",
+   "galleries/examples/color/custom_cmap.py",
+   "galleries/examples/widgets/mouse_cursor.py",
+   "lib/mpl_toolkits/axes_grid1/__init__.py",
+   "lib/matplotlib/gridspec.py"
+  ]
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 10,
+  "format_ok": true,
+  "top1_valid": true,
+  "valid_path_rate": 0.9,
+  "top1_read": true
+ },
+ "cost": {
+  "prompt_tokens": 31129,
+  "completion_tokens": 208,
+  "total_s": 25.29
+ }
+}

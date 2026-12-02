@@ -1,0 +1,81 @@
+{
+ "instance_id": "django__django-12113",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the use of persistent SQLite databases for testing, which causes database locking errors. The solution involves modifying the `DATABASES` configuration in the `settings.py` file to use a different database engine that supports transactions better, such as PostgreSQL or MySQL.\n\nFILES:\ndjango/settings.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/settings.py"
+ ],
+ "gold_files": [
+  "django/db/backends/sqlite3/creation.py"
+ ],
+ "condition": {
+  "tool": "C10",
+  "tool_name": "raw_source",
+  "ranking": "random",
+  "seed": 1,
+  "level": "raw-95pct",
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "decoding_seed": 0,
+  "max_output_tokens": 1600,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "order": "random",
+  "seed": 1,
+  "prompt_limit": 31129,
+  "prompt_tokens_counted": 31129,
+  "reached_limit": true,
+  "files_total": 834,
+  "files_complete": 18,
+  "partial_file": "django/template/defaulttags.py",
+  "repo_chars": 4734285,
+  "share_of_repo_read": 0.03013,
+  "gold_position_in_order": 312,
+  "gold_in_prompt": "no",
+  "files_read": [
+   "django/contrib/gis/db/backends/spatialite/models.py",
+   "django/conf/locale/de_CH/formats.py",
+   "django/core/cache/utils.py",
+   "django/contrib/admin/tests.py",
+   "django/conf/locale/hi/__init__.py",
+   "django/conf/locale/az/__init__.py",
+   "django/template/backends/django.py",
+   "django/db/migrations/autodetector.py",
+   "django/contrib/auth/management/__init__.py",
+   "django/contrib/gis/measure.py",
+   "django/conf/locale/it/formats.py",
+   "django/db/migrations/operations/utils.py",
+   "django/contrib/gis/db/models/lookups.py",
+   "django/conf/locale/fa/__init__.py",
+   "django/contrib/gis/db/backends/spatialite/base.py",
+   "django/contrib/auth/forms.py",
+   "django/conf/locale/lv/__init__.py",
+   "django/contrib/gis/ptr.py",
+   "django/template/defaulttags.py"
+  ]
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "format_ok": true,
+  "top1_valid": false,
+  "valid_path_rate": 0.0,
+  "top1_read": false
+ },
+ "cost": {
+  "prompt_tokens": 31129,
+  "completion_tokens": 64,
+  "total_s": 27.63
+ }
+}
