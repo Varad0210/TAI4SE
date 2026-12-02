@@ -1,0 +1,64 @@
+{
+ "instance_id": "django__django-10914",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue discusses potential permission issues with file uploads in Django, specifically mentioning that using `tempfile.NamedTemporaryFile` and `os.rename` can cause file permissions to be 0o0600 on some systems. This suggests that the problem lies in how files are being handled during the upload process, particularly in the `FileSystemStorage` class.\n\nFILES:\ndjango/core/files/storage.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/files/storage.py"
+ ],
+ "gold_files": [
+  "django/conf/global_settings.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19548,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 696,
+  "gold_in_context": true,
+  "gold_rank_in_context": 8,
+  "view_tokens": 78258,
+  "ratio_view": 4.003,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 78258,
+  "prune_rate": 0.1448,
+  "prune_ratio": 4.003
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 19722,
+  "completion_tokens": 83,
+  "total_tokens": 19805,
+  "tool_s": 57.686,
+  "latency_s": 41.67,
+  "total_s": 99.36
+ }
+}

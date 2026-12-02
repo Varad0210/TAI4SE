@@ -1,0 +1,65 @@
+{
+ "instance_id": "django__django-13658",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue describes a problem with the `ManagementUtility` class in Django, specifically with how it handles the program name (`self.prog_name`) when parsing command-line arguments. The proposed fix involves modifying the `CommandParser` instantiation to use `self.prog_name` instead of `sys.argv[0]`. Since the `execute_from_command_line` method is a private API, we need to locate the file where this method is called to apply the fix.\n\nFILES:\ndjango/core/management/__init__.py\ndjango/core/management/base.py\ndjango/core/management/utils.py\ndjango/core/management/commands/shell.py\ndjango/core/management/commands/test.py\ndjango/core/management/commands/makemessages.py\ndjango/utils/autoreload.py\ndjango/core/management/commands/runserver.py\ndjango/core/management/commands/loaddata.py\nsetup.py\ndjango/contrib/auth/management/commands/createsuperuser.py\ndjango/core/management/commands/makemigrations.py\ndjango/test/runner.py\ndjango/core/management/commands/migrate.py\ndjango/core/management/commands/sqlmigrate.py\ndocs/conf.py\ndjango/core/management/commands/compilemessages.py\ndjango/core/management/commands/showmigrations.py\ndjango/db/migrations/questioner.py\ndjango/core/management/templates.py\nscripts/manage_translations.py\ndjango/core/management/commands/createcachetable.py\ndjango/template/base.py\ndjango/db/backends/base/creation.py\ndjango/contrib/gis/management/commands/ogrinspect.py\ndjango/core/management/commands/squashmigrations.py\ndjango/contrib/staticfiles/management/commands/collectstatic.py\ndjango/template/defaulttags.py\ndjango/contrib/gis/db/models/fields.py\ndjango/templatetags/i18n.py\ndjango/core/management/commands/testserver.py\ndjango/db/backends/oracle/creation.py\ndjango/http/request.py\ndjango/db/models/fields/__init__.py\ndjango/template/loader_tags.py\ndjango/contrib/gis/db/backends/oracle/operations.py\ndjango/db/migrations/writer.py\ndjango/forms/models.py\ndjango/db/backends/oracle/base.py\ndjango/utils/http.py\ndjango/db/backends/sqlite3/introspection.py\ndjango/db/models/sql/query.py\ndjango/http/response.py\ndjango/contrib/gis/utils/layermapping.py\ndjango/db/backends/mysql/introspection.py\ndjango/contrib/gis/db/backends/postgis/operations.py\ndjango/db/models/options.py\ndjango/db/migrations/loader.py\ndjango/utils/html.py\ndjango/db/models/fields/files.py\ndjango/test/client.py\ndjango/db/models/fields/related.py\ndjango/core/servers/basehttp.py\ndjango/db/backends/mysql/base.py\ndjango/db/migrations/state.py\ndjango/contrib/contenttypes/management/commands/remove_stale_contenttypes.py\ndjango/contrib/admin/sites.py\ndjango/core/serializers/xml_serializer.py\ndjango/core/serializers/__init__.py\ndjango/db/models/sql/compiler.py\ndjango/template/library.py\ndjango/core/management/commands/sendtestemail.py\ndjango/core/mail/message.py\ndjango/templatetags/tz.py\ndjango/db/models/query_utils.py\ndjango/views/debug.py\ndjango/conf/__init__.py\ndjango/contrib/admin/utils.py\ndjango/db/backends/base/operations.py\ndjango/core/handlers/exception.py\ndjango/forms/widgets.py\ndjango/db/backends/base/base.py\ndjango/utils/translation/trans_real.py\ndjango/db/backends/sqlite3/base.py\ndjango/contrib/auth/management/commands/changepassword.py\ndjango/db/backends/oracle/operations.py\ndjango/db/models/base.py\ndjango/core/files/storage.py\ndjango/templatetags/static.py\ndjango/forms/forms.py\ndjango/core/management/commands/sqlsequencereset.py\ndjango/apps/registry.py\ndjango/db/backends/sqlite3/schema.py\ndjango/db/backends/mysql/operations.py\ndjango/test/selenium.py\ndjango/template/defaultfilters.py\ndjango/core/handlers/asgi.py\ndjango/contrib/gis/gdal/raster/source.py\ndjango/db/backends/base/schema.py\ndjango/db/models/query.py\ndjango/contrib/admin/options.py\ndjango/forms/formsets.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/management/__init__.py",
+  "django/core/management/base.py",
+  "django/core/management/utils.py",
+  "django/core/management/commands/shell.py",
+  "django/core/management/commands/test.py",
+  "django/core/management/commands/makemessages.py",
+  "django/utils/autoreload.py",
+  "django/core/management/commands/runserver.py",
+  "django/core/management/commands/loaddata.py",
+  "setup.py"
+ ],
+ "gold_files": [
+  "django/core/management/__init__.py"
+ ],
+ "condition": {
+  "tool": "C3",
+  "tool_name": "bm25_paths",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 856,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 100,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 10,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 1335,
+  "completion_tokens": 887,
+  "total_tokens": 2222,
+  "tool_s": 0.936,
+  "latency_s": 49.86,
+  "total_s": 50.8
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "instance_id": "django__django-11179",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue describes a problem with the `delete()` method not updating the primary key (PK) of models without dependencies. This behavior is specific to the `delete()` method in Django's ORM, which does not automatically set the PK to `None` when deleting an instance without dependencies. To fix this, we need to modify the `delete()` method in the `models.py` file of the `django.db.models` module.\n\nFILES:\ndjango/db/models/base.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/db/models/base.py"
+ ],
+ "gold_files": [
+  "django/db/models/deletion.py"
+ ],
+ "condition": {
+  "tool": "C9",
+  "tool_name": "pruned_bm25_signatures",
+  "ranking": "bm25_file",
+  "seed": 0,
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 17506,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 319,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1,
+  "view_tokens": 79288,
+  "ratio_view": 4.529,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 79288,
+  "prune_rate": 0.1586,
+  "prune_ratio": 4.529
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 17590,
+  "completion_tokens": 98,
+  "total_tokens": 17688,
+  "tool_s": 92.623,
+  "latency_s": 76.08,
+  "total_s": 168.7
+ }
+}

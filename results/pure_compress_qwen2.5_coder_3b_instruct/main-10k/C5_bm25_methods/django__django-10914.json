@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-10914",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the permissions of files uploaded to the Django application. The code snippet provided shows that the `TemporaryUploadedFile` class in `django/core/files/uploadedfile.py` is responsible for creating temporary files during file uploads. The issue arises because the `tempfile.NamedTemporaryFile` used by `TemporaryUploadedFile` creates files with permissions set to 0o0600, which can lead to inconsistent permissions depending on the type of uploaded file (MemoryUploadedFile or TemporaryUploadedFile).\n\nFILES:\ndjango/core/files/uploadedfile.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/files/uploadedfile.py"
+ ],
+ "gold_files": [
+  "django/conf/global_settings.py"
+ ],
+ "condition": {
+  "tool": "C5",
+  "tool_name": "bm25_methods",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 1698,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 33,
+  "gold_in_context": false,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 2240,
+  "completion_tokens": 117,
+  "total_tokens": 2357,
+  "tool_s": 1.42,
+  "latency_s": 8.02,
+  "total_s": 9.44
+ }
+}

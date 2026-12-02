@@ -1,0 +1,67 @@
+{
+ "instance_id": "django__django-12113",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is caused by multiple threads trying to access the same SQLite database simultaneously, leading to a \"database is locked\" error. To resolve this, we need to ensure that each thread has its own isolated database connection.\n\nFILES:\ndjango/db/backends/sqlite3/base.py\ndjango/db/backends/sqlite3/creation.py\ndjango/db/backends/sqlite3/operations.py\ndjango/db/backends/sqlite3/schema.py\ndjango/db/backends/sqlite3/utils.py\ndjango/db/utils.py\ndjango/test/utils.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/db/backends/sqlite3/base.py",
+  "django/db/backends/sqlite3/creation.py",
+  "django/db/backends/sqlite3/operations.py",
+  "django/db/backends/sqlite3/schema.py",
+  "django/db/backends/sqlite3/utils.py",
+  "django/db/utils.py",
+  "django/test/utils.py"
+ ],
+ "gold_files": [
+  "django/db/backends/sqlite3/creation.py"
+ ],
+ "condition": {
+  "tool": "C7",
+  "tool_name": "random_graph",
+  "ranking": "random_gold",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 2624,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 88,
+  "gold_in_context": true,
+  "gold_rank_in_context": 30,
+  "view_tokens": 2624,
+  "ratio_view": 1.0,
+  "gold_in_candidates": true,
+  "gold_lost_at": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 0.5,
+  "n_submitted": 7,
+  "valid_path_rate": 0.857,
+  "top1_valid": true,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 4235,
+  "completion_tokens": 112,
+  "total_tokens": 4347,
+  "tool_s": 1.291,
+  "latency_s": 6.8,
+  "total_s": 8.09
+ }
+}

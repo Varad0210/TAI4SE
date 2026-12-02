@@ -1,0 +1,56 @@
+{
+ "instance_id": "psf__requests-1963",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue involves the `Session.resolve_redirects` method not preserving the original request method when handling redirects. This is because the method copies the original request object for each redirect, which can lead to incorrect method selection if the original request was a POST but the redirect changes it to GET.\n\nFILES:\nrequests/sessions.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "requests/sessions.py"
+ ],
+ "gold_files": [
+  "requests/sessions.py"
+ ],
+ "condition": {
+  "tool": "C6",
+  "tool_name": "bm25_graph",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 3108,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 25,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3670,
+  "completion_tokens": 68,
+  "total_tokens": 3738,
+  "tool_s": 0.318,
+  "latency_s": 4.89,
+  "total_s": 5.21
+ }
+}

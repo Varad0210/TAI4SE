@@ -1,0 +1,65 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-25747",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the `MyTransformer` returns a DataFrame with a different number of rows than the input DataFrame when using `transform_output=\"pandas\"`. The `FeatureUnion` expects the output to have the same shape as the input, but since the output has more rows, it raises a `ValueError`.\n\nFILES:\nsklearn/compose/_column_transformer.py\nsklearn/compose/_feature_union.py\nsklearn/pipeline.py\nsklearn/utils/_set_output.py\nsklearn/utils/_validation.py\nsklearn/utils/validation.py\nsklearn/utils/_warnings.py\nsklearn/utils/_config.py\nsklearn/utils/_typing.py\nsklearn/utils/_utils.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "sklearn/compose/_column_transformer.py",
+  "sklearn/compose/_feature_union.py",
+  "sklearn/pipeline.py",
+  "sklearn/utils/_set_output.py",
+  "sklearn/utils/_validation.py",
+  "sklearn/utils/validation.py",
+  "sklearn/utils/_warnings.py",
+  "sklearn/utils/_config.py",
+  "sklearn/utils/_typing.py",
+  "sklearn/utils/_utils.py"
+ ],
+ "gold_files": [
+  "sklearn/utils/_set_output.py"
+ ],
+ "condition": {
+  "tool": "C0",
+  "tool_name": "none",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 0,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 0,
+  "gold_in_context": null,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 0.25,
+  "n_submitted": 10,
+  "valid_path_rate": 0.4,
+  "top1_valid": true,
+  "top1_in_context": null,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 1947,
+  "completion_tokens": 144,
+  "total_tokens": 2091,
+  "tool_s": 0.0,
+  "latency_s": 4.45,
+  "total_s": 4.45
+ }
+}

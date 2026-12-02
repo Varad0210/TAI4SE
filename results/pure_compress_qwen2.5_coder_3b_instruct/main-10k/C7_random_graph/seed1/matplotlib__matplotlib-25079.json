@@ -1,0 +1,61 @@
+{
+ "instance_id": "matplotlib__matplotlib-25079",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises from a change in how the `LogNorm` normalization is handled when setting it after the colorbar has been created. This change affects the way the colorbar's limits are calculated, leading to an invalid `vmin` value when using `LogNorm`.\n\nFILES:\nlib/matplotlib/colors.py\n  L1694 _call__(self, x)\n  L133 ColorSequenceRegistry.__init__(self)\n  L307 _to_rgba_no_colorcycle(c, alpha=None)",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "lib/matplotlib/colors.py"
+ ],
+ "gold_files": [
+  "lib/matplotlib/colors.py"
+ ],
+ "condition": {
+  "tool": "C7",
+  "tool_name": "random_graph",
+  "ranking": "random_gold",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 2743,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 63,
+  "gold_in_context": true,
+  "gold_rank_in_context": 14,
+  "view_tokens": 2743,
+  "ratio_view": 1.0,
+  "gold_in_candidates": true,
+  "gold_lost_at": null
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 4098,
+  "completion_tokens": 110,
+  "total_tokens": 4208,
+  "tool_s": 1.619,
+  "latency_s": 8.25,
+  "total_s": 9.87
+ }
+}

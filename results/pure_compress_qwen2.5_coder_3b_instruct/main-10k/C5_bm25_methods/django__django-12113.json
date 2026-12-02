@@ -1,0 +1,60 @@
+{
+ "instance_id": "django__django-12113",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is caused by multiple processes trying to access the same SQLite database simultaneously, leading to a \"database is locked\" error. To resolve this, we need to ensure that each process has its own unique database file for testing purposes.\n\nFILES:\ndjango/db/backends/sqlite3/base.py\ndjango/db/backends/sqlite3/creation.py\ndjango/db/backends/sqlite3/introspection.py\ndjango/db/backends/sqlite3/operations.py\ndjango/db/backends/sqlite3/utils.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/db/backends/sqlite3/base.py",
+  "django/db/backends/sqlite3/creation.py",
+  "django/db/backends/sqlite3/introspection.py",
+  "django/db/backends/sqlite3/operations.py",
+  "django/db/backends/sqlite3/utils.py"
+ ],
+ "gold_files": [
+  "django/db/backends/sqlite3/creation.py"
+ ],
+ "condition": {
+  "tool": "C5",
+  "tool_name": "bm25_methods",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 1892,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 36,
+  "gold_in_context": true,
+  "gold_rank_in_context": 4
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 0.5,
+  "n_submitted": 5,
+  "valid_path_rate": 0.8,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3481,
+  "completion_tokens": 107,
+  "total_tokens": 3588,
+  "tool_s": 2.02,
+  "latency_s": 6.71,
+  "total_s": 8.73
+ }
+}

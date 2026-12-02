@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-13658",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to how the `ManagementUtility` class in Django parses the program name from `sys.argv`. The code snippet provided shows that the `prog_name` attribute is set based on `os.path.basename(self.argv[0])`, which is correct. However, when `CommandParser` is created later, it uses `sys.argv[0]` instead of `self.prog_name`. This discrepancy causes issues when using `execute_from_command_line` with an incorrect `sys.argv[0]`.\n\nFILES:\ndjango/core/management/__init__.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/management/__init__.py"
+ ],
+ "gold_files": [
+  "django/core/management/__init__.py"
+ ],
+ "condition": {
+  "tool": "C5",
+  "tool_name": "bm25_methods",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 1930,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 55,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 2538,
+  "completion_tokens": 118,
+  "total_tokens": 2656,
+  "tool_s": 1.56,
+  "latency_s": 7.08,
+  "total_s": 8.64
+ }
+}

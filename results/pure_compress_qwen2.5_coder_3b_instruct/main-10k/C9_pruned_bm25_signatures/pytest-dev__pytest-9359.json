@@ -1,0 +1,64 @@
+{
+ "instance_id": "pytest-dev__pytest-9359",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue seems to be related to how pytest handles the statement line numbers when rewriting assertions. The difference in behavior between Python 3.7 and 3.9 suggests a change in how the line number information is being processed during the assertion rewriting phase.\n\nFILES:\nsrc/_pytest/assertion/rewrite.py\n  AssertionRewritingHook.MetaPathFinder\n  set_session\n  find_spec\n  create_module\n  exec_module\n  _early_rewrite_bailout\n  _rewrite\n  _rewrite\n  mark_rewrite\n  _warn_imported\n  get_data\n  get_resource_reader.TraversableResources\n  _write_pyc_fp\n  _write_pyc\n  _write_pyc_result\n  _rewrite_test\n  _read_pyc\n  rewrite_asserts\n  _saferepr\n  _maxsize_saferepr\n  _assertmsg\n  _repr_global_name\n  _boolop\n  _reprcompare\n  _assertion_pass\n  _assertion_pass_impl\n  traverse_node\n  _assertion_exprs\n  AssertionRewriter\n  module source\n  run\n  _disabled\n  variable\n  assign\n  display\n  helper\n  builtin\n  explanation_param\n  _format_context\n  _format_context\n  generic_visit\n  visit_Assert\n  visit_Name\n  visit_BoolOp\n  visit_UnaryOp\n  visit_BinOp\n  visit_Call\n  visit_Attribute\n  visit\n  try\n  get_cache_dir\n```",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "src/_pytest/assertion/rewrite.py"
+ ],
+ "gold_files": [
+  "src/_pytest/_code/source.py"
+ ],
+ "condition": {
+  "tool": "C9",
+  "tool_name": "pruned_bm25_signatures",
+  "ranking": "bm25_file",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9719,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 78,
+  "gold_in_context": true,
+  "gold_rank_in_context": 19,
+  "view_tokens": 39999,
+  "ratio_view": 4.116,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 39999,
+  "prune_rate": 0.1585,
+  "prune_ratio": 4.116
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 10695,
+  "completion_tokens": 323,
+  "total_tokens": 11018,
+  "tool_s": 17.942,
+  "latency_s": 63.63,
+  "total_s": 81.57
+ }
+}

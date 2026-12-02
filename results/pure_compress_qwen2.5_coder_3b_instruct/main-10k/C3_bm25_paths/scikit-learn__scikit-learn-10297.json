@@ -1,0 +1,56 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-10297",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the `RidgeClassifierCV` class in the `sklearn.linear_model` module, which does not have a `store_cv_values` parameter. However, the documentation claims that this parameter is supported. The error occurs because the `__init__` method of `RidgeClassifierCV` does not accept this parameter. To fix this, we need to add the `store_cv_values` parameter to the `__init__` method of `RidgeClassifierCV`.\n\nFILES:\nsklearn/linear_model/ridge.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "sklearn/linear_model/ridge.py"
+ ],
+ "gold_files": [
+  "sklearn/linear_model/ridge.py"
+ ],
+ "condition": {
+  "tool": "C3",
+  "tool_name": "bm25_paths",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 959,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 100,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 1536,
+  "completion_tokens": 115,
+  "total_tokens": 1651,
+  "tool_s": 0.657,
+  "latency_s": 5.63,
+  "total_s": 6.29
+ }
+}
