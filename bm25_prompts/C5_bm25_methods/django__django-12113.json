@@ -1,0 +1,211 @@
+{
+ "instance_id": "django__django-12113",
+ "condition": "C5_bm25_methods",
+ "gold_files": [
+  "django/db/backends/sqlite3/creation.py"
+ ],
+ "context": {
+  "token_count": 1892,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 36,
+  "gold_in_context": true,
+  "gold_rank_in_context": 4
+ },
+ "repository_view": "django/db/backends/sqlite3/base.py\n  L397 SQLiteCursorWrapper.execute(self, query, params=None)\n  L375 DatabaseWrapper._start_transaction_under_autocommit(self)\n  L298 DatabaseWrapper.enable_constraint_checking(self)\n  L257 DatabaseWrapper.create_cursor(self, name=None)\n  L289 DatabaseWrapper.disable_constraint_checking(self)\n  L403 SQLiteCursorWrapper.executemany(self, query, param_list)\n  L407 SQLiteCursorWrapper.convert_query(self, query)\n  L372 DatabaseWrapper.is_usable(self)\n  L384 DatabaseWrapper.is_in_memory_db(self)\n  L277 DatabaseWrapper._set_autocommit(self, autocommit)\n  L64 check_sqlite_version()\ndjango/db/backends/utils.py\n  L67 CursorWrapper.execute(self, sql, params=None)\n  L73 CursorWrapper._execute_with_wrappers(self, sql, params, many, executor)\n  L79 CursorWrapper._execute(self, sql, params, *ignored_wrapper_args)\n  L98 CursorDebugWrapper.execute(self, sql, params=None)\n  L70 CursorWrapper.executemany(self, sql, param_list)\ndjango/db/backends/sqlite3/operations.py\n  L118 DatabaseOperations._quote_params_for_last_executed_query(self, params)\n  L171 DatabaseOperations.__references_graph(self, table_name)\n  L145 DatabaseOperations.last_executed_query(self, cursor, sql, params)\n  L191 DatabaseOperations._references_graph(self)\n  L77 DatabaseOperations.format_for_duration_arithmetic(self, sql)\n  L301 DatabaseOperations.bulk_insert_sql(self, fields, placeholder_rows)\n  L115 DatabaseOperations.pk_default_value(self)\n  L27 DatabaseOperations.bulk_batch_size(self, fields, objs)\n  L168 DatabaseOperations.no_limit_value(self)\n  L74 DatabaseOperations.date_interval_sql(self, timedelta)\n  L314 DatabaseOperations.combine_duration_expression(self, connector, sub_expressions)\n  L92 DatabaseOperations.datetime_cast_date_sql(self, field_name, tzname)\n  L97 DatabaseOperations.datetime_cast_time_sql(self, field_name, tzname)\n  L81 DatabaseOperations.date_trunc_sql(self, lookup_type, field_name)\n  L84 DatabaseOperations.time_trunc_sql(self, lookup_type, field_name)\n  L112 DatabaseOperations.time_extract_sql(self, lookup_type, field_name)\n  L87 DatabaseOperations._convert_tznames_to_sql(self, tzname)\n  L326 DatabaseOperations.subtract_temporals(self, internal_type, lhs, rhs)\n  L66 DatabaseOperations.date_extract_sql(self, lookup_type, field_name)\n  L322 DatabaseOperations.integer_field_range(self, internal_type)\ndjango/db/backends/sqlite3/creation.py\n  L84 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L17 DatabaseCreation._get_test_db_name(self)\n  L89 DatabaseCreation.test_db_signature(self)\n  L23 DatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\ndjango/core/management/sql.py\n  L20 emit_pre_migrate_signal(verbosity, interactive, db, **kwargs)\n  L37 emit_post_migrate_signal(verbosity, interactive, db, **kwargs)\ndjango/db/backends/mysql/creation.py\n  L20 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L31 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/base/creation.py\n  L159 BaseDatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\n  L156 BaseDatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L267 BaseDatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L33 BaseDatabaseCreation.create_test_db(self, verbosity=1, autoclobber=False, serialize=True, keepdb=False)\n  L229 BaseDatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/sqlite3/introspection.py\n  L68 DatabaseIntrospection.get_table_list(self, cursor)\n  L78 DatabaseIntrospection.get_table_description(self, cursor, table_name)\n  L183 DatabaseIntrospection.get_primary_key_column(self, cursor, table_name)\n  L206 DatabaseIntrospection._get_foreign_key_constraints(self, cursor, table_name)\ndjango/db/backends/base/features.py\n  L306 BaseDatabaseFeatures.supports_transactions(self)\ndjango/db/backends/mysql/base.py\n  L70 CursorWrapper.execute(self, query, args=None)\n  L235 DatabaseWrapper.init_connection_state(self)\ndjango/db/backends/base/operations.py\n  L401 BaseDatabaseOperations.execute_sql_flush(self, using, sql_list)\n  L296 BaseDatabaseOperations.prepare_sql_script(self, sql)\ndjango/db/backends/postgresql/creation.py\n  L36 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L53 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/contrib/sites/management.py\n  L11 create_default_site(app_config, verbosity=2, interactive=True, using=DEFAULT_DB_ALIAS, apps=global_apps, **kwargs)\ndjango/db/models/query.py\n  L742 QuerySet._raw_delete(self, using)\n  L753 QuerySet.update(self, **kwargs)\n  L1215 QuerySet._insert(self, objs, fields, returning_fields=None, raw=False, using=None, ignore_conflicts=False)\n  L1492 RawQuerySet.using(self, alias)\ndjango/contrib/admin/tests.py\n  L128 AdminSeleniumTestCase.get_css_value(self, selector, attribute)\ndjango/db/backends/mysql/introspection.py\n  L64 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/models/sql/compiler.py\n  L1445 SQLUpdateCompiler.execute_sql(self, result_type)\n  L1326 SQLInsertCompiler.execute_sql(self, returning_fields=None)\ndjango/db/backends/mysql/features.py\n  L56 DatabaseFeatures._mysql_storage_engine(self)\ndjango/db/models/sql/subqueries.py\n  L20 DeleteQuery.do_query(self, table, where, using)\ndjango/db/backends/oracle/creation.py\n  L30 DatabaseCreation._create_test_db(self, verbosity=1, autoclobber=False, keepdb=False)\n  L167 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity=1)\n  L130 DatabaseCreation._handle_objects_preventing_db_destruction(self, cursor, parameters, verbosity, autoclobber)\n  L253 DatabaseCreation._execute_test_db_destruction(self, cursor, parameters, verbosity)\ndjango/db/backends/postgresql/base.py\n  L322 CursorDebugWrapper.copy_expert(self, sql, file, *args)\n  L326 CursorDebugWrapper.copy_to(self, file, table, *args, **kwargs)\n  L281 DatabaseWrapper.is_usable(self)\n  L291 DatabaseWrapper._nodb_connection(self)\ndjango/db/models/base.py\n  L750 Model.save_base(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)\n  L829 Model._save_table(self, raw=False, cls=None, force_insert=False, force_update=False, using=None, update_fields=None)\ndjango/db/backends/oracle/base.py\n  L512 FormatStylePlaceholderCursor.execute(self, query, params=None)\ndjango/db/backends/base/schema.py\n  L121 BaseDatabaseSchemaEditor.execute(self, sql, params=())\n  L112 BaseDatabaseSchemaEditor.__exit__(self, exc_type, exc_value, traceback)\ndjango/contrib/admin/checks.py\n  L57 check_dependencies(**kwargs)\ndjango/db/models/sql/query.py\n  L91 RawQuery.get_columns(self)\n  L120 RawQuery._execute_query(self)\n  L98 RawQuery.__iter__(self)\ndjango/apps/config.py\n  L13 AppConfig.__init__(self, app_name, app_module)\ndjango/core/management/commands/makemessages.py\n  L633 Command.copy_plural_forms(self, msgs, locale)\ndjango/core/management/commands/test.py\n  L16 Command.run_from_argv(self, argv)\ndjango/test/testcases.py\n  L952 TransactionTestCase._reset_sequences(self, db_name)\n  L1015 TransactionTestCase._fixture_teardown(self)\ndjango/views/debug.py\n  L361 ExceptionReporter._get_lines_from_file(self, filename, lineno, context_lines, loader=None, module_name=None)\ndjango/db/backends/postgresql/introspection.py\n  L57 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/backends/base/base.py\n  L650 BaseDatabaseWrapper.execute_wrapper(self, wrapper)\n  L305 BaseDatabaseWrapper._savepoint(self, sid)\ndjango/contrib/gis/db/backends/mysql/introspection.py\n  L13 MySQLIntrospection.get_geometry_type(self, table_name, description)\ndjango/contrib/gis/db/backends/base/features.py\n  L87 BaseSpatialFeatures.supports_make_line_aggr(self)\ndjango/contrib/auth/models.py\n  L130 UserManager._create_user(self, username, email, password, **extra_fields)",
+ "swe_agent": {
+  "interface": "path_compatible",
+  "first_user_prompt": "<uploaded_files>\n/testbed\n</uploaded_files>\nThe repository is in the directory /testbed. Read the following issue:\n\n<issue>\nadmin_views.test_multidb fails with persistent test SQLite database.\nDescription\n\t \n\t\t(last modified by Mariusz Felisiak)\n\t \nI've tried using persistent SQLite databases for the tests (to make use of\n--keepdb), but at least some test fails with:\nsqlite3.OperationalError: database is locked\nThis is not an issue when only using TEST[\"NAME\"] with \"default\" (which is good enough in terms of performance).\ndiff --git i/tests/test_sqlite.py w/tests/test_sqlite.py\nindex f1b65f7d01..9ce4e32e14 100644\n--- i/tests/test_sqlite.py\n+++ w/tests/test_sqlite.py\n@@ -15,9 +15,15 @@\n DATABASES = {\n\t 'default': {\n\t\t 'ENGINE': 'django.db.backends.sqlite3',\n+\t\t'TEST': {\n+\t\t\t'NAME': 'test_default.sqlite3'\n+\t\t},\n\t },\n\t 'other': {\n\t\t 'ENGINE': 'django.db.backends.sqlite3',\n+\t\t'TEST': {\n+\t\t\t'NAME': 'test_other.sqlite3'\n+\t\t},\n\t }\n }\n% tests/runtests.py admin_views.test_multidb -v 3 --keepdb --parallel 1\n…\nOperations to perform:\n Synchronize unmigrated apps: admin_views, auth, contenttypes, messages, sessions, staticfiles\n Apply all migrations: admin, sites\nRunning pre-migrate handlers for application contenttypes\nRunning pre-migrate handlers for application auth\nRunning pre-migrate handlers for application sites\nRunning pre-migrate handlers for application sessions\nRunning pre-migrate handlers for application admin\nRunning pre-migrate handlers for application admin_views\nSynchronizing apps without migrations:\n Creating tables...\n\tRunning deferred SQL...\nRunning migrations:\n No migrations to apply.\nRunning post-migrate handlers for application contenttypes\nRunning post-migrate handlers for application auth\nRunning post-migrate handlers for application sites\nRunning post-migrate handlers for application sessions\nRunning post-migrate handlers for application admin\nRunning post-migrate handlers for application admin_views\nSystem check identified no issues (0 silenced).\nERROR\n======================================================================\nERROR: setUpClass (admin_views.test_multidb.MultiDatabaseTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/sqlite3/base.py\", line 391, in execute\n\treturn Database.Cursor.execute(self, query, params)\nsqlite3.OperationalError: database is locked\nThe above exception was the direct cause of the following exception:\nTraceback (most recent call last):\n File \"…/Vcs/django/django/test/testcases.py\", line 1137, in setUpClass\n\tcls.setUpTestData()\n File \"…/Vcs/django/tests/admin_views/test_multidb.py\", line 40, in setUpTestData\n\tusername='admin', password='something', email='test@test.org',\n File \"…/Vcs/django/django/contrib/auth/models.py\", line 158, in create_superuser\n\treturn self._create_user(username, email, password, **extra_fields)\n File \"…/Vcs/django/django/contrib/auth/models.py\", line 141, in _create_user\n\tuser.save(using=self._db)\n File \"…/Vcs/django/django/contrib/auth/base_user.py\", line 66, in save\n\tsuper().save(*args, **kwargs)\n File \"…/Vcs/django/django/db/models/base.py\", line 741, in save\n\tforce_update=force_update, update_fields=update_fields)\n File \"…/Vcs/django/django/db/models/base.py\", line 779, in save_base\n\tforce_update, using, update_fields,\n File \"…/Vcs/django/django/db/models/base.py\", line 870, in _save_table\n\tresult = self._do_insert(cls._base_manager, using, fields, update_pk, raw)\n File \"…/Vcs/django/django/db/models/base.py\", line 908, in _do_insert\n\tusing=using, raw=raw)\n File \"…/Vcs/django/django/db/models/manager.py\", line 82, in manager_method\n\treturn getattr(self.get_queryset(), name)(*args, **kwargs)\n File \"…/Vcs/django/django/db/models/query.py\", line 1175, in _insert\n\treturn query.get_compiler(using=using).execute_sql(return_id)\n File \"…/Vcs/django/django/db/models/sql/compiler.py\", line 1321, in execute_sql\n\tcursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 67, in execute\n\treturn self._execute_with_wrappers(sql, params, many=False, executor=self._execute)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 76, in _execute_with_wrappers\n\treturn executor(sql, params, many, context)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/utils.py\", line 89, in __exit__\n\traise dj_exc_value.with_traceback(traceback) from exc_value\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/sqlite3/base.py\", line 391, in execute\n\treturn Database.Cursor.execute(self, query, params)\ndjango.db.utils.OperationalError: database is locked\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically before you started, and it can be incomplete:\n\n<repository_view>\ndjango/db/backends/sqlite3/base.py\n  L397 SQLiteCursorWrapper.execute(self, query, params=None)\n  L375 DatabaseWrapper._start_transaction_under_autocommit(self)\n  L298 DatabaseWrapper.enable_constraint_checking(self)\n  L257 DatabaseWrapper.create_cursor(self, name=None)\n  L289 DatabaseWrapper.disable_constraint_checking(self)\n  L403 SQLiteCursorWrapper.executemany(self, query, param_list)\n  L407 SQLiteCursorWrapper.convert_query(self, query)\n  L372 DatabaseWrapper.is_usable(self)\n  L384 DatabaseWrapper.is_in_memory_db(self)\n  L277 DatabaseWrapper._set_autocommit(self, autocommit)\n  L64 check_sqlite_version()\ndjango/db/backends/utils.py\n  L67 CursorWrapper.execute(self, sql, params=None)\n  L73 CursorWrapper._execute_with_wrappers(self, sql, params, many, executor)\n  L79 CursorWrapper._execute(self, sql, params, *ignored_wrapper_args)\n  L98 CursorDebugWrapper.execute(self, sql, params=None)\n  L70 CursorWrapper.executemany(self, sql, param_list)\ndjango/db/backends/sqlite3/operations.py\n  L118 DatabaseOperations._quote_params_for_last_executed_query(self, params)\n  L171 DatabaseOperations.__references_graph(self, table_name)\n  L145 DatabaseOperations.last_executed_query(self, cursor, sql, params)\n  L191 DatabaseOperations._references_graph(self)\n  L77 DatabaseOperations.format_for_duration_arithmetic(self, sql)\n  L301 DatabaseOperations.bulk_insert_sql(self, fields, placeholder_rows)\n  L115 DatabaseOperations.pk_default_value(self)\n  L27 DatabaseOperations.bulk_batch_size(self, fields, objs)\n  L168 DatabaseOperations.no_limit_value(self)\n  L74 DatabaseOperations.date_interval_sql(self, timedelta)\n  L314 DatabaseOperations.combine_duration_expression(self, connector, sub_expressions)\n  L92 DatabaseOperations.datetime_cast_date_sql(self, field_name, tzname)\n  L97 DatabaseOperations.datetime_cast_time_sql(self, field_name, tzname)\n  L81 DatabaseOperations.date_trunc_sql(self, lookup_type, field_name)\n  L84 DatabaseOperations.time_trunc_sql(self, lookup_type, field_name)\n  L112 DatabaseOperations.time_extract_sql(self, lookup_type, field_name)\n  L87 DatabaseOperations._convert_tznames_to_sql(self, tzname)\n  L326 DatabaseOperations.subtract_temporals(self, internal_type, lhs, rhs)\n  L66 DatabaseOperations.date_extract_sql(self, lookup_type, field_name)\n  L322 DatabaseOperations.integer_field_range(self, internal_type)\ndjango/db/backends/sqlite3/creation.py\n  L84 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L17 DatabaseCreation._get_test_db_name(self)\n  L89 DatabaseCreation.test_db_signature(self)\n  L23 DatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\ndjango/core/management/sql.py\n  L20 emit_pre_migrate_signal(verbosity, interactive, db, **kwargs)\n  L37 emit_post_migrate_signal(verbosity, interactive, db, **kwargs)\ndjango/db/backends/mysql/creation.py\n  L20 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L31 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/base/creation.py\n  L159 BaseDatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\n  L156 BaseDatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L267 BaseDatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L33 BaseDatabaseCreation.create_test_db(self, verbosity=1, autoclobber=False, serialize=True, keepdb=False)\n  L229 BaseDatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/sqlite3/introspection.py\n  L68 DatabaseIntrospection.get_table_list(self, cursor)\n  L78 DatabaseIntrospection.get_table_description(self, cursor, table_name)\n  L183 DatabaseIntrospection.get_primary_key_column(self, cursor, table_name)\n  L206 DatabaseIntrospection._get_foreign_key_constraints(self, cursor, table_name)\ndjango/db/backends/base/features.py\n  L306 BaseDatabaseFeatures.supports_transactions(self)\ndjango/db/backends/mysql/base.py\n  L70 CursorWrapper.execute(self, query, args=None)\n  L235 DatabaseWrapper.init_connection_state(self)\ndjango/db/backends/base/operations.py\n  L401 BaseDatabaseOperations.execute_sql_flush(self, using, sql_list)\n  L296 BaseDatabaseOperations.prepare_sql_script(self, sql)\ndjango/db/backends/postgresql/creation.py\n  L36 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L53 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/contrib/sites/management.py\n  L11 create_default_site(app_config, verbosity=2, interactive=True, using=DEFAULT_DB_ALIAS, apps=global_apps, **kwargs)\ndjango/db/models/query.py\n  L742 QuerySet._raw_delete(self, using)\n  L753 QuerySet.update(self, **kwargs)\n  L1215 QuerySet._insert(self, objs, fields, returning_fields=None, raw=False, using=None, ignore_conflicts=False)\n  L1492 RawQuerySet.using(self, alias)\ndjango/contrib/admin/tests.py\n  L128 AdminSeleniumTestCase.get_css_value(self, selector, attribute)\ndjango/db/backends/mysql/introspection.py\n  L64 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/models/sql/compiler.py\n  L1445 SQLUpdateCompiler.execute_sql(self, result_type)\n  L1326 SQLInsertCompiler.execute_sql(self, returning_fields=None)\ndjango/db/backends/mysql/features.py\n  L56 DatabaseFeatures._mysql_storage_engine(self)\ndjango/db/models/sql/subqueries.py\n  L20 DeleteQuery.do_query(self, table, where, using)\ndjango/db/backends/oracle/creation.py\n  L30 DatabaseCreation._create_test_db(self, verbosity=1, autoclobber=False, keepdb=False)\n  L167 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity=1)\n  L130 DatabaseCreation._handle_objects_preventing_db_destruction(self, cursor, parameters, verbosity, autoclobber)\n  L253 DatabaseCreation._execute_test_db_destruction(self, cursor, parameters, verbosity)\ndjango/db/backends/postgresql/base.py\n  L322 CursorDebugWrapper.copy_expert(self, sql, file, *args)\n  L326 CursorDebugWrapper.copy_to(self, file, table, *args, **kwargs)\n  L281 DatabaseWrapper.is_usable(self)\n  L291 DatabaseWrapper._nodb_connection(self)\ndjango/db/models/base.py\n  L750 Model.save_base(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)\n  L829 Model._save_table(self, raw=False, cls=None, force_insert=False, force_update=False, using=None, update_fields=None)\ndjango/db/backends/oracle/base.py\n  L512 FormatStylePlaceholderCursor.execute(self, query, params=None)\ndjango/db/backends/base/schema.py\n  L121 BaseDatabaseSchemaEditor.execute(self, sql, params=())\n  L112 BaseDatabaseSchemaEditor.__exit__(self, exc_type, exc_value, traceback)\ndjango/contrib/admin/checks.py\n  L57 check_dependencies(**kwargs)\ndjango/db/models/sql/query.py\n  L91 RawQuery.get_columns(self)\n  L120 RawQuery._execute_query(self)\n  L98 RawQuery.__iter__(self)\ndjango/apps/config.py\n  L13 AppConfig.__init__(self, app_name, app_module)\ndjango/core/management/commands/makemessages.py\n  L633 Command.copy_plural_forms(self, msgs, locale)\ndjango/core/management/commands/test.py\n  L16 Command.run_from_argv(self, argv)\ndjango/test/testcases.py\n  L952 TransactionTestCase._reset_sequences(self, db_name)\n  L1015 TransactionTestCase._fixture_teardown(self)\ndjango/views/debug.py\n  L361 ExceptionReporter._get_lines_from_file(self, filename, lineno, context_lines, loader=None, module_name=None)\ndjango/db/backends/postgresql/introspection.py\n  L57 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/backends/base/base.py\n  L650 BaseDatabaseWrapper.execute_wrapper(self, wrapper)\n  L305 BaseDatabaseWrapper._savepoint(self, sid)\ndjango/contrib/gis/db/backends/mysql/introspection.py\n  L13 MySQLIntrospection.get_geometry_type(self, table_name, description)\ndjango/contrib/gis/db/backends/base/features.py\n  L87 BaseSpatialFeatures.supports_make_line_aggr(self)\ndjango/contrib/auth/models.py\n  L130 UserManager._create_user(self, username, email, password, **extra_fields)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\n1. Search and read the code that is related to the issue.\n2. When you are confident, call submit_localization with a ranked list of at most 10 file paths, most likely first. Use paths relative to /testbed.\nDo not try to fix the issue. Do not create or edit files. You must call submit_localization to finish.",
+  "hit1_count": 2,
+  "runs": {
+   "none": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "django/db/backends/sqlite3/creation.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "none",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "hit@10": 1,
+     "rr": 1.0,
+     "gold_opened": true,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 7,
+     "model_calls": 7,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 2,
+      "scroll_down": 2,
+      "submit_localization": 1
+     },
+     "format_errors": 0,
+     "total_tokens": 38360,
+     "env_setup_s": 2.66,
+     "tool_s": 2.02,
+     "agent_s": 28.4,
+     "total_s": 33.08
+    }
+   },
+   "mask": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "django/db/backends/sqlite3/base.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "mask",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "hit@10": 0,
+     "rr": 0.0,
+     "gold_opened": false,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 8,
+     "model_calls": 8,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 5,
+      "submit_localization": 1
+     },
+     "format_errors": 0,
+     "total_tokens": 47332,
+     "env_setup_s": 4.6,
+     "tool_s": 2.02,
+     "agent_s": 36.34,
+     "total_s": 42.96
+    }
+   },
+   "custom": {
+    "exit_status": "submitted",
+    "submitted_files": [
+     "django/db/backends/sqlite3/creation.py"
+    ],
+    "condition": {
+     "tool": "C5",
+     "tool_name": "bm25_methods",
+     "history": "custom",
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "step_limit": 30,
+     "max_output_tokens": 4096,
+     "max_input_tokens": 28672,
+     "tool_budget": 10000,
+     "swe_agent": "3ea751c",
+     "tai4se": "30daf3e",
+     "variant": "tool_required_thought",
+     "interface": "path_compatible"
+    },
+    "metrics": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "hit@10": 1,
+     "rr": 1.0,
+     "gold_opened": true,
+     "overlap_tool_top10": 1.0,
+     "repo_modified": false
+    },
+    "cost": {
+     "steps": 8,
+     "model_calls": 8,
+     "tool_calls": {
+      "find_file": 1,
+      "open": 1,
+      "scroll_up": 5,
+      "submit_localization": 1
+     },
+     "format_errors": 0,
+     "total_tokens": 44701,
+     "env_setup_s": 4.44,
+     "tool_s": 2.02,
+     "agent_s": 62.96,
+     "total_s": 69.42
+    }
+   }
+  }
+ },
+ "pure_10k": {
+  "system_prompt": "You are a careful software engineer. You read a reported issue for a Python repository and name the file that must be changed to fix it. You cannot run commands or open files.",
+  "user_prompt_reconstructed": "The repository is django/django. Read the following issue:\n\n<issue>\nadmin_views.test_multidb fails with persistent test SQLite database.\nDescription\n\t \n\t\t(last modified by Mariusz Felisiak)\n\t \nI've tried using persistent SQLite databases for the tests (to make use of\n--keepdb), but at least some test fails with:\nsqlite3.OperationalError: database is locked\nThis is not an issue when only using TEST[\"NAME\"] with \"default\" (which is good enough in terms of performance).\ndiff --git i/tests/test_sqlite.py w/tests/test_sqlite.py\nindex f1b65f7d01..9ce4e32e14 100644\n--- i/tests/test_sqlite.py\n+++ w/tests/test_sqlite.py\n@@ -15,9 +15,15 @@\n DATABASES = {\n\t 'default': {\n\t\t 'ENGINE': 'django.db.backends.sqlite3',\n+\t\t'TEST': {\n+\t\t\t'NAME': 'test_default.sqlite3'\n+\t\t},\n\t },\n\t 'other': {\n\t\t 'ENGINE': 'django.db.backends.sqlite3',\n+\t\t'TEST': {\n+\t\t\t'NAME': 'test_other.sqlite3'\n+\t\t},\n\t }\n }\n% tests/runtests.py admin_views.test_multidb -v 3 --keepdb --parallel 1\n…\nOperations to perform:\n Synchronize unmigrated apps: admin_views, auth, contenttypes, messages, sessions, staticfiles\n Apply all migrations: admin, sites\nRunning pre-migrate handlers for application contenttypes\nRunning pre-migrate handlers for application auth\nRunning pre-migrate handlers for application sites\nRunning pre-migrate handlers for application sessions\nRunning pre-migrate handlers for application admin\nRunning pre-migrate handlers for application admin_views\nSynchronizing apps without migrations:\n Creating tables...\n\tRunning deferred SQL...\nRunning migrations:\n No migrations to apply.\nRunning post-migrate handlers for application contenttypes\nRunning post-migrate handlers for application auth\nRunning post-migrate handlers for application sites\nRunning post-migrate handlers for application sessions\nRunning post-migrate handlers for application admin\nRunning post-migrate handlers for application admin_views\nSystem check identified no issues (0 silenced).\nERROR\n======================================================================\nERROR: setUpClass (admin_views.test_multidb.MultiDatabaseTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/sqlite3/base.py\", line 391, in execute\n\treturn Database.Cursor.execute(self, query, params)\nsqlite3.OperationalError: database is locked\nThe above exception was the direct cause of the following exception:\nTraceback (most recent call last):\n File \"…/Vcs/django/django/test/testcases.py\", line 1137, in setUpClass\n\tcls.setUpTestData()\n File \"…/Vcs/django/tests/admin_views/test_multidb.py\", line 40, in setUpTestData\n\tusername='admin', password='something', email='test@test.org',\n File \"…/Vcs/django/django/contrib/auth/models.py\", line 158, in create_superuser\n\treturn self._create_user(username, email, password, **extra_fields)\n File \"…/Vcs/django/django/contrib/auth/models.py\", line 141, in _create_user\n\tuser.save(using=self._db)\n File \"…/Vcs/django/django/contrib/auth/base_user.py\", line 66, in save\n\tsuper().save(*args, **kwargs)\n File \"…/Vcs/django/django/db/models/base.py\", line 741, in save\n\tforce_update=force_update, update_fields=update_fields)\n File \"…/Vcs/django/django/db/models/base.py\", line 779, in save_base\n\tforce_update, using, update_fields,\n File \"…/Vcs/django/django/db/models/base.py\", line 870, in _save_table\n\tresult = self._do_insert(cls._base_manager, using, fields, update_pk, raw)\n File \"…/Vcs/django/django/db/models/base.py\", line 908, in _do_insert\n\tusing=using, raw=raw)\n File \"…/Vcs/django/django/db/models/manager.py\", line 82, in manager_method\n\treturn getattr(self.get_queryset(), name)(*args, **kwargs)\n File \"…/Vcs/django/django/db/models/query.py\", line 1175, in _insert\n\treturn query.get_compiler(using=using).execute_sql(return_id)\n File \"…/Vcs/django/django/db/models/sql/compiler.py\", line 1321, in execute_sql\n\tcursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 67, in execute\n\treturn self._execute_with_wrappers(sql, params, many=False, executor=self._execute)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 76, in _execute_with_wrappers\n\treturn executor(sql, params, many, context)\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/utils.py\", line 89, in __exit__\n\traise dj_exc_value.with_traceback(traceback) from exc_value\n File \"…/Vcs/django/django/db/backends/utils.py\", line 84, in _execute\n\treturn self.cursor.execute(sql, params)\n File \"…/Vcs/django/django/db/backends/sqlite3/base.py\", line 391, in execute\n\treturn Database.Cursor.execute(self, query, params)\ndjango.db.utils.OperationalError: database is locked\n\n</issue>\n\nTo help you, here is a compressed view of the repository. It was made automatically, and it can be incomplete:\n\n<repository_view>\ndjango/db/backends/sqlite3/base.py\n  L397 SQLiteCursorWrapper.execute(self, query, params=None)\n  L375 DatabaseWrapper._start_transaction_under_autocommit(self)\n  L298 DatabaseWrapper.enable_constraint_checking(self)\n  L257 DatabaseWrapper.create_cursor(self, name=None)\n  L289 DatabaseWrapper.disable_constraint_checking(self)\n  L403 SQLiteCursorWrapper.executemany(self, query, param_list)\n  L407 SQLiteCursorWrapper.convert_query(self, query)\n  L372 DatabaseWrapper.is_usable(self)\n  L384 DatabaseWrapper.is_in_memory_db(self)\n  L277 DatabaseWrapper._set_autocommit(self, autocommit)\n  L64 check_sqlite_version()\ndjango/db/backends/utils.py\n  L67 CursorWrapper.execute(self, sql, params=None)\n  L73 CursorWrapper._execute_with_wrappers(self, sql, params, many, executor)\n  L79 CursorWrapper._execute(self, sql, params, *ignored_wrapper_args)\n  L98 CursorDebugWrapper.execute(self, sql, params=None)\n  L70 CursorWrapper.executemany(self, sql, param_list)\ndjango/db/backends/sqlite3/operations.py\n  L118 DatabaseOperations._quote_params_for_last_executed_query(self, params)\n  L171 DatabaseOperations.__references_graph(self, table_name)\n  L145 DatabaseOperations.last_executed_query(self, cursor, sql, params)\n  L191 DatabaseOperations._references_graph(self)\n  L77 DatabaseOperations.format_for_duration_arithmetic(self, sql)\n  L301 DatabaseOperations.bulk_insert_sql(self, fields, placeholder_rows)\n  L115 DatabaseOperations.pk_default_value(self)\n  L27 DatabaseOperations.bulk_batch_size(self, fields, objs)\n  L168 DatabaseOperations.no_limit_value(self)\n  L74 DatabaseOperations.date_interval_sql(self, timedelta)\n  L314 DatabaseOperations.combine_duration_expression(self, connector, sub_expressions)\n  L92 DatabaseOperations.datetime_cast_date_sql(self, field_name, tzname)\n  L97 DatabaseOperations.datetime_cast_time_sql(self, field_name, tzname)\n  L81 DatabaseOperations.date_trunc_sql(self, lookup_type, field_name)\n  L84 DatabaseOperations.time_trunc_sql(self, lookup_type, field_name)\n  L112 DatabaseOperations.time_extract_sql(self, lookup_type, field_name)\n  L87 DatabaseOperations._convert_tznames_to_sql(self, tzname)\n  L326 DatabaseOperations.subtract_temporals(self, internal_type, lhs, rhs)\n  L66 DatabaseOperations.date_extract_sql(self, lookup_type, field_name)\n  L322 DatabaseOperations.integer_field_range(self, internal_type)\ndjango/db/backends/sqlite3/creation.py\n  L84 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L17 DatabaseCreation._get_test_db_name(self)\n  L89 DatabaseCreation.test_db_signature(self)\n  L23 DatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\ndjango/core/management/sql.py\n  L20 emit_pre_migrate_signal(verbosity, interactive, db, **kwargs)\n  L37 emit_post_migrate_signal(verbosity, interactive, db, **kwargs)\ndjango/db/backends/mysql/creation.py\n  L20 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L31 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/base/creation.py\n  L159 BaseDatabaseCreation._create_test_db(self, verbosity, autoclobber, keepdb=False)\n  L156 BaseDatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L267 BaseDatabaseCreation._destroy_test_db(self, test_database_name, verbosity)\n  L33 BaseDatabaseCreation.create_test_db(self, verbosity=1, autoclobber=False, serialize=True, keepdb=False)\n  L229 BaseDatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/db/backends/sqlite3/introspection.py\n  L68 DatabaseIntrospection.get_table_list(self, cursor)\n  L78 DatabaseIntrospection.get_table_description(self, cursor, table_name)\n  L183 DatabaseIntrospection.get_primary_key_column(self, cursor, table_name)\n  L206 DatabaseIntrospection._get_foreign_key_constraints(self, cursor, table_name)\ndjango/db/backends/base/features.py\n  L306 BaseDatabaseFeatures.supports_transactions(self)\ndjango/db/backends/mysql/base.py\n  L70 CursorWrapper.execute(self, query, args=None)\n  L235 DatabaseWrapper.init_connection_state(self)\ndjango/db/backends/base/operations.py\n  L401 BaseDatabaseOperations.execute_sql_flush(self, using, sql_list)\n  L296 BaseDatabaseOperations.prepare_sql_script(self, sql)\ndjango/db/backends/postgresql/creation.py\n  L36 DatabaseCreation._execute_create_test_db(self, cursor, parameters, keepdb=False)\n  L53 DatabaseCreation._clone_test_db(self, suffix, verbosity, keepdb=False)\ndjango/contrib/sites/management.py\n  L11 create_default_site(app_config, verbosity=2, interactive=True, using=DEFAULT_DB_ALIAS, apps=global_apps, **kwargs)\ndjango/db/models/query.py\n  L742 QuerySet._raw_delete(self, using)\n  L753 QuerySet.update(self, **kwargs)\n  L1215 QuerySet._insert(self, objs, fields, returning_fields=None, raw=False, using=None, ignore_conflicts=False)\n  L1492 RawQuerySet.using(self, alias)\ndjango/contrib/admin/tests.py\n  L128 AdminSeleniumTestCase.get_css_value(self, selector, attribute)\ndjango/db/backends/mysql/introspection.py\n  L64 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/models/sql/compiler.py\n  L1445 SQLUpdateCompiler.execute_sql(self, result_type)\n  L1326 SQLInsertCompiler.execute_sql(self, returning_fields=None)\ndjango/db/backends/mysql/features.py\n  L56 DatabaseFeatures._mysql_storage_engine(self)\ndjango/db/models/sql/subqueries.py\n  L20 DeleteQuery.do_query(self, table, where, using)\ndjango/db/backends/oracle/creation.py\n  L30 DatabaseCreation._create_test_db(self, verbosity=1, autoclobber=False, keepdb=False)\n  L167 DatabaseCreation._destroy_test_db(self, test_database_name, verbosity=1)\n  L130 DatabaseCreation._handle_objects_preventing_db_destruction(self, cursor, parameters, verbosity, autoclobber)\n  L253 DatabaseCreation._execute_test_db_destruction(self, cursor, parameters, verbosity)\ndjango/db/backends/postgresql/base.py\n  L322 CursorDebugWrapper.copy_expert(self, sql, file, *args)\n  L326 CursorDebugWrapper.copy_to(self, file, table, *args, **kwargs)\n  L281 DatabaseWrapper.is_usable(self)\n  L291 DatabaseWrapper._nodb_connection(self)\ndjango/db/models/base.py\n  L750 Model.save_base(self, raw=False, force_insert=False, force_update=False, using=None, update_fields=None)\n  L829 Model._save_table(self, raw=False, cls=None, force_insert=False, force_update=False, using=None, update_fields=None)\ndjango/db/backends/oracle/base.py\n  L512 FormatStylePlaceholderCursor.execute(self, query, params=None)\ndjango/db/backends/base/schema.py\n  L121 BaseDatabaseSchemaEditor.execute(self, sql, params=())\n  L112 BaseDatabaseSchemaEditor.__exit__(self, exc_type, exc_value, traceback)\ndjango/contrib/admin/checks.py\n  L57 check_dependencies(**kwargs)\ndjango/db/models/sql/query.py\n  L91 RawQuery.get_columns(self)\n  L120 RawQuery._execute_query(self)\n  L98 RawQuery.__iter__(self)\ndjango/apps/config.py\n  L13 AppConfig.__init__(self, app_name, app_module)\ndjango/core/management/commands/makemessages.py\n  L633 Command.copy_plural_forms(self, msgs, locale)\ndjango/core/management/commands/test.py\n  L16 Command.run_from_argv(self, argv)\ndjango/test/testcases.py\n  L952 TransactionTestCase._reset_sequences(self, db_name)\n  L1015 TransactionTestCase._fixture_teardown(self)\ndjango/views/debug.py\n  L361 ExceptionReporter._get_lines_from_file(self, filename, lineno, context_lines, loader=None, module_name=None)\ndjango/db/backends/postgresql/introspection.py\n  L57 DatabaseIntrospection.get_table_description(self, cursor, table_name)\ndjango/db/backends/base/base.py\n  L650 BaseDatabaseWrapper.execute_wrapper(self, wrapper)\n  L305 BaseDatabaseWrapper._savepoint(self, sid)\ndjango/contrib/gis/db/backends/mysql/introspection.py\n  L13 MySQLIntrospection.get_geometry_type(self, table_name, description)\ndjango/contrib/gis/db/backends/base/features.py\n  L87 BaseSpatialFeatures.supports_make_line_aggr(self)\ndjango/contrib/auth/models.py\n  L130 UserManager._create_user(self, username, email, password, **extra_fields)\n</repository_view>\n\nYour task: find the source file (not a test file) that must be changed to fix this issue.\nUse only the issue and the repository view. You cannot see other files.\n\nAnswer in exactly this format:\nREASONING: <a short explanation>\nFILES:\n<one file path per line, relative to the repository root, most likely first, at most 10 lines>\n",
+  "response": "REASONING: The issue is caused by multiple processes trying to access the same SQLite database simultaneously, leading to a \"database is locked\" error. To resolve this, we need to ensure that each process has its own unique database file for testing purposes.\n\nFILES:\ndjango/db/backends/sqlite3/base.py\ndjango/db/backends/sqlite3/creation.py\ndjango/db/backends/sqlite3/introspection.py\ndjango/db/backends/sqlite3/operations.py\ndjango/db/backends/sqlite3/utils.py",
+  "exit_status": "submitted",
+  "submitted_files": [
+   "django/db/backends/sqlite3/base.py",
+   "django/db/backends/sqlite3/creation.py",
+   "django/db/backends/sqlite3/introspection.py",
+   "django/db/backends/sqlite3/operations.py",
+   "django/db/backends/sqlite3/utils.py"
+  ],
+  "condition": {
+   "tool": "C5",
+   "tool_name": "bm25_methods",
+   "level": "main-10k",
+   "tool_budget": 10000,
+   "harness": "none",
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 0,
+   "max_output_tokens": 4096,
+   "max_model_len": 32768,
+   "tai4se": "85311a1"
+  },
+  "metrics": {
+   "hit@1": 0,
+   "hit@3": 1,
+   "hit@5": 1,
+   "hit@10": 1,
+   "rr": 0.5,
+   "n_submitted": 5,
+   "valid_path_rate": 0.8,
+   "top1_valid": true,
+   "top1_in_context": true,
+   "format_ok": true
+  },
+  "cost": {
+   "prompt_tokens": 3481,
+   "completion_tokens": 107,
+   "total_tokens": 3588,
+   "tool_s": 2.02,
+   "latency_s": 6.71,
+   "total_s": 8.73
+  }
+ }
+}
