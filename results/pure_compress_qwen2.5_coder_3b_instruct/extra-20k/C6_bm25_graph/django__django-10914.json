@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-10914",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the permissions of files uploaded to the Django FileSystemStorage backend. The problem arises because the `tempfile.NamedTemporaryFile` used for temporary storage of uploaded data has default permissions set to 0o0600, which can lead to inconsistent permissions depending on the type of uploaded file (MemoryUploadedFile or TemporaryUploadedFile). To address this, we need to ensure that the permissions are set to 0o644 by default when using FileSystemStorage.\n\nFILES:\ndjango/core/files/uploadedfile.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/files/uploadedfile.py"
+ ],
+ "gold_files": [
+  "django/conf/global_settings.py"
+ ],
+ "condition": {
+  "tool": "C6",
+  "tool_name": "bm25_graph",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 3025,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 39,
+  "gold_in_context": false,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3564,
+  "completion_tokens": 112,
+  "total_tokens": 3676,
+  "tool_s": 2.685,
+  "latency_s": 9.68,
+  "total_s": 12.37
+ }
+}

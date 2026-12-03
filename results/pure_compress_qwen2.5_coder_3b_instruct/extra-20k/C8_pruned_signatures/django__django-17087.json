@@ -1,0 +1,64 @@
+{
+ "instance_id": "django__django-17087",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the `default` method of the `Capability` class is being used incorrectly in the `Profile` model's `capabilities` field. The `default` parameter expects a callable that returns a value, but the current implementation uses the class itself (`Capability.default`) instead of the method itself (`Capability.default()`).\n\nFILES:\nappname/models.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "appname/models.py"
+ ],
+ "gold_files": [
+  "django/db/migrations/serializer.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19040,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 710,
+  "gold_in_context": true,
+  "gold_rank_in_context": 682,
+  "view_tokens": 79417,
+  "ratio_view": 4.171,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 79417,
+  "prune_rate": 0.1336,
+  "prune_ratio": 4.171
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 0.0,
+  "top1_valid": false,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 19258,
+  "completion_tokens": 77,
+  "total_tokens": 19335,
+  "tool_s": 114.372,
+  "latency_s": 18.89,
+  "total_s": 133.26
+ }
+}

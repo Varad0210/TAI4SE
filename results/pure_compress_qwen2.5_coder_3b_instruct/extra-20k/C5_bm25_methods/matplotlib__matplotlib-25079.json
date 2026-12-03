@@ -1,0 +1,65 @@
+{
+ "instance_id": "matplotlib__matplotlib-25079",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises from the way the `LogNorm` normalization is being applied to the `pcolormesh` plot after the colorbar has been created. In earlier versions of Matplotlib, this operation might have been handled differently, allowing the colorbar to update correctly. However, in Matplotlib 3.6.3, there seems to be a change in how the normalization is applied, which causes the `ValueError` when trying to set the norm after the colorbar has been drawn.\n\nFILES:\nlib/matplotlib/artist.py\nlib/matplotlib/axes/_base.py\nlib/matplotlib/axes/_axes.py\nlib/matplotlib/collections.py\nlib/matplotlib/cm.py\nlib/matplotlib/colorbar.py\nlib/matplotlib/figure.py\nlib/matplotlib/lines.py\nlib/matplotlib/patches.py\nlib/matplotlib/pyplot.py\nlib/matplotlib/ticker.py\nlib/matplotlib/widgets.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "lib/matplotlib/artist.py",
+  "lib/matplotlib/axes/_base.py",
+  "lib/matplotlib/axes/_axes.py",
+  "lib/matplotlib/collections.py",
+  "lib/matplotlib/cm.py",
+  "lib/matplotlib/colorbar.py",
+  "lib/matplotlib/figure.py",
+  "lib/matplotlib/lines.py",
+  "lib/matplotlib/patches.py",
+  "lib/matplotlib/pyplot.py"
+ ],
+ "gold_files": [
+  "lib/matplotlib/colors.py"
+ ],
+ "condition": {
+  "tool": "C5",
+  "tool_name": "bm25_methods",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 1862,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 42,
+  "gold_in_context": true,
+  "gold_rank_in_context": 37
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 10,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3230,
+  "completion_tokens": 193,
+  "total_tokens": 3423,
+  "tool_s": 2.62,
+  "latency_s": 18.91,
+  "total_s": 21.53
+ }
+}

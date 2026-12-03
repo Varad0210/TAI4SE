@@ -1,0 +1,54 @@
+# C5_bm25_methods: tasks
+
+| Task | Gold rank in view | Files in view | SWE hit@1 | Pure hit@1 |
+|---|---|---|---|---|
+| [astropy__astropy-12907](astropy__astropy-12907.md) | 1 | 59 | 3/3 | ✅ |
+| [astropy__astropy-7746](astropy__astropy-7746.md) | 1 | 16 | 3/3 | ✅ |
+| [django__django-10914](django__django-10914.md) | — | 33 | 0/3 | ❌ |
+| [django__django-11179](django__django-11179.md) | 1 | 42 | 3/3 | ✅ |
+| [django__django-11742](django__django-11742.md) | 1 | 46 | 3/3 | ✅ |
+| [django__django-12113](django__django-12113.md) | 4 | 36 | 2/3 | ❌ |
+| [django__django-12470](django__django-12470.md) | 11 | 32 | 0/3 | ❌ |
+| [django__django-12915](django__django-12915.md) | 1 | 35 | 3/3 | ✅ |
+| [django__django-13265](django__django-13265.md) | 2 | 36 | 0/3 | ❌ |
+| [django__django-13658](django__django-13658.md) | 1 | 55 | 3/3 | ✅ |
+| [django__django-13964](django__django-13964.md) | 3 | 37 | 0/3 | ✅ |
+| [django__django-14580](django__django-14580.md) | — | 30 | 0/3 | ❌ |
+| [django__django-14855](django__django-14855.md) | 1 | 25 | 3/3 | ✅ |
+| [django__django-15320](django__django-15320.md) | 4 | 49 | 3/3 | ✅ |
+| [django__django-15781](django__django-15781.md) | 1 | 68 | 3/3 | ✅ |
+| [django__django-16041](django__django-16041.md) | 1 | 22 | 3/3 | ✅ |
+| [django__django-16408](django__django-16408.md) | 8 | 27 | 0/3 | ❌ |
+| [django__django-17087](django__django-17087.md) | — | 42 | 0/3 | ❌ |
+| [matplotlib__matplotlib-18869](matplotlib__matplotlib-18869.md) | 1 | 33 | 2/3 | ✅ |
+| [matplotlib__matplotlib-23563](matplotlib__matplotlib-23563.md) | 1 | 28 | 2/3 | ❌ |
+| [matplotlib__matplotlib-25079](matplotlib__matplotlib-25079.md) | 37 | 42 | 0/3 | ❌ |
+| [matplotlib__matplotlib-26020](matplotlib__matplotlib-26020.md) | — | 60 | 3/3 | ✅ |
+| [mwaskom__seaborn-3190](mwaskom__seaborn-3190.md) | 2 | 20 | 1/3 | ✅ |
+| [pallets__flask-4992](pallets__flask-4992.md) | 1 | 18 | 3/3 | ✅ |
+| [psf__requests-1963](psf__requests-1963.md) | 1 | 22 | 3/3 | ✅ |
+| [psf__requests-863](psf__requests-863.md) | 3 | 28 | 3/3 | ❌ |
+| [pydata__xarray-4248](pydata__xarray-4248.md) | 13 | 27 | 0/3 | ❌ |
+| [pylint-dev__pylint-5859](pylint-dev__pylint-5859.md) | 1 | 52 | 2/3 | ✅ |
+| [pylint-dev__pylint-7993](pylint-dev__pylint-7993.md) | 1 | 53 | 3/3 | ✅ |
+| [pytest-dev__pytest-11143](pytest-dev__pytest-11143.md) | 7 | 16 | 0/3 | ❌ |
+| [pytest-dev__pytest-6116](pytest-dev__pytest-6116.md) | 27 | 34 | 0/3 | ❌ |
+| [pytest-dev__pytest-9359](pytest-dev__pytest-9359.md) | 5 | 11 | 0/3 | ❌ |
+| [scikit-learn__scikit-learn-10297](scikit-learn__scikit-learn-10297.md) | 1 | 29 | 3/3 | ✅ |
+| [scikit-learn__scikit-learn-13241](scikit-learn__scikit-learn-13241.md) | 1 | 39 | 3/3 | ❌ |
+| [scikit-learn__scikit-learn-14894](scikit-learn__scikit-learn-14894.md) | 1 | 46 | 3/3 | ✅ |
+| [scikit-learn__scikit-learn-25747](scikit-learn__scikit-learn-25747.md) | 1 | 48 | 0/3 | ❌ |
+| [sphinx-doc__sphinx-10325](sphinx-doc__sphinx-10325.md) | 1 | 33 | 2/3 | ✅ |
+| [sphinx-doc__sphinx-8435](sphinx-doc__sphinx-8435.md) | 4 | 31 | 0/3 | ✅ |
+| [sphinx-doc__sphinx-8801](sphinx-doc__sphinx-8801.md) | 4 | 30 | 0/3 | ❌ |
+| [sympy__sympy-11400](sympy__sympy-11400.md) | 20 | 51 | 3/3 | ❌ |
+| [sympy__sympy-13031](sympy__sympy-13031.md) | 12 | 35 | 0/3 | ❌ |
+| [sympy__sympy-13647](sympy__sympy-13647.md) | 1 | 46 | 1/3 | ✅ |
+| [sympy__sympy-14396](sympy__sympy-14396.md) | 1 | 14 | 2/3 | ❌ |
+| [sympy__sympy-15609](sympy__sympy-15609.md) | 41 | 52 | 0/3 | ❌ |
+| [sympy__sympy-17139](sympy__sympy-17139.md) | 2 | 40 | 0/3 | ❌ |
+| [sympy__sympy-18621](sympy__sympy-18621.md) | 3 | 28 | 3/3 | ✅ |
+| [sympy__sympy-20154](sympy__sympy-20154.md) | 2 | 56 | 3/3 | ✅ |
+| [sympy__sympy-21379](sympy__sympy-21379.md) | — | 58 | 0/3 | ❌ |
+| [sympy__sympy-22840](sympy__sympy-22840.md) | 4 | 48 | 3/3 | ✅ |
+| [sympy__sympy-24909](sympy__sympy-24909.md) | 38 | 68 | 2/3 | ✅ |

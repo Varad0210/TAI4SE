@@ -1,0 +1,64 @@
+{
+ "instance_id": "astropy__astropy-7746",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the `WCS` class in the `astropy.wcs` module does not handle empty lists or arrays correctly when performing pixel to world transformations. This is due to the way the `_array_converter` method processes these inputs, which expects non-empty arrays.\n\nFILES:\nastropy/wcs/wcs.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "astropy/wcs/wcs.py"
+ ],
+ "gold_files": [
+  "astropy/wcs/wcs.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19478,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 403,
+  "gold_in_context": true,
+  "gold_rank_in_context": 387,
+  "view_tokens": 75359,
+  "ratio_view": 3.869,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 75359,
+  "prune_rate": 0.1782,
+  "prune_ratio": 3.869
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 20114,
+  "completion_tokens": 70,
+  "total_tokens": 20184,
+  "tool_s": 45.118,
+  "latency_s": 34.99,
+  "total_s": 80.11
+ }
+}

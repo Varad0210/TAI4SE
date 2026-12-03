@@ -4,8 +4,7 @@
 #SBATCH -N 1
 #SBATCH --exclusive          # the GPU is not a GRES: do not share the node with another job
 #SBATCH --time=24:00:00
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=lli66@ncsu.edu
+#SBATCH --mail-type=END,FAIL    # to your account; add --mail-user=<email> to sbatch for another address
 #SBATCH -o fl-row-%x-%j.out
 # Run one history row (C0..C6) on one node: start vLLM once, then the 7 cells one after another.
 # Submit from the TAI4SE folder (not from BeeGFS):

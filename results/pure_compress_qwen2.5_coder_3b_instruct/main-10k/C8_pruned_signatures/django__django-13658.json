@@ -1,0 +1,64 @@
+{
+ "instance_id": "django__django-13658",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to how the `ManagementUtility` class in Django parses the program name from `sys.argv`. The code snippet provided suggests that the `prog_name` attribute is not being correctly set when using `execute_from_command_line`, which is a private API. To fix this, we need to ensure that the `prog_name` is set correctly before calling `execute_from_command_line`.\n\nFILES:\ndjango/core/management/__init__.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/core/management/__init__.py"
+ ],
+ "gold_files": [
+  "django/core/management/__init__.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9594,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 541,
+  "gold_in_context": false,
+  "gold_rank_in_context": null,
+  "view_tokens": 39660,
+  "ratio_view": 4.134,
+  "gold_in_candidates": true,
+  "gold_lost_at": "input_budget",
+  "prune_input_tokens": 39660,
+  "prune_rate": 0.1052,
+  "prune_ratio": 4.134
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 9953,
+  "completion_tokens": 94,
+  "total_tokens": 10047,
+  "tool_s": 70.042,
+  "latency_s": 19.9,
+  "total_s": 89.94
+ }
+}

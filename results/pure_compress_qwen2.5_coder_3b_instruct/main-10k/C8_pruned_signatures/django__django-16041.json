@@ -1,0 +1,64 @@
+{
+ "instance_id": "django__django-16041",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the `empty_permitted` parameter is being passed to `form_kwargs` for the `empty_form` of a formset, which is not intended to be used for validation. This leads to a `KeyError` when trying to access the `empty_permitted` attribute on the `empty_form`.\n\nFILES:\ndjango/contrib/admin/templatetags/admin_list.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/contrib/admin/templatetags/admin_list.py"
+ ],
+ "gold_files": [
+  "django/forms/formsets.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9988,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 534,
+  "gold_in_context": false,
+  "gold_rank_in_context": null,
+  "view_tokens": 39660,
+  "ratio_view": 3.971,
+  "gold_in_candidates": true,
+  "gold_lost_at": "input_budget",
+  "prune_input_tokens": 39660,
+  "prune_rate": 0.12,
+  "prune_ratio": 3.971
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 10343,
+  "completion_tokens": 84,
+  "total_tokens": 10427,
+  "tool_s": 11.409,
+  "latency_s": 17.81,
+  "total_s": 29.22
+ }
+}

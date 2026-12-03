@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-12915",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the `ASGIStaticFilesHandler` not having an asynchronous response function. This is because the `StaticFilesHandlerMixin` does not have an `get_response_async` method, which is required for ASGI applications. To fix this, we need to add the `get_response_async` method to the `StaticFilesHandlerMixin`.\n\nFILES:\ndjango/contrib/staticfiles/handlers.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/contrib/staticfiles/handlers.py"
+ ],
+ "gold_files": [
+  "django/contrib/staticfiles/handlers.py"
+ ],
+ "condition": {
+  "tool": "C6",
+  "tool_name": "bm25_graph",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 3069,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 39,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 3635,
+  "completion_tokens": 88,
+  "total_tokens": 3723,
+  "tool_s": 2.817,
+  "latency_s": 7.68,
+  "total_s": 10.5
+ }
+}

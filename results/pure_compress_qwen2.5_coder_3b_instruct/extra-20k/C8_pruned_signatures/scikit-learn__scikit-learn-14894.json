@@ -1,0 +1,64 @@
+{
+ "instance_id": "scikit-learn__scikit-learn-14894",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises from a division by zero in the `_sparse_fit` method of the `SVR` class when the `support_vectors_` attribute is empty. This suggests that the code is trying to divide by the size of the `support_vectors_` array, which is zero when the array is empty.\n\nFILES:\nsklearn/svm/base.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "sklearn/svm/base.py"
+ ],
+ "gold_files": [
+  "sklearn/svm/base.py"
+ ],
+ "condition": {
+  "tool": "C8",
+  "tool_name": "pruned_signatures",
+  "ranking": "path_order",
+  "seed": 0,
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19452,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 535,
+  "gold_in_context": true,
+  "gold_rank_in_context": 504,
+  "view_tokens": 63823,
+  "ratio_view": 3.281,
+  "gold_in_candidates": true,
+  "gold_lost_at": null,
+  "prune_input_tokens": 63823,
+  "prune_rate": 0.1867,
+  "prune_ratio": 3.281
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 20069,
+  "completion_tokens": 76,
+  "total_tokens": 20145,
+  "tool_s": 26.883,
+  "latency_s": 58.58,
+  "total_s": 85.46
+ }
+}

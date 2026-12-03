@@ -1,0 +1,65 @@
+{
+ "instance_id": "django__django-13964",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because Django's ORM does not handle non-numeric primary keys correctly when assigning them to foreign key fields. Specifically, when a related instance is assigned to a foreign key field without having its primary key set, Django does not update the foreign key field with the correct value until the transaction commits. This can lead to data loss if the transaction fails.\n\nFILES:\ndjango/db/models/fields/related.py\ndjango/db/models/fields/__init__.py\ndjango/db/models/query.py\ndjango/db/models/base.py\ndjango/db/models/sql/query.py\ndjango/db/models/sql/compiler.py\ndjango/db/models/sql/datastructures.py\ndjango/db/models/sql/expressions.py\ndjango/db/models/sql/fields.py\ndjango/db/models/sql/fields/related_descriptors.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "django/db/models/fields/related.py",
+  "django/db/models/fields/__init__.py",
+  "django/db/models/query.py",
+  "django/db/models/base.py",
+  "django/db/models/sql/query.py",
+  "django/db/models/sql/compiler.py",
+  "django/db/models/sql/datastructures.py",
+  "django/db/models/sql/expressions.py",
+  "django/db/models/sql/fields.py",
+  "django/db/models/sql/fields/related_descriptors.py"
+ ],
+ "gold_files": [
+  "django/db/models/base.py"
+ ],
+ "condition": {
+  "tool": "C0",
+  "tool_name": "none",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 0,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 0,
+  "gold_in_context": null,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 0.25,
+  "n_submitted": 10,
+  "valid_path_rate": 0.7,
+  "top1_valid": true,
+  "top1_in_context": null,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 514,
+  "completion_tokens": 160,
+  "total_tokens": 674,
+  "tool_s": 0.0,
+  "latency_s": 8.09,
+  "total_s": 8.09
+ }
+}

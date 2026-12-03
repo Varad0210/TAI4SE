@@ -1,0 +1,56 @@
+{
+ "instance_id": "pylint-dev__pylint-7993",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": true,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue is related to the `--msg-template` option in Pylint, which is used to customize the output format of messages. The problem arises because the current implementation of the `TextReporter` class in `pylint/reporters/text.py` does not support customizing the message template using a dictionary. This is why the custom braces `{ \"Category\": \"{category}\" }` are not being recognized.\n\nFILES:\npylint/reporters/text.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "pylint/reporters/text.py"
+ ],
+ "gold_files": [
+  "pylint/reporters/text.py"
+ ],
+ "condition": {
+  "tool": "C4",
+  "tool_name": "bm25_signatures",
+  "level": "extra-20k",
+  "tool_budget": 20000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 19916,
+  "over_budget": false,
+  "cut_by_runner": false,
+  "files_kept": 73,
+  "gold_in_context": true,
+  "gold_rank_in_context": 1
+ },
+ "metrics": {
+  "hit@1": 1,
+  "hit@3": 1,
+  "hit@5": 1,
+  "hit@10": 1,
+  "rr": 1.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": true,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 20581,
+  "completion_tokens": 96,
+  "total_tokens": 20677,
+  "tool_s": 0.674,
+  "latency_s": 19.53,
+  "total_s": 20.2
+ }
+}

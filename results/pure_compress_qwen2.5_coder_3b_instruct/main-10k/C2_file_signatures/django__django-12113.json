@@ -1,0 +1,56 @@
+{
+ "instance_id": "django__django-12113",
+ "model_name": "Qwen2.5-Coder-3B-Instruct",
+ "target": false,
+ "exit_status": "submitted",
+ "response": "REASONING: The issue arises because the tests are using persistent SQLite databases, which can lead to database locks if multiple tests are running simultaneously. To fix this, we need to ensure that each test uses a separate database instance.\n\nFILES:\ntests/test_sqlite.py",
+ "finish_reason": "stop",
+ "error": null,
+ "submitted_files": [
+  "tests/test_sqlite.py"
+ ],
+ "gold_files": [
+  "django/db/backends/sqlite3/creation.py"
+ ],
+ "condition": {
+  "tool": "C2",
+  "tool_name": "file_signatures",
+  "level": "main-10k",
+  "tool_budget": 10000,
+  "harness": "none",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_output_tokens": 4096,
+  "max_model_len": 32768,
+  "tai4se": "85311a1"
+ },
+ "context": {
+  "token_count": 9807,
+  "over_budget": true,
+  "cut_by_runner": true,
+  "files_kept": 202,
+  "gold_in_context": false,
+  "gold_rank_in_context": null
+ },
+ "metrics": {
+  "hit@1": 0,
+  "hit@3": 0,
+  "hit@5": 0,
+  "hit@10": 0,
+  "rr": 0.0,
+  "n_submitted": 1,
+  "valid_path_rate": 1.0,
+  "top1_valid": true,
+  "top1_in_context": false,
+  "format_ok": true
+ },
+ "cost": {
+  "prompt_tokens": 11071,
+  "completion_tokens": 54,
+  "total_tokens": 11125,
+  "tool_s": 0.714,
+  "latency_s": 9.12,
+  "total_s": 9.83
+ }
+}
