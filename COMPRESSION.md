@@ -1,5 +1,8 @@
 # Context compression in coding agents: SWE-agent vs OpenHands
 
+> **Early prototype (November 2026).** This page describes the first setup: Qwen3-8B on one task, on a local
+> machine with Docker. The final report does not use it. For the final experiments, start at `README.md`.
+
 ## Requirements
 Linux, NVIDIA GPU with 16GB+ VRAM, Docker (user in the `docker` group), conda, uv.
 Fedora only: `sudo firewall-cmd --zone=docker --add-port=8080/tcp --permanent && sudo firewall-cmd --reload`
