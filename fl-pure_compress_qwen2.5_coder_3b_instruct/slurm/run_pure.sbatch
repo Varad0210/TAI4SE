@@ -4,8 +4,7 @@
 #SBATCH -N 1
 #SBATCH --exclusive          # the GPU is not a GRES: do not share the node with another job
 #SBATCH --time=10:00:00
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=lli66@ncsu.edu
+#SBATCH --mail-type=END,FAIL    # to your account; add --mail-user=<email> to sbatch for another address
 #SBATCH -o pure-%x-%j.out
 # Pure-compress experiment on one node:
 #   1. compression records for all conditions (build_compression.py: views, LLMLingua-2 pruning on the

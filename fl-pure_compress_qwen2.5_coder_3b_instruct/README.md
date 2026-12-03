@@ -27,6 +27,8 @@ Conditions × 2 budget levels (`main-10k`, `extra-20k`):
 | `summarize_pure.py` | `summary.csv` and `summary.md` per level: model runs (C7 seed mean, C6 on the same tasks), compression step, pruning |
 | `serve_vllm.sh` | vLLM server with the same model settings as the SWE-agent runs, no tool-call parser |
 | `slurm/run_pure.sbatch` | One job: compression records, then vLLM, the model runs and the summaries. Email at END and FAIL |
+| `run_raw.py` | C10 raw source (no compression, the report's "No compression"): source files in random order until the prompt is 95% of the window, 3 seeds, one call each |
+| `run_raw_node.sh` | Runs `run_raw.py` on one compute node: starts vLLM, runs the 3 seeds, writes `raw-95pct/summary.md` |
 
 New tools in `../compress_tool`: `graph_random.py` (C7), `token_prune.py` (C8, C9).
 Shared with the SWE-agent experiment (imported, not copied): `common.py` (tasks, repos, worktrees),
@@ -52,9 +54,19 @@ sbatch fl-pure_compress_qwen2.5_coder_3b_instruct/slurm/run_pure.sbatch main-10k
 
 A finished record or run is skipped, so a stopped job can continue. Add `-- --retry-errors` to run failed calls again.
 
+C10 raw source runs without Slurm, on a compute node that you have reserved.
+It needs the setup and the repos above, but no compression records:
+
+```bash
+bash fl-pure_compress_qwen2.5_coder_3b_instruct/run_raw_node.sh                 # 3 seeds, then the summary
+bash fl-pure_compress_qwen2.5_coder_3b_instruct/run_raw_node.sh --only ID ...   # a test
+```
+
 ## Output
 
 - Model runs: `results/pure_compress_qwen2.5_coder_3b_instruct/<level>/<cond>_<name>/<instance_id>.json`
   (C7: `.../seed<n>/<instance_id>.json`), and `<level>/summary.csv`, `<level>/summary.md`.
+- C10 raw source: `results/pure_compress_qwen2.5_coder_3b_instruct/raw-95pct/C10_raw_source/seed<n>/<instance_id>.json`
+  and `raw-95pct/summary.md`.
 - Compression records: `results/pure_compress_qwen2.5_coder_3b_instruct/compression/<level>/compression.csv`
   (one row per record, no text) and `<cond>_<name>.tar.xz` (the full JSON records, with the text).

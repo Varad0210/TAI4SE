@@ -5,6 +5,10 @@ Branch: `lunxiao-dev-pure-compress` in TAI4SE.
 Code: `TAI4SE/fl-pure_compress_qwen2.5_coder_3b_instruct/` (run guide: its `README.md`).
 Related experiment: `results/swe_qwen2.5_coder_3b_instruct/` (the same tasks, model, and tools inside SWE-agent).
 
+**Use in the final report.** The report uses C0–C5 at `main-10k` and the C10 raw-source run (`raw-95pct/`,
+code `run_raw.py`). C6–C9 and the `extra-20k` level are extra runs that the report does not use.
+`analysis/README.md` maps each table and figure of the report to its data.
+
 ## 1. Research question
 
 Can a small model find the gold file from the issue and a compressed view of the repository alone, with no agent harness? How does this compare with the same model inside SWE-agent? Does a larger tool budget help when the model cannot search?
