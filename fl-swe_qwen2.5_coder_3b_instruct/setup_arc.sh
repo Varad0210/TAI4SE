@@ -45,7 +45,7 @@ cp "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible/bin/f
 cp "$ROOT/fl-swe_qwen2.5_coder_3b_instruct/tools/find_file_path_compatible/config.yaml" "$FL_WORK/tools/search_path_compatible/config.yaml"
 
 # 5. Tasks, repos, and model weights
-cd "$ROOT/fl"
+cd "$ROOT/fl-swe_qwen2.5_coder_3b_instruct"
 fl_activate "$FL_SWEA_ENV"
 python prepare_tasks.py
 python prepare_repos.py
