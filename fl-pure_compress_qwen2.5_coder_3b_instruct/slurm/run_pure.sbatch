@@ -18,7 +18,7 @@ LEVELS=(); while [ $# -gt 0 ] && [ "$1" != "--" ]; do LEVELS+=("$1"); shift; don
 [ ${#LEVELS[@]} -eq 0 ] && LEVELS=(main-10k extra-20k)
 source fl-swe_qwen2.5_coder_3b_instruct/arc_env.sh
 PURE=$FL_ROOT/fl-pure_compress_qwen2.5_coder_3b_instruct
-PRUNE_PY=${PRUNE_PY:-$FL_WORK/prune-venv/bin/python}     # fl-vllm python + llmlingua, rank_bm25 (see README)
+PRUNE_PY=${PRUNE_PY:-$FL_WORK/envs/fl-prune/bin/python}  # conda env: clone of fl-vllm + envs/fl-prune-extra.txt (see README)
 export PURE_RESULTS=${PURE_RESULTS:-$FL_ROOT/results/pure_compress_qwen2.5_coder_3b_instruct}
 export VLLM_PORT=$((20000 + SLURM_JOB_ID % 10000))
 export PURE_API_BASE="http://127.0.0.1:$VLLM_PORT/v1"

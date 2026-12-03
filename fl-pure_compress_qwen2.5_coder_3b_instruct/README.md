@@ -37,13 +37,17 @@ Shared with the SWE-agent experiment (imported, not copied): `common.py` (tasks,
 ## Run on ARC
 
 The setup, the tasks and the repos of the SWE-agent experiment must exist
-(`fl-swe_qwen2.5_coder_3b_instruct/README.md`, steps 1–2). Make the pruning venv once, on a compute node:
+(`fl-swe_qwen2.5_coder_3b_instruct/README.md`, steps 1–2). Make the pruning env once, on a compute node,
+from the TAI4SE folder. It is a clone of `fl-vllm` with four more packages (about 9 GB, so put it on BeeGFS):
 
 ```bash
 export FL_WORK=/mnt/beegfs/$USER/tai4se-fl PIP_CACHE_DIR=/mnt/beegfs/$USER/tai4se-fl/pip-cache
-/mnt/beegfs/$USER/.conda/envs/fl-vllm/bin/python -m venv --system-site-packages $FL_WORK/prune-venv
-$FL_WORK/prune-venv/bin/pip install llmlingua nltk rank_bm25 accelerate
+conda create -y -p $FL_WORK/envs/fl-prune --clone fl-vllm
+conda run -p $FL_WORK/envs/fl-prune pip install -r envs/fl-prune-extra.txt
 ```
+
+`run_pure.sbatch` uses `$FL_WORK/envs/fl-prune/bin/python` for the compression records.
+Set `PRUNE_PY` to use another Python. The pruning env is needed only for C8 and C9, which the report does not use.
 
 Then, from the TAI4SE folder:
 
